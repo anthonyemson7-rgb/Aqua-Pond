@@ -1,0 +1,138 @@
+[
+  {
+    "id": 19,
+    "slug": "aquatic-pond-plants",
+    "name": "Aquatic Pond Plants",
+    "parent": 1,
+    "description": "Guides to aquatic pond plants: marginals, oxygenators, floating plants and water lilies, and how to plant and care for them in a UK garden pond.",
+    "path": "/category/pond-blog/aquatic-pond-plants/"
+  },
+  {
+    "id": 21,
+    "slug": "bog-filtration",
+    "name": "Bog Filtration",
+    "parent": 1,
+    "description": "How bog filters work, how to build one and how they keep pond water clear naturally. Practical guides from the Aqua Pond team.",
+    "path": "/category/pond-blog/bog-filtration/"
+  },
+  {
+    "id": 34,
+    "slug": "ecosystems-ponds",
+    "name": "Ecosystem Ponds",
+    "parent": 1,
+    "description": "Guides to ecosystem ponds: how plants, fish, bacteria and filtration work together to keep a garden pond clear and healthy.",
+    "path": "/category/pond-blog/ecosystems-ponds/"
+  },
+  {
+    "id": 22,
+    "slug": "garden-fountains",
+    "name": "Garden Fountains",
+    "parent": 1,
+    "description": "Guides and advice for garden fountains and floating fountains, including how they add movement and oxygen to your pond.",
+    "path": "/category/pond-blog/garden-fountains/"
+  },
+  {
+    "id": 23,
+    "slug": "green-pond-water",
+    "name": "Green Pond Water",
+    "parent": 1,
+    "description": "Guides to why pond water turns green and how to clear it for good, with practical advice on filters, UV, plants and pond cleaning.",
+    "path": "/category/pond-blog/green-pond-water/"
+  },
+  {
+    "id": 20,
+    "slug": "koi-ponds",
+    "name": "Koi Ponds",
+    "parent": 1,
+    "description": "Koi pond guides covering water quality, filtration, feeding, disease, winter care and keeping koi healthy in UK garden ponds.",
+    "path": "/category/pond-blog/koi-ponds/"
+  },
+  {
+    "id": 24,
+    "slug": "led-pond-lighting",
+    "name": "LED Pond Lighting",
+    "parent": 1,
+    "description": "Guides to LED pond lighting: choosing lights, safe installation and how to light your pond and water features at night.",
+    "path": "/category/pond-blog/led-pond-lighting/"
+  },
+  {
+    "id": 25,
+    "slug": "pond-algae",
+    "name": "Pond Algae",
+    "parent": 1,
+    "description": "Guides to controlling pond algae and blanket weed, from natural methods and plants to filters, UV and treatments that are safe for fish.",
+    "path": "/category/pond-blog/pond-algae/"
+  },
+  {
+    "id": 1,
+    "slug": "pond-blog",
+    "name": "Pond Blog",
+    "parent": 0,
+    "description": "Pond care guides and advice from Aqua Pond: cleaning, maintenance, filters, koi, plants and wildlife for garden ponds in Bedfordshire, Hertfordshire and Buckinghamshire.",
+    "path": "/category/pond-blog/"
+  },
+  {
+    "id": 26,
+    "slug": "pond-cleaning",
+    "name": "Pond Cleaning",
+    "parent": 1,
+    "description": "Pond cleaning guides: when to clean, what a full clean involves, mistakes to avoid and how to keep your pond clear between cleans.",
+    "path": "/category/pond-blog/pond-cleaning/"
+  },
+  {
+    "id": 27,
+    "slug": "pond-construction",
+    "name": "Pond Construction",
+    "parent": 1,
+    "description": "Guides to pond construction topics: liners, preformed ponds, raised ponds, depth, shape, waterfalls and streams.",
+    "path": "/category/pond-blog/pond-construction/"
+  },
+  {
+    "id": 28,
+    "slug": "pond-filtration",
+    "name": "Pond Filtration",
+    "parent": 1,
+    "description": "Pond filtration guides: how filters and UV work, choosing the right size, cleaning schedules and fixing a filter that has stopped working.",
+    "path": "/category/pond-blog/pond-filtration/"
+  },
+  {
+    "id": 30,
+    "slug": "pond-maintenance",
+    "name": "Pond Maintenance",
+    "parent": 1,
+    "description": "Pond maintenance guides for every season: spring prep, summer care, autumn netting, winter shutdown and regular checks.",
+    "path": "/category/pond-blog/pond-maintenance/"
+  },
+  {
+    "id": 31,
+    "slug": "pond-repair",
+    "name": "Pond Repair",
+    "parent": 1,
+    "description": "Pond repair guides: finding and fixing leaks, liner repairs, cracked concrete ponds, pumps and other common pond problems.",
+    "path": "/category/pond-blog/pond-repair/"
+  },
+  {
+    "id": 32,
+    "slug": "pond-water-treatments",
+    "name": "Pond Water Treatments",
+    "parent": 1,
+    "description": "Guides to pond water treatments: bacteria, pH, dechlorinating, blanket weed products and when a treatment is the right answer.",
+    "path": "/category/pond-blog/pond-water-treatments/"
+  },
+  {
+    "id": 29,
+    "slug": "pondless-waterfalls",
+    "name": "Pondless Waterfalls",
+    "parent": 1,
+    "description": "Guides to pondless waterfalls: how they work, how to look after one and why they suit gardens where a pond is not practical.",
+    "path": "/category/pond-blog/pondless-waterfalls/"
+  },
+  {
+    "id": 33,
+    "slug": "water-features",
+    "name": "Water Features",
+    "parent": 1,
+    "description": "Water feature guides: streams, waterfalls, fountains and jets, plus the maintenance that keeps them running and the water clear.",
+    "path": "/category/pond-blog/water-features/"
+  }
+]

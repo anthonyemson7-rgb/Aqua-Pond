@@ -1,0 +1,121 @@
+{
+  "/category/pond-blog/": {
+    "title": "Pond Blog: Guides from Aqua Pond",
+    "description": "Pond care guides from Aqua Pond: cleaning, maintenance, filters, koi, plants and wildlife for garden ponds in Bedfordshire, Hertfordshire and Buckinghamshire.",
+    "robots": "follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+    "h1": "Pond Blog",
+    "lead": "Practical advice from Anthony and the Aqua Pond team, drawn from over ten years of cleaning, maintaining and repairing garden and koi ponds."
+  },
+  "/category/pond-blog/aquatic-pond-plants/": {
+    "title": "Aquatic Pond Plants: Guides from Aqua Pond",
+    "description": "Guides to aquatic pond plants: marginals, oxygenators, floating plants and water lilies, and how to plant and care for them in a UK garden pond.",
+    "robots": "follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+    "h1": "Aquatic Pond Plants",
+    "lead": "Practical advice from Anthony and the Aqua Pond team, drawn from over ten years of cleaning, maintaining and repairing garden and koi ponds."
+  },
+  "/category/pond-blog/koi-ponds/": {
+    "title": "Koi Ponds: Guides from Aqua Pond",
+    "description": "Koi pond guides covering water quality, filtration, feeding, disease, winter care and keeping koi healthy in UK garden ponds.",
+    "robots": "follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+    "h1": "Koi Ponds",
+    "lead": "Practical advice from Anthony and the Aqua Pond team, drawn from over ten years of cleaning, maintaining and repairing garden and koi ponds."
+  },
+  "/category/pond-blog/bog-filtration/": {
+    "title": "Bog Filtration: Guides from Aqua Pond",
+    "description": "How bog filters work, how to build one and how they keep pond water clear naturally. Practical guides from the Aqua Pond team.",
+    "robots": "follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+    "h1": "Bog Filtration",
+    "lead": "Practical advice from Anthony and the Aqua Pond team, drawn from over ten years of cleaning, maintaining and repairing garden and koi ponds."
+  },
+  "/category/pond-blog/garden-fountains/": {
+    "title": "Garden Fountains: Guides from Aqua Pond",
+    "description": "Guides and advice for garden fountains and floating fountains, including how they add movement and oxygen to your pond.",
+    "robots": "follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+    "h1": "Garden Fountains",
+    "lead": "Practical advice from Anthony and the Aqua Pond team, drawn from over ten years of cleaning, maintaining and repairing garden and koi ponds."
+  },
+  "/category/pond-blog/green-pond-water/": {
+    "title": "Green Pond Water: Guides from Aqua Pond",
+    "description": "Guides to why pond water turns green and how to clear it for good, with practical advice on filters, UV, plants and pond cleaning.",
+    "robots": "follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+    "h1": "Green Pond Water",
+    "lead": "Practical advice from Anthony and the Aqua Pond team, drawn from over ten years of cleaning, maintaining and repairing garden and koi ponds."
+  },
+  "/category/pond-blog/led-pond-lighting/": {
+    "title": "LED Pond Lighting: Guides from Aqua Pond",
+    "description": "Guides to LED pond lighting: choosing lights, safe installation and how to light your pond and water features at night.",
+    "robots": "follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+    "h1": "LED Pond Lighting",
+    "lead": "Practical advice from Anthony and the Aqua Pond team, drawn from over ten years of cleaning, maintaining and repairing garden and koi ponds."
+  },
+  "/category/pond-blog/pond-algae/": {
+    "title": "Pond Algae: Guides from Aqua Pond",
+    "description": "Guides to controlling pond algae and blanket weed, from natural methods and plants to filters, UV and treatments that are safe for fish.",
+    "robots": "follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+    "h1": "Pond Algae",
+    "lead": "Practical advice from Anthony and the Aqua Pond team, drawn from over ten years of cleaning, maintaining and repairing garden and koi ponds."
+  },
+  "/category/pond-blog/pond-cleaning/": {
+    "title": "Pond Cleaning: Guides from Aqua Pond",
+    "description": "Pond cleaning guides: when to clean, what a full clean involves, mistakes to avoid and how to keep your pond clear between cleans.",
+    "robots": "follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+    "h1": "Pond Cleaning",
+    "lead": "Practical advice from Anthony and the Aqua Pond team, drawn from over ten years of cleaning, maintaining and repairing garden and koi ponds."
+  },
+  "/category/pond-blog/pond-construction/": {
+    "title": "Pond Construction: Guides from Aqua Pond",
+    "description": "Guides to pond construction topics: liners, preformed ponds, raised ponds, depth, shape, waterfalls and streams.",
+    "robots": "follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+    "h1": "Pond Construction",
+    "lead": "Practical advice from Anthony and the Aqua Pond team, drawn from over ten years of cleaning, maintaining and repairing garden and koi ponds."
+  },
+  "/category/pond-blog/pond-filtration/": {
+    "title": "Pond Filtration: Guides from Aqua Pond",
+    "description": "Pond filtration guides: how filters and UV work, choosing the right size, cleaning schedules and fixing a filter that has stopped working.",
+    "robots": "follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+    "h1": "Pond Filtration",
+    "lead": "Practical advice from Anthony and the Aqua Pond team, drawn from over ten years of cleaning, maintaining and repairing garden and koi ponds."
+  },
+  "/category/pond-blog/pondless-waterfalls/": {
+    "title": "Pondless Waterfalls: Guides from Aqua Pond",
+    "description": "Guides to pondless waterfalls: how they work, how to look after one and why they suit gardens where a pond is not practical.",
+    "robots": "follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+    "h1": "Pondless Waterfalls",
+    "lead": "Practical advice from Anthony and the Aqua Pond team, drawn from over ten years of cleaning, maintaining and repairing garden and koi ponds."
+  },
+  "/category/pond-blog/pond-maintenance/": {
+    "title": "Pond Maintenance: Guides from Aqua Pond",
+    "description": "Pond maintenance guides for every season: spring prep, summer care, autumn netting, winter shutdown and regular checks.",
+    "robots": "follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+    "h1": "Pond Maintenance",
+    "lead": "Practical advice from Anthony and the Aqua Pond team, drawn from over ten years of cleaning, maintaining and repairing garden and koi ponds."
+  },
+  "/category/pond-blog/pond-repair/": {
+    "title": "Pond Repair: Guides from Aqua Pond",
+    "description": "Pond repair guides: finding and fixing leaks, liner repairs, cracked concrete ponds, pumps and other common pond problems.",
+    "robots": "follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+    "h1": "Pond Repair",
+    "lead": "Practical advice from Anthony and the Aqua Pond team, drawn from over ten years of cleaning, maintaining and repairing garden and koi ponds."
+  },
+  "/category/pond-blog/pond-water-treatments/": {
+    "title": "Pond Water Treatments: Guides from Aqua Pond",
+    "description": "Guides to pond water treatments: bacteria, pH, dechlorinating, blanket weed products and when a treatment is the right answer.",
+    "robots": "follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+    "h1": "Pond Water Treatments",
+    "lead": "Practical advice from Anthony and the Aqua Pond team, drawn from over ten years of cleaning, maintaining and repairing garden and koi ponds."
+  },
+  "/category/pond-blog/water-features/": {
+    "title": "Water Features: Guides from Aqua Pond",
+    "description": "Water feature guides: streams, waterfalls, fountains and jets, plus the maintenance that keeps them running and the water clear.",
+    "robots": "follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+    "h1": "Water Features",
+    "lead": "Practical advice from Anthony and the Aqua Pond team, drawn from over ten years of cleaning, maintaining and repairing garden and koi ponds."
+  },
+  "/category/pond-blog/ecosystems-ponds/": {
+    "title": "Ecosystem Ponds: Guides from Aqua Pond",
+    "description": "Guides to ecosystem ponds: how plants, fish, bacteria and filtration work together to keep a garden pond clear and healthy.",
+    "robots": "follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+    "h1": "Ecosystem Ponds",
+    "lead": "Practical advice from Anthony and the Aqua Pond team, drawn from over ten years of cleaning, maintaining and repairing garden and koi ponds."
+  }
+}

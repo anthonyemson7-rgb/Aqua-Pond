@@ -1,0 +1,11 @@
+{
+  "name": "Aqua Pond",
+  "url": "https://aquapond.co.uk",
+  "locale": "en_GB",
+  "phone": "01525 552150",
+  "default_og_image": "/wp-content/uploads/2026/11/aquapond-share-image-1200x630-1.png",
+  "google_analytics_id": "G-C1SH46K0NE",
+  "form_endpoint": "",
+  "form_success_page": "/thank-you/",
+  "posts_per_page": 20
+}

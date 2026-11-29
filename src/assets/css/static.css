@@ -1,0 +1,17 @@
+/* Small additions for the static version of the site (things the WordPress
+   plugins used to provide). The main design lives in aquapond.css. */
+
+/* quote form: spam trap, status message, file picker */
+.ap-form .ap-hp { position: absolute !important; left: -9999px; width: 1px !important; height: 1px; overflow: hidden; clip-path: inset(50%); opacity: 0; pointer-events: none; }
+.ap-form .form-group { width: 100%; }
+.ap-form .form-group.file input[type="file"] { position: absolute; width: 1px; height: 1px; opacity: 0; overflow: hidden; }
+.ap-form .file-result { display: none; font-size: 14px; }
+.ap-form.has-files .file-result { display: block; margin-bottom: 8px; }
+.ap-form-status { width: 100%; font-size: 15px; line-height: 1.5; }
+.ap-form-status:empty { display: none; }
+.ap-form-status.is-error { color: #9b2c1f; }
+.ap-form-status a { color: inherit; text-decoration: underline; }
+.ap-form.sending button[type="submit"] { opacity: .6; cursor: progress; }
+
+/* current item in the category chips on the blog */
+.ap2-chip[aria-current="page"] { background: var(--moss, #4a841d); color: #fff; border-color: transparent; }

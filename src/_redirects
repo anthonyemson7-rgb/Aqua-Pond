@@ -1,0 +1,14 @@
+# Old WordPress URLs -> static equivalents (Cloudflare Pages / Netlify format)
+/sitemap_index.xml      /sitemap.xml  301
+/page-sitemap.xml       /sitemap.xml  301
+/post-sitemap.xml       /sitemap.xml  301
+/category-sitemap.xml   /sitemap.xml  301
+/local-sitemap.xml      /sitemap.xml  301
+/feed                   /feed.xml     301
+/feed/                  /feed.xml     301
+/comments/feed/         /feed.xml     301
+/blog/feed/             /feed.xml     301
+/home                   /             301
+/home/                  /             301
+/wp-admin/*             /             302
+/wp-login.php           /             302
