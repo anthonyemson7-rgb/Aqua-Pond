@@ -136,9 +136,9 @@ def layout(meta: dict, main: str, path: str, body_class: str = "") -> str:
 <meta name="twitter:title" content="{esc(title)}">
 <meta name="twitter:description" content="{esc(desc)}">
 <meta name="twitter:image" content="{esc(og_image)}">
-<link rel="icon" href="/wp-content/uploads/2026/11/aquapond-emblem-icon-150x150.png" sizes="32x32">
-<link rel="icon" href="/wp-content/uploads/2026/11/aquapond-emblem-icon.png" sizes="192x192">
-<link rel="apple-touch-icon" href="/wp-content/uploads/2026/11/aquapond-emblem-icon.png">
+<link rel="icon" href="/wp-content/uploads/2026/12/aquapond-lilypad-icon-150x150.png" sizes="32x32">
+<link rel="icon" href="/wp-content/uploads/2026/12/aquapond-lilypad-icon.png" sizes="192x192">
+<link rel="apple-touch-icon" href="/wp-content/uploads/2026/12/aquapond-lilypad-icon.png">
 <link rel="alternate" type="application/rss+xml" title="{esc(SITE['name'])} Pond Blog" href="/feed.xml">
 <link rel="preload" as="font" type="font/woff2" href="/wp-content/uploads/ap2-fonts/inter-normal-latin.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="/wp-content/uploads/ap2-fonts/fraunces-normal-latin.woff2" crossorigin>
