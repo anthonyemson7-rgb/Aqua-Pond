@@ -42,7 +42,7 @@ EXTRA = r"""
 .ap3{font-family:var(--font);font-size:1.0625rem;line-height:1.6;color:var(--text);-webkit-font-smoothing:antialiased}
 .ap3 a{text-decoration-thickness:1px}
 .ap3 button{font-family:var(--font)}
-#brx-header{background:#fff}
+#brx-header:has(.ap3){position:sticky;top:var(--wp-admin--admin-bar--height,0px);z-index:100;background:#fff}
 #brx-header .ap3 .site-head{position:relative}
 
 .ap3 h1,.ap3 h2,.ap3 h3,.ap3 h4{font-family:var(--font);text-transform:none}
