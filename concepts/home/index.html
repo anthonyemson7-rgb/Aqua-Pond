@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Aqua Pond | Pond Cleaning &amp; Maintenance in Beds, Herts &amp; Bucks (design concept)</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2229%22%20fill%3D%22none%22%20stroke%3D%22%232E7D57%22%20stroke-width%3D%222.5%22%20opacity%3D%22.35%22/%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2222%22%20fill%3D%22none%22%20stroke%3D%22%232E7D57%22%20stroke-width%3D%222.5%22%20opacity%3D%22.6%22/%3E%3Cpath%20d%3D%22M30%2034%2037.04%2020.76A15%2015%200%201%201%2033.63%2019.45Z%22%20fill%3D%22%232E7D57%22/%3E%3Cg%20fill%3D%22%23C7922C%22%3E%3Cpath%20d%3D%22M45%2018c-1.6-3.4-.6-6.5%202-8.5%202.6%202%203.6%205.1%202%208.5Z%22/%3E%3Cpath%20d%3D%22M45.6%2018.6c-3.6.4-6.1-1.4-7-4.6%203.2-1%206.2.2%207.6%203.4Z%22/%3E%3Cpath%20d%3D%22M48.4%2018.6c3.6.4%206.1-1.4%207-4.6-3.2-1-6.2.2-7.6%203.4Z%22/%3E%3C/g%3E%3C/svg%3E">
 <link rel="preload" href="fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{font-family:"Inter";font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/inter-latin-wght-normal.woff2) format("woff2")}
@@ -65,7 +66,11 @@ a{color:var(--green)}
 /* Header */
 .site-head{position:sticky;top:0;z-index:40;background:#fff;box-shadow:0 1px 0 var(--line)}
 .site-head .wrap{display:flex;align-items:center;gap:1.75rem;min-height:5.25rem}
-.logo img{width:11.5rem}
+.logo,.foot-logo{display:inline-flex;align-items:center;gap:.65rem;text-decoration:none;color:var(--green)}
+.logo .lp{width:2.9rem;height:2.9rem;flex:none}
+.lw{display:flex;flex-direction:column;line-height:1}
+.lw b{font-size:1.45rem;font-weight:800;letter-spacing:-.03em;color:var(--deep)}
+.lw small{font-size:.78rem;font-weight:500;color:var(--muted);margin-top:.3rem}
 .nav{display:flex;align-items:center;gap:1.6rem;margin-left:auto}
 .nav a{color:var(--deep);text-decoration:none;font-weight:650;font-size:.9688rem;padding:.4rem 0;border-bottom:2px solid transparent}
 .nav a:hover,.nav a[aria-current]{color:var(--green);border-bottom-color:var(--green)}
@@ -268,8 +273,9 @@ a{color:var(--green)}
 /* Footer */
 .foot{background:var(--deep);color:#C3D2C9;font-size:.9688rem}
 .foot .wrap{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.3fr;gap:2.5rem;padding-block:3.5rem}
-.foot-logo{display:inline-block;background:#fff;border-radius:8px;padding:.6rem .8rem}
-.foot-logo img{width:10rem}
+.foot-logo{color:var(--mint);--pad:#6FD3A0}
+.foot-logo .lp{width:2.6rem;height:2.6rem;flex:none}
+.foot-logo .lw b{color:#fff;font-size:1.3rem}.foot-logo .lw small{color:#A9BDB2}
 .foot p{margin-top:1rem}
 .foot h2{color:#fff;font-size:1rem;font-weight:750}
 .foot ul{list-style:none;padding:0;margin-top:1rem;display:grid;gap:.5rem}
@@ -307,7 +313,7 @@ a{color:var(--green)}
 @media (max-width:640px){
   body{font-size:1rem;padding-bottom:4.5rem}
   .site-head .wrap{min-height:4.5rem}
-  .logo img{width:9.75rem}
+  .logo .lp{width:2.4rem;height:2.4rem}.logo .lw b{font-size:1.2rem}.logo .lw small{font-size:.7rem}
   .hero-actions .btn{flex:1 1 calc(50% - .5rem);padding-inline:.75rem;font-size:1rem;white-space:nowrap}
   .usps b{font-size:1rem}
   .cards,.steps,.towns{grid-template-columns:1fr}
@@ -354,7 +360,7 @@ a{color:var(--green)}
 
 <header class="site-head">
   <div class="wrap">
-    <a class="logo" href="/"><img src="../../src/wp-content/uploads/2026/11/aquapond-emblem-lockup.png" width="524" height="138" alt="Aqua Pond home"></a>
+    <a class="logo" href="/" aria-label="Aqua Pond home"><svg class="lp" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29" fill="none" stroke="currentColor" stroke-width="2.5" opacity=".35"/><circle cx="32" cy="32" r="22" fill="none" stroke="currentColor" stroke-width="2.5" opacity=".6"/><path d="M30 34 37.04 20.76A15 15 0 1 1 33.63 19.45Z" fill="var(--pad,#2E7D57)"/><g fill="#C7922C"><path d="M45 18c-1.6-3.4-.6-6.5 2-8.5 2.6 2 3.6 5.1 2 8.5Z"/><path d="M45.6 18.6c-3.6.4-6.1-1.4-7-4.6 3.2-1 6.2.2 7.6 3.4Z"/><path d="M48.4 18.6c3.6.4 6.1-1.4 7-4.6-3.2-1-6.2.2-7.6 3.4Z"/></g></svg><span class="lw"><b>Aqua Pond</b><small>Pond cleaning and care</small></span></a>
     <nav class="nav" id="nav" aria-label="Main">
       <a href="/" aria-current="page">Home</a>
       <a href="/pond-cleaning-services/">Pond cleaning</a>
@@ -665,7 +671,7 @@ a{color:var(--green)}
 <footer class="foot">
   <div class="wrap">
     <div>
-      <a class="foot-logo" href="/"><img src="../../src/wp-content/uploads/2026/11/aquapond-emblem-lockup.png" width="524" height="138" alt="Aqua Pond home" loading="lazy"></a>
+      <a class="foot-logo" href="/" aria-label="Aqua Pond home"><svg class="lp" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29" fill="none" stroke="currentColor" stroke-width="2.5" opacity=".35"/><circle cx="32" cy="32" r="22" fill="none" stroke="currentColor" stroke-width="2.5" opacity=".6"/><path d="M30 34 37.04 20.76A15 15 0 1 1 33.63 19.45Z" fill="var(--pad,#2E7D57)"/><g fill="#C7922C"><path d="M45 18c-1.6-3.4-.6-6.5 2-8.5 2.6 2 3.6 5.1 2 8.5Z"/><path d="M45.6 18.6c-3.6.4-6.1-1.4-7-4.6 3.2-1 6.2.2 7.6 3.4Z"/><path d="M48.4 18.6c3.6.4 6.1-1.4 7-4.6-3.2-1-6.2.2-7.6 3.4Z"/></g></svg><span class="lw"><b>Aqua Pond</b><small>Pond cleaning and care</small></span></a>
       <p>Pond cleaning, maintenance and repairs from Leighton Buzzard, covering Bedfordshire, Hertfordshire and Buckinghamshire.</p>
     </div>
     <div>
