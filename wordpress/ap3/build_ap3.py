@@ -213,6 +213,8 @@ def scale_rem(m):
 
 
 css = re.sub(r"(?<![\w.])(\d*\.?\d+)rem\b", scale_rem, css)
+# The wordmark is visual, not emphasis: a <b> there is flagged as repeated bold text on every page by SEO audits.
+css = css.replace(".lw b", ".lw .lw-n")
 FONT = "@font-face{font-family:\"AP3 Inter\";font-style:normal;font-weight:100 900;font-display:swap;src:url(/wp-content/uploads/ap3/fonts/inter-latin-wght-normal.woff2) format(\"woff2\")}\n"
 css = FONT + "/* AP3 new design. Built from concepts/home/index.html by wordpress/ap3/build_ap3.py. Do not edit by hand. */\n" + css
 
@@ -220,7 +222,7 @@ css = FONT + "/* AP3 new design. Built from concepts/home/index.html by wordpres
 sprite = between(html, '<svg width="0" height="0"', "</svg>")
 sprite = sprite.replace("<defs>", '<defs>\n    <symbol id="i-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></symbol>', 1)
 logo_svg = re.search(r'<svg class="lp".*?</svg>', html, re.S).group(0)
-lockup = logo_svg + '<span class="lw"><b>Aqua Pond</b><small>Pond cleaning and care</small></span>'
+lockup = logo_svg + '<span class="lw"><span class="lw-n">Aqua Pond</span><small>Pond cleaning and care</small></span>'
 
 MENU = [
     ("Pond cleaning", "/pond-cleaning-services/", [("Pond cleaning", "/pond-cleaning-services/"), ("Pond clearance", "/pond-clearance/")]),

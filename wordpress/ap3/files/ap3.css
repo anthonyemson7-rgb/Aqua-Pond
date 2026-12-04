@@ -61,7 +61,7 @@
 .ap3 .logo,.ap3 .foot-logo{display:inline-flex;align-items:center;gap:1.04rem;text-decoration:none;color:var(--green)}
 .ap3 .logo .lp{width:4.64rem;height:4.64rem;flex:none}
 .ap3 .lw{display:flex;flex-direction:column;line-height:1}
-.ap3 .lw b{font-size:2.32rem;font-weight:800;letter-spacing:-.03em;color:var(--deep)}
+.ap3 .lw .lw-n{font-size:2.32rem;font-weight:800;letter-spacing:-.03em;color:var(--deep)}
 .ap3 .lw small{font-size:1.248rem;font-weight:500;color:var(--muted);margin-top:0.48rem}
 .ap3 .nav{display:flex;align-items:center;gap:2.56rem;margin-left:auto}
 .ap3 .nav a{color:var(--deep);text-decoration:none;font-weight:650;font-size:1.5501rem;padding:0.64rem 0;border-bottom:2px solid transparent}
@@ -267,7 +267,7 @@
 .ap3 .foot .wrap{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.3fr;gap:4rem;padding-block:5.6rem}
 .ap3 .foot-logo{color:var(--mint);--pad:#6FD3A0}
 .ap3 .foot-logo .lp{width:4.16rem;height:4.16rem;flex:none}
-.ap3 .foot-logo .lw b{color:#fff;font-size:2.08rem}.ap3 .foot-logo .lw small{color:#A9BDB2}
+.ap3 .foot-logo .lw .lw-n{color:#fff;font-size:2.08rem}.ap3 .foot-logo .lw small{color:#A9BDB2}
 .ap3 .foot p{margin-top:1.6rem}
 .ap3 .foot h2{color:#fff;font-size:1.6rem;font-weight:750}
 .ap3 .foot ul{list-style:none;padding:0;margin-top:1.6rem;display:grid;gap:0.8rem}
@@ -305,7 +305,7 @@
 @media (max-width:640px){
   .ap3{font-size:1.6rem}
   .ap3 .site-head .wrap{min-height:7.2rem}
-  .ap3 .logo .lp{width:3.84rem;height:3.84rem}.ap3 .logo .lw b{font-size:1.92rem}.ap3 .logo .lw small{font-size:1.12rem}
+  .ap3 .logo .lp{width:3.84rem;height:3.84rem}.ap3 .logo .lw .lw-n{font-size:1.92rem}.ap3 .logo .lw small{font-size:1.12rem}
   .ap3 .hero-actions .btn{flex:1 1 calc(50% - 0.8rem);padding-inline:1.2rem;font-size:1.6rem;white-space:nowrap}
   .ap3 .usps b{font-size:1.6rem}
   .ap3 .cards,.ap3 .steps,.ap3 .towns{grid-template-columns:1fr}
