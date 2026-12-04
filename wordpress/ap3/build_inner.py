@@ -250,6 +250,8 @@ html .brxe-form .form-group.file label.choose-files{background:#2e7d57;color:#ff
 html .brxe-form .form-group.file label.choose-files:hover{background:#236445}
 /* one mobile bar site-wide: the AP3 tab bar from the footer */
 html .ap2-mbar{display:none!important}
+/* blog post breadcrumb: posts with several categories must wrap on phones */
+html .ap2 .ap2-crumbs{flex-wrap:wrap;row-gap:4px;min-width:0}
 html .ap2-cookie .ap2-cookie-title{font-weight:750!important;letter-spacing:-.015em}
 html .brxe-section.ap2,html .ap2{font-family:"AP3 Inter",Inter,Arial,sans-serif}
 html .ap2 em,html .ap2 i{font-style:normal}
