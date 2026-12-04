@@ -39,3 +39,28 @@ A second direction. View it at http://localhost:8000/concepts/home-2/.
   in `home-2/fonts/`).
 - **Seasons:** a 12-month strip shows when visits run, the best time for a full clean and when
   netting goes on.
+
+## Home page concept 3 (`home-3/`)
+
+"What's wrong with your pond?" View it at http://localhost:8000/concepts/home-3/.
+
+- **The main idea:** the hero is a working symptom checker. Visitors tick what they've noticed and
+  see the matching services, prices and reasons. Fish gasping or a stopped pump brings up a
+  "call us now" box.
+- **Hand-off to the form:** "Send a photo with these details" fills in the quote form with what
+  they ticked. On phones the bottom bar changes to "See my result" once something is ticked.
+- **Colour:** white, pond blue `#1E5B70`, pale water tint `#E7F0F2`, koi orange `#C2410C` only for
+  urgent problems.
+- **Type:** Bitter for headings, Atkinson Hyperlegible for text (SIL Open Font Licence).
+
+## Home page concept 4 (`home-4/`)
+
+"Your pond, month by month." View it at http://localhost:8000/concepts/home-4/.
+
+- **The main idea:** the hero is a 12-month dial that opens on the current month. Rings show
+  maintenance visits (February to December), the best time for a full clean (March to May) and
+  leaf netting (September to November). Picking a month shows what the pond needs then, and
+  which services and prices apply.
+- **Colour:** stone `#E9E7E2`, peat `#2A2420`, moss `#56683A`, marsh-marigold yellow `#E3B32C`,
+  leaf brown `#8A5A2B`.
+- **Type:** Newsreader for headings, Public Sans for text (SIL Open Font Licence).
