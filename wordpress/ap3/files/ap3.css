@@ -378,7 +378,9 @@
 .ap3 .qcard input[name="form-field-phone"]{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235B6E64' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z'/%3E%3C/svg%3E")}
 .ap3 .qcard input[name="form-field-town"]{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235B6E64' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z'/%3E%3Ccircle cx='12' cy='10' r='3'/%3E%3C/svg%3E")}
 /* Full form: two columns, long fields full width */
-.ap3 .big-form .brxe-form{grid-template-columns:1fr 1fr;gap:1.6rem}
+.ap3 .big-form{display:block;min-width:0}
+.ap3 .brxe-form,.ap3 .brxe-form .form-group{min-width:0}
+.ap3 .big-form .brxe-form{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.6rem}
 .ap3 .big-form .brxe-form .form-group:has(select),.ap3 .big-form .brxe-form .form-group:has(textarea),.ap3 .big-form .brxe-form .form-group.file,.ap3 .big-form .brxe-form .submit-button-wrapper{grid-column:1 / -1}
 .ap3 .big-form .qnote{margin-top:1.2rem}
 .ap3 .brxe-form .form-group.file{display:grid;gap:0.8rem}
@@ -406,7 +408,7 @@
 }
 @media (max-width:640px){
   html body{padding-bottom:7.2rem}
-  .ap3 .big-form .brxe-form{grid-template-columns:1fr}
+  .ap3 .big-form .brxe-form{grid-template-columns:minmax(0,1fr)}
 }
 
 .ap3 .foot-social{font-size:1.40rem}
