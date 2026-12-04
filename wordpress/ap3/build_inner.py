@@ -123,7 +123,23 @@ def boost(sel):
 QUIET = re.compile(r'quote|cite|text|lead|intro|small|body|caption|cap\b|desc|sub|note|meta|list|li\b|p\b|span', re.I)
 
 
-def transform(sel, decls):
+def family(name):
+    if name.startswith('--'):
+        return name
+    if name in ('font', 'letter-spacing', 'text-transform') or name.startswith('font-'):
+        return 'font'
+    if 'radius' in name:
+        return 'radius'
+    if name.startswith('border') or name.startswith('outline'):
+        return 'border'
+    if name.startswith('background'):
+        return 'bg'
+    if name.startswith('text-decoration'):
+        return 'deco'
+    return name
+
+
+def transform(sel, decls, fams=None, touched=None):
     if re.search(r'\.ap3\b|\.ap2h\b|\.ap2f\b|bricks-color-|#wpadminbar', sel):
         return None
     try:
@@ -164,6 +180,12 @@ def transform(sel, decls):
                 new = rc
         if new is not None:
             out.append('%s:%s%s' % (name, new, imp))
+            if touched is not None:
+                touched.add(family(name))
+        elif fams is not None and family(name) in fams:
+            out.append('%s:%s%s' % (name, val, imp))
+    if (heading or upper) and touched is not None:
+        touched.add('font')
     if heading:
         quiet = bool(QUIET.search(sel)) and not re.search(r'\bh[1-4]\b|title|head|big|-h\b', sel)
         out.append('font-weight:%s' % ('500' if quiet else '750'))
@@ -182,9 +204,14 @@ def transform(sel, decls):
 
 def build():
     css = SRC.read_text()
+    rules = list(walk(tinycss2.parse_stylesheet(css, skip_comments=True, skip_whitespace=True)))
+    fams = set()
+    for ctx, sel, decls in rules:
+        transform(sel, decls, touched=fams)
+    print('property groups re-declared:', sorted(f for f in fams if not f.startswith('--')))
     groups, order, seen = {}, [], set()
-    for ctx, sel, decls in walk(tinycss2.parse_stylesheet(css, skip_comments=True, skip_whitespace=True)):
-        t = transform(sel, decls)
+    for ctx, sel, decls in rules:
+        t = transform(sel, decls, fams=fams)
         if not t:
             continue
         key = (ctx,) + t
