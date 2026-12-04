@@ -36,24 +36,25 @@
   function two(n){return(n<10?'0':'')+n}
   function set(v){
     v=Math.max(0,Math.min(100,v));
-    scrub.style.setProperty('--pos',v+'%');
+    scrub.style.setProperty('--pos',(100-v)+'%');
     var m=Math.round(START+(END-START)*v/100),t=two(Math.floor(m/60))+':'+two(m%60);
     clock.textContent=t;
     range.setAttribute('aria-valuetext',t+(v<50?', mostly before':', mostly after'));
   }
-  range.addEventListener('input',function(){touched=true;set(+range.value)});
+  /* Before on the left, after on the right: the knob position is 100 minus the progress through the day. */
+  range.addEventListener('input',function(){touched=true;set(100-range.value)});
   range.addEventListener('pointerdown',function(){touched=true});
   set(0);
   var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   function sweep(){
     if(played)return;played=true;
-    if(reduce){range.value=55;set(55);return}
+    if(reduce){range.value=45;set(55);return}
     var t0=null,dur=2000;
     function step(ts){
       if(touched)return;
       if(!t0)t0=ts;
       var p=Math.min(1,(ts-t0)/dur),v=Math.round(55*(1-Math.pow(1-p,3)));
-      range.value=v;set(v);
+      range.value=100-v;set(v);
       if(p<1)requestAnimationFrame(step);
     }
     requestAnimationFrame(step);
