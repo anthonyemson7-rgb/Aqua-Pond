@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build the AP3 (new design) package for the live WordPress site from concepts/home/index.html.
 
-Output (in wordpress/ap3/dist/):
+Output (in wordpress/ap3/files/):
   ap3.css       concept CSS scoped under .ap3, rem values scaled for the site's 10px root
   ap3.js        menu, dropdowns, before/after scrubber, area checker
   header.html   site-wide header (icon sprite, logo, nav with dropdowns, quote button)
@@ -20,7 +20,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 SRC = ROOT / "concepts" / "home" / "index.html"
-OUT = Path(__file__).resolve().parent / "dist"
+OUT = Path(__file__).resolve().parent / "files"
 REM_SCALE = 1.6  # live site: html { font-size: 10px }
 
 html = SRC.read_text(encoding="utf-8")
