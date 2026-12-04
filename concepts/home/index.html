@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Aqua Pond | Pond cleaning and maintenance in Beds, Herts and Bucks (design concept)</title>
+<link rel="preload" href="fonts/young-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/hanken-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Young Serif";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/young-serif-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Hanken Grotesk";font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/hanken-grotesk-latin-wght-normal.woff2) format("woff2")}
+
+:root{
+  --pond:#1C2E26;
+  --pond-2:#26402F;
+  --lily:#3E6A4C;
+  --lily-dark:#2F5239;
+  --clear:#EDF1EA;
+  --paving:#D9D6C8;
+  --ochre:#B98A2E;
+  --white:#FFFFFF;
+  --muted:#4A5A50;
+  --rule:#C9CDBF;
+
+  --serif:"Young Serif",Georgia,serif;
+  --sans:"Hanken Grotesk",system-ui,sans-serif;
+
+  /* Classical scale: 14 16 18 21 24 30 36 48 60 72 */
+  --t-small:0.875rem;
+  --t-body:1.125rem;
+  --t-lead:1.3125rem;
+  --t-h3:1.5rem;
+  --t-h2:clamp(1.875rem,1.3rem + 1.8vw,2.75rem);
+  --t-h1:clamp(2.625rem,1.6rem + 3vw,3.75rem);
+
+  --gutter:clamp(1.25rem,4vw,3rem);
+  --max:78rem;
+  --band:clamp(4rem,9vw,7.5rem);
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--clear);color:var(--pond);font-family:var(--sans);font-size:var(--t-body);line-height:1.6;font-feature-settings:"kern","liga"}
+img{display:block;max-width:100%;height:auto}
+h1,h2,h3{font-family:var(--serif);font-weight:400;margin:0;color:inherit}
+p,ul,ol,dl,figure{margin:0}
+a{color:var(--lily);text-underline-offset:.18em;text-decoration-thickness:1px}
+a:hover{color:var(--lily-dark);text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--ochre);outline-offset:3px;border-radius:2px}
+.vh{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:1rem;top:-4rem;background:var(--pond);color:var(--white);padding:.75rem 1rem;z-index:50}
+.skip:focus{top:1rem}
+
+.wrap{max-width:var(--max);margin-inline:auto;padding-inline:var(--gutter)}
+.band{padding-block:var(--band)}
+.measure{max-width:34em}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.55em;min-height:3.25rem;padding:.8rem 1.5rem;border-radius:999px;font:600 1.0625rem/1.2 var(--sans);text-decoration:none;border:2px solid transparent;cursor:pointer;transition:background-color .15s,color .15s,border-color .15s}
+.btn-primary{background:var(--lily);color:var(--white)}
+.btn-primary:hover{background:var(--lily-dark);color:var(--white)}
+.btn-quiet{border-color:var(--lily);color:var(--lily);background:transparent}
+.btn-quiet:hover{background:var(--white);color:var(--lily-dark)}
+.btn svg{width:1.15em;height:1.15em;flex:none}
+
+/* Header */
+.site-head{border-bottom:1px solid var(--rule)}
+.site-head .wrap{display:flex;align-items:center;gap:2rem;min-height:5.5rem}
+.logo img{width:12.5rem}
+.nav{display:flex;gap:1.75rem;margin-left:auto}
+.nav a{color:var(--pond);text-decoration:none;font-size:1rem;font-weight:500}
+.nav a:hover{text-decoration:underline}
+.head-phone{font-weight:600;color:var(--pond);text-decoration:none;white-space:nowrap}
+.site-head .btn{min-height:2.75rem;padding:.55rem 1.2rem;font-size:1rem}
+
+/* Hero */
+.hero{padding-block:clamp(2.5rem,5vw,4.5rem) var(--band)}
+.hero .wrap{display:grid;grid-template-columns:repeat(12,1fr);grid-template-rows:1fr auto auto 1fr;column-gap:clamp(1rem,2.5vw,2.5rem)}
+.hero-title{grid-column:1 / span 5;grid-row:2}
+.hero-rest{grid-column:1 / span 5;grid-row:3}
+.hero-figure{grid-column:6 / span 7;grid-row:1 / -1;align-self:center;margin:0}
+.hero h1{font-size:var(--t-h1);line-height:1.02;letter-spacing:-.015em}
+.hero-lead{font-size:var(--t-lead);line-height:1.5;margin-top:1.5rem;color:var(--muted)}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:2rem}
+.hero-proof{margin-top:1.5rem;font-size:1rem;color:var(--muted)}
+.nowrap{white-space:nowrap}
+.stars{color:var(--ochre);letter-spacing:.08em;margin-right:.35em}
+
+/* Before/after scrubber */
+.scrub{position:relative;border-radius:6px;overflow:hidden;background:var(--pond);aspect-ratio:4 / 3;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.scrub img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.scrub .after{clip-path:inset(0 calc(100% - var(--pos,0%)) 0 0)}
+.scrub-line{position:absolute;top:0;bottom:0;left:var(--pos,0%);width:3px;margin-left:-1.5px;background:var(--ochre);pointer-events:none}
+.scrub-knob{position:absolute;top:50%;left:var(--pos,0%);width:3.25rem;height:3.25rem;margin:-1.625rem 0 0 -1.625rem;border-radius:50%;background:var(--ochre);color:var(--pond);display:grid;place-items:center;box-shadow:0 0 0 4px rgba(28,46,38,.35);pointer-events:none}
+.scrub-knob svg{width:1.5rem;height:1.5rem}
+.scrub input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize}
+.scrub input:focus-visible ~ .scrub-knob{outline:3px solid var(--white);outline-offset:3px}
+
+.clock{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;margin-top:1.1rem}
+.clock-time{font-family:var(--serif);font-size:clamp(3rem,2rem + 4vw,5.25rem);line-height:.9;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.clock-note{font-size:1rem;color:var(--muted);max-width:21em}
+.clock-note strong{color:var(--pond);font-weight:600}
+
+/* Prices */
+.prices .wrap{display:grid;grid-template-columns:repeat(12,1fr);column-gap:clamp(1rem,2.5vw,2.5rem);row-gap:2.5rem}
+.prices-intro{grid-column:1 / span 5}
+.prices-list{grid-column:6 / span 7}
+h2{font-size:var(--t-h2);line-height:1.08;letter-spacing:-.01em}
+.prices-intro p{margin-top:1.25rem;color:var(--muted)}
+.price-group + .price-group{margin-top:3rem}
+.price-group h3{font-size:var(--t-h3);line-height:1.2}
+.price-group > p{margin-top:.5rem;color:var(--muted)}
+.price-rows{list-style:none;padding:0;margin-top:1.25rem;border-top:1px solid var(--rule)}
+.price-rows li{display:flex;align-items:baseline;gap:.75rem;padding:.85rem 0;border-bottom:1px solid var(--rule)}
+.price-rows .what{flex:0 1 auto;min-width:0}
+.price-rows .lead{flex:1;border-bottom:2px dotted var(--rule);transform:translateY(-.3em);min-width:1.5rem}
+.price-rows .cost{flex:none;font-family:var(--serif);font-size:1.3125rem;font-variant-numeric:tabular-nums}
+.price-group .more{display:inline-block;margin-top:1rem;font-weight:600}
+
+/* Day of a clean */
+.day{background:var(--paving)}
+.day-head{display:grid;grid-template-columns:repeat(12,1fr);column-gap:clamp(1rem,2.5vw,2.5rem)}
+.day-head h2{grid-column:1 / span 6}
+.day-head p{grid-column:8 / span 5;color:var(--muted);align-self:end}
+.timeline{list-style:none;padding:0;margin-top:3.5rem;display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(1rem,2.5vw,2.5rem);position:relative;counter-reset:step}
+.timeline::before{content:"";position:absolute;left:0;right:0;top:1.25rem;height:2px;background:var(--pond);opacity:.25}
+.timeline li{position:relative;counter-increment:step}
+.timeline li::before{content:counter(step);display:grid;place-items:center;width:2.5rem;height:2.5rem;border-radius:50%;background:var(--pond);color:var(--clear);font-family:var(--serif);font-size:1.125rem;position:relative}
+.timeline h3{font-size:1.3125rem;line-height:1.25;margin-top:1.25rem}
+.timeline p{margin-top:.5rem;color:var(--muted);font-size:1rem}
+.timeline-ends{display:flex;justify-content:space-between;margin-top:2.5rem;padding-top:1rem;border-top:1px solid rgba(28,46,38,.2);font-size:1rem;color:var(--muted)}
+.timeline-ends b{font-family:var(--serif);font-weight:400;color:var(--pond);font-size:1.3125rem;margin-right:.4em}
+
+/* Fish */
+.fish{background:var(--pond);color:var(--clear)}
+.fish .wrap{display:grid;grid-template-columns:repeat(12,1fr);column-gap:clamp(1rem,2.5vw,2.5rem);row-gap:2.5rem;align-items:center}
+.fish-photo{grid-column:1 / span 6}
+.fish-photo img{border-radius:6px}
+.fish-photo figcaption{margin-top:.75rem;font-size:var(--t-small);color:#B8C4BA}
+.fish-copy{grid-column:8 / span 5}
+.fish-copy p{margin-top:1.25rem;color:#D3DCD3}
+.checks{list-style:none;padding:0;margin-top:1.75rem}
+.checks li{padding:.8rem 0 .8rem 2rem;border-top:1px solid rgba(237,241,234,.18);position:relative}
+.checks li::before{content:"";position:absolute;left:.15rem;top:1.25rem;width:.9rem;height:.45rem;border-left:2px solid var(--ochre);border-bottom:2px solid var(--ochre);transform:rotate(-45deg)}
+
+/* Second result */
+.result .wrap > h2{max-width:16em}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:clamp(.75rem,2vw,1.5rem);margin-top:2.5rem}
+.pair figure img{border-radius:6px;aspect-ratio:4 / 3;object-fit:cover;width:100%}
+.pair figcaption{margin-top:.6rem;font-size:1rem;color:var(--muted)}
+.pair figcaption b{color:var(--pond);font-weight:600}
+.result-foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:1rem;margin-top:1.5rem}
+.result-foot p{max-width:36em;color:var(--muted)}
+.result-foot a{font-weight:600}
+
+/* Seasons */
+.seasons{border-top:1px solid var(--rule)}
+.seasons h2{max-width:20em}
+.season-grid{display:grid;grid-template-columns:repeat(4,1fr);margin-top:3rem;border-top:2px solid var(--pond)}
+.season{padding:1.25rem clamp(.75rem,2vw,1.5rem) 0 0}
+.season + .season{padding-left:clamp(.75rem,2vw,1.5rem);border-left:1px solid var(--rule)}
+.season .months{font-size:var(--t-small);color:var(--muted);font-variant-numeric:tabular-nums}
+.season h3{font-size:var(--t-h3);margin-top:.25rem}
+.season p{margin-top:.75rem;font-size:1rem}
+.seasons-note{margin-top:2.5rem;color:var(--muted);max-width:40em}
+
+/* Reviews */
+.reviews{background:var(--white)}
+.reviews-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:1rem}
+.reviews-head a{font-weight:600}
+.quotes{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:clamp(1.5rem,3vw,3rem);margin-top:3rem;align-items:start}
+.quotes blockquote{margin:0}
+.quotes blockquote p{font-family:var(--serif);font-size:var(--t-lead);line-height:1.35}
+.quotes blockquote:first-child p{font-size:clamp(1.5rem,1.1rem + 1.4vw,2.25rem);line-height:1.2}
+.quotes footer{margin-top:1rem;font-size:1rem;color:var(--muted)}
+
+/* Anthony */
+.owner .wrap{display:grid;grid-template-columns:repeat(12,1fr);column-gap:clamp(1rem,2.5vw,2.5rem);row-gap:1.5rem}
+.owner h2{grid-column:1 / span 5}
+.owner-copy{grid-column:7 / span 6}
+.owner-copy p + p{margin-top:1.1rem}
+.owner-copy a{display:inline-block;margin-top:1.25rem;font-weight:600}
+
+/* FAQ */
+.faq{border-top:1px solid var(--rule)}
+.faq .wrap{display:grid;grid-template-columns:repeat(12,1fr);column-gap:clamp(1rem,2.5vw,2.5rem);row-gap:2rem}
+.faq-head{grid-column:1 / span 5}
+.faq-head a{display:inline-block;margin-top:1rem;font-weight:600}
+.faq-list{grid-column:6 / span 7;border-top:1px solid var(--rule)}
+.faq details{border-bottom:1px solid var(--rule)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:1rem;align-items:center;padding:1.15rem 0;font-family:var(--serif);font-size:1.3125rem;line-height:1.3}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";flex:none;width:.7rem;height:.7rem;border-right:2px solid var(--lily);border-bottom:2px solid var(--lily);transform:rotate(45deg) translateY(-25%);transition:transform .2s}
+.faq details[open] summary::after{transform:rotate(-135deg) translateY(-25%)}
+.faq details p{padding:0 0 1.25rem;color:var(--muted);max-width:36em}
+
+/* Quote form */
+.quote{background:var(--lily);color:var(--white)}
+.quote .wrap{display:grid;grid-template-columns:repeat(12,1fr);column-gap:clamp(1rem,2.5vw,2.5rem);row-gap:2.5rem}
+.quote-intro{grid-column:1 / span 5}
+.quote-intro p{margin-top:1.25rem;color:#E3ECE4}
+.quote-intro ul{list-style:none;padding:0;margin-top:2rem}
+.quote-intro li + li{margin-top:.6rem}
+.quote-intro a{color:var(--white);font-weight:600}
+.quote-form{grid-column:7 / span 6;background:var(--clear);color:var(--pond);border-radius:6px;padding:clamp(1.25rem,3vw,2.25rem);display:grid;grid-template-columns:1fr 1fr;gap:1.1rem}
+.field{display:grid;gap:.4rem}
+.field.full{grid-column:1 / -1}
+.field label,.field .label{font-weight:600;font-size:1rem}
+.field .hint{font-size:var(--t-small);color:var(--muted);font-weight:400}
+.field input,.field textarea{font:inherit;font-size:1rem;color:var(--pond);background:var(--white);border:1px solid #AEB6A9;border-radius:4px;padding:.75rem .9rem;min-height:3rem;width:100%}
+.field textarea{min-height:7rem;resize:vertical}
+.field input:focus-visible,.field textarea:focus-visible{outline:3px solid var(--ochre);outline-offset:1px;border-color:var(--pond)}
+.drop{display:grid;place-items:center;text-align:center;gap:.25rem;border:2px dashed #AEB6A9;border-radius:4px;background:var(--white);padding:1.5rem 1rem;cursor:pointer}
+.drop:hover{border-color:var(--lily)}
+.drop strong{color:var(--lily)}
+.drop input{position:absolute;opacity:0;width:1px;height:1px}
+.drop:has(input:focus-visible){outline:3px solid var(--ochre);outline-offset:2px}
+.quote-form .btn{grid-column:1 / -1;width:100%}
+.form-note{grid-column:1 / -1;font-size:var(--t-small);color:var(--muted)}
+.form-status{grid-column:1 / -1;font-weight:600;color:var(--lily-dark)}
+.form-status:empty{display:none}
+
+/* Footer */
+.foot{background:var(--pond);color:#C9D3CA;padding-block:4rem;font-size:1rem}
+.foot .wrap{display:grid;grid-template-columns:2fr 1fr 1fr;gap:2.5rem}
+.foot h2{font-size:1.3125rem;color:var(--clear)}
+.foot p + p{margin-top:.5rem}
+.foot a{color:var(--clear)}
+.foot ul{list-style:none;padding:0;margin-top:.75rem}
+.foot li + li{margin-top:.4rem}
+.foot-small{grid-column:1 / -1;border-top:1px solid rgba(237,241,234,.15);padding-top:1.5rem;font-size:var(--t-small)}
+
+/* Mobile action bar */
+.bar{display:none}
+
+@media (max-width:1100px){
+  .nav{display:none}
+  .head-phone{margin-left:auto}
+}
+@media (max-width:900px){
+  .hero-title,.hero-rest,.hero-figure,.prices-intro,.prices-list,.day-head h2,.day-head p,.fish-photo,.fish-copy,.owner h2,.owner-copy,.faq-head,.faq-list,.quote-intro,.quote-form{grid-column:1 / -1}
+  .hero .wrap{grid-template-rows:none}
+  .hero-title,.hero-rest,.hero-figure{grid-row:auto}
+  .hero-figure{margin-top:1.75rem}
+  .hero-rest{order:2;margin-top:1.75rem}
+  .hero-rest .hero-lead{margin-top:0}
+  .hero{padding-top:2rem}
+  .day-head p{margin-top:1.25rem}
+  .timeline{grid-template-columns:1fr 1fr;row-gap:2.5rem}
+  .timeline::before{display:none}
+  .quotes{grid-template-columns:1fr}
+  .season-grid{grid-template-columns:1fr 1fr}
+  .season:nth-child(3){border-left:0;padding-left:0}
+  .season:nth-child(n+3){margin-top:2rem}
+  .foot .wrap{grid-template-columns:1fr 1fr}
+  .foot .wrap > div:first-child{grid-column:1 / -1}
+}
+@media (max-width:640px){
+  body{font-size:1.0625rem}
+  .site-head .btn,.head-phone{display:none}
+  .site-head .wrap{min-height:4.5rem}
+  .logo img{width:10.5rem}
+  .hero-actions .btn{flex:1 1 100%}
+  .clock{flex-direction:column;align-items:flex-start;gap:.5rem}
+  .timeline{grid-template-columns:1fr}
+  .pair{grid-template-columns:1fr}
+  .season-grid{grid-template-columns:1fr}
+  .season,.season + .season{border-left:0;padding-left:0;padding-top:1.25rem}
+  .season + .season{border-top:1px solid var(--rule);margin-top:1.25rem}
+  .quote-form{grid-template-columns:1fr}
+  .foot .wrap{grid-template-columns:1fr}
+  .foot{padding-bottom:7rem}
+  .bar{display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:.5rem;position:fixed;left:0;right:0;bottom:0;z-index:20;padding:.6rem .75rem calc(.6rem + env(safe-area-inset-bottom));background:var(--clear);border-top:1px solid var(--rule)}
+  .bar .btn{min-height:3rem;padding:.5rem;font-size:1rem}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none!important}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="logo" href="/"><img src="../../src/wp-content/uploads/2026/11/aquapond-emblem-lockup.png" width="524" height="138" alt="Aqua Pond home"></a>
+    <nav class="nav" aria-label="Main">
+      <a href="/pond-cleaning-services/">Pond cleaning</a>
+      <a href="/pond-maintenance-services/">Maintenance</a>
+      <a href="/our-work/">Our work</a>
+      <a href="/areas-we-cover/">Areas</a>
+      <a href="/about-us-aqua-pond-specialist/">About</a>
+    </nav>
+    <a class="head-phone" href="tel:01525552150">01525 552150</a>
+    <a class="btn btn-primary" href="#quote">Get a free quote</a>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="hero" aria-labelledby="hero-title">
+  <div class="wrap">
+    <h1 class="hero-title" id="hero-title">Clear water. Healthy fish. Your weekends back.</h1>
+    <div class="hero-rest">
+      <p class="hero-lead">Anthony and the team clean and look after garden and koi ponds across Bedfordshire, Hertfordshire and Buckinghamshire. Full cleans from £250, with a written price before we start.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#quote">Send a photo for a quote</a>
+        <a class="btn btn-quiet" href="https://api.whatsapp.com/send?phone=443300432546">
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.2-.2-.5-.3Z"/></svg>
+          WhatsApp a photo
+        </a>
+      </div>
+      <p class="hero-proof"><span class="stars" aria-hidden="true">★★★★★</span><a href="https://www.google.com/maps/search/?api=1&amp;query=Aqua%20Pond&amp;query_place_id=ChIJq-VISABRdkgRT1sEkUi5UVY">4.9 on Google from 100+ reviews</a>. Or call <a class="nowrap" href="tel:01525552150">01525 552150</a>.</p>
+    </div>
+
+    <figure class="hero-figure">
+      <div class="scrub" id="scrub" style="--pos:0%">
+        <img src="../../src/wp-content/uploads/2026/11/20230425_083119-scaled-1-1024x768.webp" width="1024" height="768" alt="Round brick pond at 08:31: dark, murky water full of debris." fetchpriority="high">
+        <img class="after" src="../../src/wp-content/uploads/2026/11/20230425_130940-scaled-1-1024x768.webp" width="1024" height="768" alt="The same pond at 13:09: drained, pressure washed and refilling with clean water.">
+        <input type="range" id="scrub-range" min="0" max="100" value="0" step="1" aria-label="Compare the pond before and after the clean" aria-valuetext="08:31, before">
+        <span class="scrub-line" aria-hidden="true"></span>
+        <span class="scrub-knob" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6-6 6 6 6M15 6l6 6-6 6"/></svg></span>
+      </div>
+      <figcaption class="clock">
+        <span class="clock-time" id="clock" aria-hidden="true">08:31</span>
+        <span class="clock-note"><strong>One morning, one pond.</strong> Drag across the photo to see it go from murky at 08:31 to refilling clean at 13:09.</span>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="band prices" aria-labelledby="prices-title">
+  <div class="wrap">
+    <div class="prices-intro">
+      <h2 id="prices-title">One clean to reset it. Regular visits to keep it that way.</h2>
+      <p>Prices cover ponds within 25 miles of Leighton Buzzard. The final figure depends on size, condition and when the pond was last cleaned, so send a photo and you'll have it in writing, usually within one working day.</p>
+    </div>
+    <div class="prices-list">
+      <div class="price-group">
+        <h3>One-off full clean</h3>
+        <p>Drained, de-silted and pressure washed, with pumps, filters and UV serviced while everything's out. Half a day to a full day for most ponds.</p>
+        <ul class="price-rows">
+          <li><span class="what">Small pond</span><span class="lead" aria-hidden="true"></span><span class="cost">from £250</span></li>
+          <li><span class="what">Medium pond</span><span class="lead" aria-hidden="true"></span><span class="cost">from £350</span></li>
+          <li><span class="what">Large pond</span><span class="lead" aria-hidden="true"></span><span class="cost">from £600</span></li>
+        </ul>
+        <a class="more" href="/pond-cleaning-services/">About pond cleaning</a>
+      </div>
+      <div class="price-group">
+        <h3>Maintenance and repairs</h3>
+        <p>Visits run monthly from February to December: filters cleaned, blanket weed treated, equipment checked and problems caught early. Pond Care Deluxe adds a full clean and covers five visits a year.</p>
+        <ul class="price-rows">
+          <li><span class="what">Maintenance visit</span><span class="lead" aria-hidden="true"></span><span class="cost">£125–£165</span></li>
+          <li><span class="what">Pond Care Deluxe</span><span class="lead" aria-hidden="true"></span><span class="cost">from £1,500 a year</span></li>
+          <li><span class="what">Emergency call-out</span><span class="lead" aria-hidden="true"></span><span class="cost">from £165</span></li>
+        </ul>
+        <a class="more" href="/pond-maintenance-services/">About maintenance plans</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band day" aria-labelledby="day-title">
+  <div class="wrap">
+    <div class="day-head">
+      <h2 id="day-title">What happens on the day of a full clean.</h2>
+      <p>You don't need to be home. We just need to reach the pond, an outside tap and a power socket.</p>
+    </div>
+    <ol class="timeline">
+      <li><h3>Fish into holding tanks</h3><p>1,500-litre tanks, filled from your own pond and aerated the whole time.</p></li>
+      <li><h3>Drained and pressure washed</h3><p>Silt lifted out with a professional pond vacuum, then the liner washed down.</p></li>
+      <li><h3>Pumps, filters and UV serviced</h3><p>Cleaned and checked while everything's out. Spare Oase parts are on the van.</p></li>
+      <li><h3>Refilled and settled</h3><p>Fresh water dechlorinated, beneficial bacteria added, then your fish go home.</p></li>
+    </ol>
+    <p class="timeline-ends"><span><b>08:31</b>arrival at the round brick pond</span><span><b>13:09</b>refilling with clean water</span></p>
+  </div>
+</section>
+
+<section class="band fish" aria-labelledby="fish-title">
+  <div class="wrap">
+    <figure class="fish-photo">
+      <img src="../../src/wp-content/uploads/2026/11/20230214_161936-scaled-1-1024x768.webp" width="1024" height="768" alt="A round holding tank beside a partly drained garden pond, surrounded by trees." loading="lazy">
+      <figcaption>A holding tank set up beside the pond, so the fish stay close to home all day.</figcaption>
+    </figure>
+    <div class="fish-copy">
+      <h2 id="fish-title">Your fish never leave their own water.</h2>
+      <p>Before we drain anything, your fish go into holding tanks filled from your pond, with air pumps running the whole time. They only go back once the fresh water has been treated and is stable.</p>
+      <ul class="checks">
+        <li>1,500-litre holding tanks with aeration</li>
+        <li>Filled with your own pond water</li>
+        <li>Fresh water dechlorinated before the fish go back</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="band result" aria-labelledby="result-title">
+  <div class="wrap">
+    <h2 id="result-title">Wildlife ponds get the same care, minus the fish tanks.</h2>
+    <div class="pair">
+      <figure>
+        <img src="../../src/wp-content/uploads/2026/11/pond-cleaning-leighton-buzzard-before.avif" width="1024" height="768" alt="A wildlife pond in Leighton Buzzard hidden under reeds and duckweed." loading="lazy">
+        <figcaption><b>Before.</b> Choked with reeds and duckweed.</figcaption>
+      </figure>
+      <figure>
+        <img src="../../src/wp-content/uploads/2026/11/pond-cleaning-leighton-buzzard-after.avif" width="1024" height="768" alt="The same wildlife pond after cleaning, with open water and replanted marginals." loading="lazy">
+        <figcaption><b>After.</b> Liner cleaned, marginals thinned and replanted.</figcaption>
+      </figure>
+    </div>
+    <div class="result-foot">
+      <p>Every photo here is a real customer pond, taken by us on the day.</p>
+      <a href="/our-work/">See all six case studies</a>
+    </div>
+  </div>
+</section>
+
+<section class="band seasons" aria-labelledby="seasons-title">
+  <div class="wrap">
+    <h2 id="seasons-title">Every season asks something different of your pond.</h2>
+    <div class="season-grid">
+      <div class="season"><span class="months">March to May</span><h3>Spring</h3><p>The best time for a full clean: before fish become active and algae takes hold for the year.</p></div>
+      <div class="season"><span class="months">June to August</span><h3>Summer</h3><p>Warm water holds less oxygen and blanket weed thrives. Monthly visits keep both in check.</p></div>
+      <div class="season"><span class="months">September to November</span><h3>Autumn</h3><p>Netting goes on before the leaves drop, so they never sink and rot into next year's sludge.</p></div>
+      <div class="season"><span class="months">December to February</span><h3>Winter</h3><p>Fish slow right down. Keep a patch ice-free, keep leaves out, and book your spring clean early.</p></div>
+    </div>
+    <p class="seasons-note">March to November is our busiest time, so it's worth booking your clean early.</p>
+  </div>
+</section>
+
+<section class="band reviews" aria-labelledby="reviews-title">
+  <div class="wrap">
+    <div class="reviews-head">
+      <h2 id="reviews-title">What customers say.</h2>
+      <a href="https://www.google.com/maps/search/?api=1&amp;query=Aqua%20Pond&amp;query_place_id=ChIJq-VISABRdkgRT1sEkUi5UVY"><span class="stars" aria-hidden="true">★★★★★</span>Read all 100+ Google reviews</a>
+    </div>
+    <div class="quotes">
+      <blockquote><p>“He completely transformed our pond; it is now clear, shiny, and looks brand new.”</p><footer>R J, Google review</footer></blockquote>
+      <blockquote><p>“Our pond now looks fab and has gone from green to clean in a few hours.”</p><footer>Sam Gilmore, Google review</footer></blockquote>
+      <blockquote><p>“I had my annual pond cleaning recently by Aqua Pond and was completely satisfied with the results as usual.”</p><footer>Brendan Spillane, Google review</footer></blockquote>
+    </div>
+  </div>
+</section>
+
+<section class="band owner" aria-labelledby="owner-title">
+  <div class="wrap">
+    <h2 id="owner-title">A small team, run by Anthony. Not a call centre.</h2>
+    <div class="owner-copy">
+      <p>Anthony started with his own tanks and ponds, then spent years at the UK's largest importer of marine fish and corals before founding Aqua Pond. Today he and the team look after hundreds of ponds from their base in Leighton Buzzard.</p>
+      <p>You deal with him directly, from the first photo you send to the last visit of the season. We fit Oase pumps and filters, and we're a Froglife corporate sponsor, supporting the frogs, toads and newts that make a pond worth having.</p>
+      <a href="/about-us-aqua-pond-specialist/">More about us</a>
+    </div>
+  </div>
+</section>
+
+<section class="band faq" aria-labelledby="faq-title">
+  <div class="wrap">
+    <div class="faq-head">
+      <h2 id="faq-title">Before you book.</h2>
+      <a href="/faqs/">Read all FAQs</a>
+    </div>
+    <div class="faq-list">
+      <details><summary>How much does a pond clean cost?</summary><p>Full cleans start from £250 for a small pond, £350 for medium and £600 for large, within 25 miles of Leighton Buzzard. The final price depends on condition and when it was last cleaned. Send a photo and you'll get a written quote before any work starts.</p></details>
+      <details><summary>Is cleaning safe for my fish?</summary><p>Yes. Fish go into 1,500-litre aerated holding tanks of their own pond water, and only go back once the fresh water has been treated and is stable.</p></details>
+      <details><summary>How often does a pond need cleaning?</summary><p>It depends on the pond and its filtration. Wildlife ponds usually need a full clean every one to two years; well-filtered koi ponds around every three. Maintenance visits keep the water balanced in between.</p></details>
+      <details><summary>Can you fix pumps and filters too?</summary><p>Yes. We carry spare Oase pump and filter parts, so many faults are fixed on the same visit. Emergency call-outs start from £165, usually within a couple of hours during business hours.</p></details>
+      <details><summary>Do you take card payments?</summary><p>Yes, on every job.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="band quote" id="quote" aria-labelledby="quote-title">
+  <div class="wrap">
+    <div class="quote-intro">
+      <h2 id="quote-title">Send us a photo of your pond.</h2>
+      <p>Add your town and what's bothering you. We usually reply within one working day with a written price. The quote is free and there's no obligation.</p>
+      <ul>
+        <li>Call <a href="tel:01525552150">01525 552150</a></li>
+        <li>Or <a href="https://api.whatsapp.com/send?phone=443300432546">send photos on WhatsApp</a></li>
+        <li><a href="/areas-we-cover/">Check we cover your area</a></li>
+      </ul>
+    </div>
+    <form class="quote-form" id="quote-form" novalidate>
+      <div class="field"><label for="f-name">Your name</label><input id="f-name" name="name" autocomplete="name" required></div>
+      <div class="field"><label for="f-phone">Phone</label><input id="f-phone" name="phone" type="tel" autocomplete="tel" required></div>
+      <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email"></div>
+      <div class="field"><label for="f-town">Town or postcode</label><input id="f-town" name="town" autocomplete="postal-code" required></div>
+      <div class="field full"><label for="f-msg">What's bothering you about the pond? <span class="hint">Optional</span></label><textarea id="f-msg" name="message"></textarea></div>
+      <div class="field full">
+        <span class="label" id="f-photos-label">Photos of the pond</span>
+        <label class="drop" for="f-photos">
+          <input id="f-photos" name="photos" type="file" accept="image/*" multiple aria-labelledby="f-photos-label">
+          <strong>Add photos</strong>
+          <span class="hint" id="f-photos-hint">One wide shot of the whole pond helps most.</span>
+        </label>
+      </div>
+      <button class="btn btn-primary" type="submit">Send for a free quote</button>
+      <p class="form-status" id="form-status" role="status"></p>
+      <p class="form-note">We only use your details to reply to this enquiry.</p>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div>
+      <h2>Aqua Pond</h2>
+      <p>Pond cleaning, maintenance and repairs from Leighton Buzzard, covering Bedfordshire, Hertfordshire and Buckinghamshire.</p>
+      <p><a href="tel:01525552150">01525 552150</a><br><a href="mailto:info@aquapond.co.uk">info@aquapond.co.uk</a></p>
+    </div>
+    <div>
+      <h2>Services</h2>
+      <ul>
+        <li><a href="/pond-cleaning-services/">Pond cleaning</a></li>
+        <li><a href="/pond-maintenance-services/">Maintenance plans</a></li>
+        <li><a href="/pond-filtration-systems/">Filtration systems</a></li>
+        <li><a href="/our-work/">Our work</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Company</h2>
+      <ul>
+        <li><a href="/about-us-aqua-pond-specialist/">About us</a></li>
+        <li><a href="/areas-we-cover/">Areas we cover</a></li>
+        <li><a href="/faqs/">FAQs</a></li>
+        <li><a href="/contact-us/">Contact</a></li>
+      </ul>
+    </div>
+    <p class="foot-small"><a href="/privacy-policy/">Privacy policy</a> &nbsp; <a href="/terms-and-conditions/">Terms and conditions</a></p>
+  </div>
+</footer>
+
+<nav class="bar" aria-label="Quick contact">
+  <a class="btn btn-quiet" href="tel:01525552150">Call</a>
+  <a class="btn btn-quiet" href="https://api.whatsapp.com/send?phone=443300432546">WhatsApp</a>
+  <a class="btn btn-primary" href="#quote">Free quote</a>
+</nav>
+
+<script>
+(function(){
+  var scrub=document.getElementById('scrub'),range=document.getElementById('scrub-range'),clock=document.getElementById('clock');
+  var START=8*60+31,END=13*60+9;
+  function two(n){return(n<10?'0':'')+n}
+  function set(v){
+    v=Math.max(0,Math.min(100,v));
+    scrub.style.setProperty('--pos',v+'%');
+    var m=Math.round(START+(END-START)*v/100),t=two(Math.floor(m/60))+':'+two(m%60);
+    clock.textContent=t;
+    range.setAttribute('aria-valuetext',t+(v<50?', mostly before':', mostly after'));
+  }
+  range.addEventListener('input',function(){set(+range.value)});
+  set(0);
+
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var touched=false;
+  range.addEventListener('pointerdown',function(){touched=true});
+  range.addEventListener('keydown',function(){touched=true});
+  function intro(){
+    if(reduce){range.value=55;set(55);return}
+    var t0=null,dur=2200,target=55;
+    function ease(x){return 1-Math.pow(1-x,3)}
+    function step(ts){
+      if(touched)return;
+      if(!t0)t0=ts;
+      var p=Math.min(1,(ts-t0)/dur),v=Math.round(target*ease(p));
+      range.value=v;set(v);
+      if(p<1)requestAnimationFrame(step);
+    }
+    setTimeout(function(){requestAnimationFrame(step)},600);
+  }
+  var imgs=scrub.querySelectorAll('img'),n=0;
+  imgs.forEach(function(i){if(i.complete){n++}else{i.addEventListener('load',function(){if(++n===imgs.length)intro()})}});
+  if(n===imgs.length)intro();
+
+  var photos=document.getElementById('f-photos'),hint=document.getElementById('f-photos-hint');
+  photos.addEventListener('change',function(){
+    var c=photos.files.length;
+    hint.textContent=c?c+(c===1?' photo added':' photos added'):'One wide shot of the whole pond helps most.';
+  });
+  document.getElementById('quote-form').addEventListener('submit',function(e){
+    e.preventDefault();
+    var f=e.target,missing=[].filter.call(f.querySelectorAll('[required]'),function(i){return!i.value.trim()});
+    var s=document.getElementById('form-status');
+    if(missing.length){
+      s.textContent='Add your '+missing.map(function(i){return f.querySelector('label[for="'+i.id+'"]').textContent.toLowerCase().replace('your ','')}).join(', ')+' so we can reply.';
+      missing[0].focus();return;
+    }
+    s.textContent='Design preview: on the live site this sends your details and photos to Aqua Pond.';
+  });
+})();
+</script>
+</body>
+</html>
