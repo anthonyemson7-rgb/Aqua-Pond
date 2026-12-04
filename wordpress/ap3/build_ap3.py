@@ -215,6 +215,8 @@ def scale_rem(m):
 css = re.sub(r"(?<![\w.])(\d*\.?\d+)rem\b", scale_rem, css)
 # The wordmark is visual, not emphasis: a <b> there is flagged as repeated bold text on every page by SEO audits.
 css = css.replace(".lw b", ".lw .lw-n")
+# Footer column titles are labels, not headings: Seobility counts every h2 towards "too many headings".
+css = css.replace(".foot h2{color:#fff;font-size:1.6rem;font-weight:750}", ".foot .foot-h{margin:0;color:#fff;font-size:1.6rem;font-weight:750;line-height:1.15;letter-spacing:-.015em}")
 # White on ochre is 2.8:1 (fails WCAG AA). Dark green on ochre is 5.7:1; the hover goes lighter (6.7:1) so it still passes.
 css = css.replace("btn-ochre{background:var(--ochre);color:#fff}", "btn-ochre{background:var(--ochre);color:var(--deep)}")
 css = css.replace("btn-ochre:hover{background:var(--ochre-dark);color:#fff}", "btn-ochre:hover{background:#D6A040;color:var(--deep)}")
@@ -301,8 +303,8 @@ footer_html = f"""<div class="ap3">
       <p class="foot-social"><a href="https://www.facebook.com/aquapondltd" rel="noopener" target="_blank">Facebook</a> &nbsp;·&nbsp; <a href="https://www.instagram.com/aquapondltd/" rel="noopener" target="_blank">Instagram</a> &nbsp;·&nbsp; <a href="https://uk.pinterest.com/aquariumandpondmaintenance/" rel="noopener" target="_blank">Pinterest</a></p>
     </div>
     <div>
-      <h2>Services</h2>
-      <ul>
+      <div class="foot-h" id="foot-h-services">Services</div>
+      <ul aria-labelledby="foot-h-services">
         <li><a href="/pond-cleaning-services/">Pond cleaning</a></li>
         <li><a href="/pond-clearance/">Pond clearance</a></li>
         <li><a href="/pond-maintenance-services/">Maintenance plans</a></li>
@@ -312,8 +314,8 @@ footer_html = f"""<div class="ap3">
       </ul>
     </div>
     <div>
-      <h2>Useful links</h2>
-      <ul>
+      <div class="foot-h" id="foot-h-links">Useful links</div>
+      <ul aria-labelledby="foot-h-links">
         <li><a href="/about-us-aqua-pond-specialist/">About us</a></li>
         <li><a href="/our-work/">Our work</a></li>
         <li><a href="/pond-cleaning-case-studies/">Case studies</a></li>
@@ -323,8 +325,8 @@ footer_html = f"""<div class="ap3">
       </ul>
     </div>
     <div>
-      <h2>Get in touch</h2>
-      <ul class="contact">
+      <div class="foot-h" id="foot-h-contact">Get in touch</div>
+      <ul class="contact" aria-labelledby="foot-h-contact">
         <li><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg><a href="tel:01525552150">01525 552150</a></li>
         <li><svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg><a href="https://api.whatsapp.com/send?phone=443300432546" rel="noopener" target="_blank">WhatsApp 03300 432546</a></li>
         <li><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg><a href="mailto:info@aquapond.co.uk">info@aquapond.co.uk</a></li>

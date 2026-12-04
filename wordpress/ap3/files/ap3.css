@@ -269,7 +269,7 @@
 .ap3 .foot-logo .lp{width:4.16rem;height:4.16rem;flex:none}
 .ap3 .foot-logo .lw .lw-n{color:#fff;font-size:2.08rem}.ap3 .foot-logo .lw small{color:#A9BDB2}
 .ap3 .foot p{margin-top:1.6rem}
-.ap3 .foot h2{color:#fff;font-size:1.6rem;font-weight:750}
+.ap3 .foot .foot-h{margin:0;color:#fff;font-size:1.6rem;font-weight:750;line-height:1.15;letter-spacing:-.015em}
 .ap3 .foot ul{list-style:none;padding:0;margin-top:1.6rem;display:grid;gap:0.8rem}
 .ap3 .foot a{color:#C3D2C9;text-decoration:none}
 .ap3 .foot a:hover{color:#fff;text-decoration:underline}
