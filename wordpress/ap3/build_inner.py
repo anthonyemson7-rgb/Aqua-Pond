@@ -195,7 +195,7 @@ def transform(sel, decls, fams=None, touched=None):
         out.append('letter-spacing:0')
         out.append('font-weight:650')
         m = re.match(r'([\d.]+)px', have.get('font-size', ''))
-        if m and float(m.group(1)) < 14:
+        if (m and float(m.group(1)) < 14) or re.search(r'var\(--ap2-(label|small)\)', have.get('font-size', '')):
             out.append('font-size:14px')
     if not out:
         return None
@@ -234,6 +234,9 @@ def build():
 # Hand-written additions on top of the generated overrides.
 EXTRA = r'''
 /* ---- hand-written ---- */
+:root:root{--stone:#f1f6f3;--paper:#ffffff;--moss:#2e7d57;--moss-2:#236445;--sage:#5b6e64;--sage-ink:#2e7d57;--gold:#c7922c}
+html .brxe-form .form-group.file label.choose-files{background:#2e7d57;color:#fff;border-radius:999px}
+html .brxe-form .form-group.file label.choose-files:hover{background:#236445}
 html .brxe-section.ap2,html .ap2{font-family:"AP3 Inter",Inter,Arial,sans-serif}
 html .ap2 em,html .ap2 i{font-style:normal}
 html .ap2 h1 em,html .ap2 h2 em,html .ap2 h3 em{color:#2e7d57}

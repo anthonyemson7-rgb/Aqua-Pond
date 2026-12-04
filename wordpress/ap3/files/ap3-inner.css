@@ -276,7 +276,7 @@ html .ap2 .ap2-text,html .ap2 .ap2-tick,html .ap2 .ap2-intro{font-size:var(--ap2
 html .ap2 .ap2-step .ap2-text,html .ap2 .ap2-season .ap2-text,html .ap2 .ap2-svc-item .ap2-text,html .ap2 .ap2-pair-cap .ap2-text,html .ap2 .ap2-proof-small,html .ap2 .ap2-tl-text,html .ap2 .ap2-factor-text,html .ap2 .ap2-note,html .ap2 .ap2-hero-meta,html .ap2 .ap2-plan .ap2-tick{font-size:var(--ap2-ui)}
 html .ap2 .ap2-caption,html .ap2 .ap2-cap,html .ap2 .ap2-plan-unit,html .ap2 .ap2-county-sub{font-size:var(--ap2-small)}
 html .ap2 .ap2-kicker,html .ap2 .ap2-card-label,html .ap2 .ap2-plan-label,html .ap2 .ap2-season-months,html .ap2 .ap2-quote-topic,html .ap2 .ap2-shot-tag,html .ap2 .ap2-cite,html .ap2 .ap2-cap-label,html .ap2 .ap2-facts dt{font-size:var(--ap2-label)}
-html .ap2 .ap2-season-mood{font-family:"Inter",system-ui,sans-serif;font-style:normal;font-size:var(--ap2-label);letter-spacing:.16em;text-transform:none;font-weight:600;color:var(--muted);letter-spacing:0;font-weight:650}
+html .ap2 .ap2-season-mood{font-family:"Inter",system-ui,sans-serif;font-style:normal;font-size:var(--ap2-label);letter-spacing:.16em;text-transform:none;font-weight:600;color:var(--muted);letter-spacing:0;font-weight:650;font-size:14px}
 html .ap2 .ap2-cs-outcome{color:var(--muted)}
 html .ap2 .ap2-h1 em,html .ap2 .ap2-h2 em{color:var(--moss-2)}
 html .ap2-dark .ap2-h2 em{color:#dce5df}
@@ -491,6 +491,9 @@ html .appc-pg-h1.appc-pg-h1{font-size:40px}
 }
 
 /* ---- hand-written ---- */
+:root:root{--stone:#f1f6f3;--paper:#ffffff;--moss:#2e7d57;--moss-2:#236445;--sage:#5b6e64;--sage-ink:#2e7d57;--gold:#c7922c}
+html .brxe-form .form-group.file label.choose-files{background:#2e7d57;color:#fff;border-radius:999px}
+html .brxe-form .form-group.file label.choose-files:hover{background:#236445}
 html .brxe-section.ap2,html .ap2{font-family:"AP3 Inter",Inter,Arial,sans-serif}
 html .ap2 em,html .ap2 i{font-style:normal}
 html .ap2 h1 em,html .ap2 h2 em,html .ap2 h3 em{color:#2e7d57}
