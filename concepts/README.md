@@ -24,3 +24,18 @@ Then open http://localhost:8000/concepts/home/.
 - **Prices:** shown as a price list with dotted leaders rather than cards.
 - **Not wired up yet:** the quote form only shows a preview message, and the page has its own header
   and footer instead of the site's partials.
+
+## Home page concept 2 (`home-2/`)
+
+A second direction. View it at http://localhost:8000/concepts/home-2/.
+
+- **The main idea:** the hero is a drawn cross-section of a garden pond. A "Before the clean / After
+  the clean" switch drains the sludge, clears the water and shows the fish.
+- **Layout:** the page gets darker as you scroll, from the water's surface to deep water, and the
+  footer is silt.
+- **Colour:** surface `#E4EFE8`, shallows `#CBE0D3`, mid water `#3D6F62`, deep `#163632`,
+  silt `#362B21`, with water-lily pink `#EFB3C3` / `#B4476A` as the accent.
+- **Type:** Familjen Grotesk for headings, Source Serif 4 for text (both SIL Open Font Licence,
+  in `home-2/fonts/`).
+- **Seasons:** a 12-month strip shows when visits run, the best time for a full clean and when
+  netting goes on.
