@@ -76,6 +76,9 @@ EXTRA = r"""
 .ap3 .brxe-form input:focus-visible,.ap3 .brxe-form select:focus-visible,.ap3 .brxe-form textarea:focus-visible{outline:3px solid rgba(46,125,87,.35);outline-offset:0;border-color:var(--green)}
 .ap3 .brxe-form label:not(.choose-files){display:block;font-weight:650;font-size:.9375rem;margin:0 0 .35rem;color:var(--deep);padding:0;text-transform:none;letter-spacing:0}
 .ap3 .brxe-form .form-group.file > label:not(.choose-files){display:none}
+.ap3 .brxe-form .form-group.file label.choose-files{background:var(--green);color:#fff;border-radius:999px;justify-self:start;padding:0 1.25rem}
+.ap3 .brxe-form .form-group.file label.choose-files:hover{background:var(--green-dark)}
+.ap3 .brxe-form .form-group.file:focus-within label.choose-files{outline:3px solid var(--ochre);outline-offset:2px}
 .ap3 .brxe-form .submit-button-wrapper{margin-top:.35rem}
 .ap3 .brxe-form .bricks-button[type=submit]{display:inline-flex;align-items:center;justify-content:center;gap:.6rem;width:100%;min-height:3.25rem;padding:.8rem 1.75rem;border:0;border-radius:999px;background:var(--green);color:#fff;font:700 1.0625rem/1.2 var(--font);cursor:pointer;box-shadow:0 8px 20px -10px rgba(46,125,87,.8);transition:background-color .15s,transform .15s}
 .ap3 .brxe-form .bricks-button[type=submit]:hover{background:var(--green-dark);transform:translateY(-1px)}
