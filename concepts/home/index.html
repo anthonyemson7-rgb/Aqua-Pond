@@ -90,8 +90,7 @@ a{color:var(--green)}
 @keyframes tick{to{transform:translateX(-50%)}}
 
 /* Hero */
-.hero{position:relative;color:#fff;background:#183225 url(../../src/wp-content/uploads/2026/11/20230212_140821-scaled-1.webp) center 60%/cover no-repeat}
-.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,26,19,.9) 0%,rgba(10,26,19,.72) 45%,rgba(10,26,19,.35) 100%)}
+.hero{position:relative;color:#fff;background:linear-gradient(135deg,#10271D 0%,#1B3E2D 100%)}
 .hero .wrap{position:relative;display:grid;grid-template-columns:1.35fr 1fr;gap:clamp(2rem,4vw,4rem);align-items:center;padding-block:clamp(2.5rem,5vw,4rem)}
 .hero-tags{display:flex;flex-wrap:wrap;gap:.35rem .9rem;font-size:.875rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
 .hero-tags li{display:flex;align-items:center;gap:.9rem}
@@ -306,8 +305,7 @@ a{color:var(--green)}
   body{font-size:1rem;padding-bottom:4.5rem}
   .site-head .wrap{min-height:4.5rem}
   .logo img{width:9.75rem}
-  .hero::before{background:linear-gradient(180deg,rgba(10,26,19,.82),rgba(10,26,19,.7))}
-  .hero-actions .btn{flex:1 1 calc(50% - .5rem);padding-inline:1rem;font-size:1rem}
+  .hero-actions .btn{flex:1 1 calc(50% - .5rem);padding-inline:.75rem;font-size:1rem;white-space:nowrap}
   .usps b{font-size:1rem}
   .cards,.steps,.towns{grid-template-columns:1fr}
   .big-form{grid-template-columns:1fr}
