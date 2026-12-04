@@ -237,6 +237,8 @@ EXTRA = r'''
 :root:root{--ap2-label:14px;--stone:#f1f6f3;--paper:#ffffff;--moss:#2e7d57;--moss-2:#236445;--sage:#5b6e64;--sage-ink:#2e7d57;--gold:#c7922c}
 html .brxe-form .form-group.file label.choose-files{background:#2e7d57;color:#fff;border-radius:999px}
 html .brxe-form .form-group.file label.choose-files:hover{background:#236445}
+/* one mobile bar site-wide: the AP3 tab bar from the footer */
+html .ap2-mbar{display:none!important}
 html .brxe-section.ap2,html .ap2{font-family:"AP3 Inter",Inter,Arial,sans-serif}
 html .ap2 em,html .ap2 i{font-style:normal}
 html .ap2 h1 em,html .ap2 h2 em,html .ap2 h3 em{color:#2e7d57}
