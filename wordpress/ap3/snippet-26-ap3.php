@@ -58,6 +58,8 @@ add_action( 'template_redirect', function () {
 // already holds for each upload (same aspect ratio and file type, no wider than the original src), so
 // smaller screens fetch a smaller file.
 // Lookups are cached in transients (ap3_ss_*) for a week.
+// Guarded: Code Snippets test-runs saved code in a request where the function already exists.
+if ( ! function_exists( 'ap3_add_srcset' ) ) {
 function ap3_add_srcset( $html ) {
 	return preg_replace_callback( '/<img\b[^>]*>/i', function ( $m ) {
 		$tag = $m[0];
@@ -116,6 +118,7 @@ function ap3_add_srcset( $html ) {
 		}
 		return preg_replace( '/^<img\b/i', '<img srcset="' . esc_attr( $ss ) . '" sizes="' . $sizes . '"', $tag );
 	}, $html );
+}
 }
 
 // The cookie banner opens after the page has loaded, so its CSS need not hold up the first paint.
