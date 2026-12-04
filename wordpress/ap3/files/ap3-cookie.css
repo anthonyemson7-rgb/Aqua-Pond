@@ -1,0 +1,35 @@
+/* AP3: cookie banner for the home page. Built by build_inner.py. */
+:root:root{--appc-ink:#10271d;--appc-teal:#2e7d57;--appc-teal-dark:#236445;--appc-mist:#f1f6f3;--appc-line:#dce5df;--appc-muted:#5b6e64;--appc-font-head:"AP3 Inter",Inter,Arial,sans-serif;--ap-blue:#2e7d57;--ap-blue-dark:#10271d;--ap-navy:#10271d;--ap-green:#2e7d57;--ap-lime:#6fd3a0;--ap-ink:#233a2f;--ap-muted:#5b6e64;--ap-line:#dce5df}
+html .appc-ck{color:var(--appc-ink)}
+html .appc-ck{font-family:var(--appc-font-body)}
+html .appc-ck-title{color:var(--appc-ink);font-weight:600;font-size:20px}
+html .appc-ck-title{font-family:"AP3 Inter",Inter,Arial,sans-serif;font-weight:750;letter-spacing:-.015em}
+html .appc-ck-text{color:var(--appc-muted);font-size:15px}
+html .appc-ck-btn{font-weight:600;font-size:15px;border-radius:8px}
+html .appc-ck-btn{border-top:2px solid var(--appc-teal);border-right:2px solid var(--appc-teal);border-bottom:2px solid var(--appc-teal);border-left:2px solid var(--appc-teal)}
+html .appc-ck-reject{color:var(--appc-teal);background-color:#fff}
+html .appc-ck-reject:hover{background-color:var(--appc-mist)}
+html .appc-ck-accept{color:#fff;background-color:var(--appc-teal)}
+html .appc-ck-accept:hover{background-color:var(--appc-teal-dark);border-color:var(--appc-teal-dark)}
+html .appc-ck-link{color:var(--appc-teal)}
+html .ap2-cookie{font-family:"Inter",system-ui,sans-serif;background:#ffffff!important}
+html .ap2-cookie .ap2-cookie-title{font-family:"AP3 Inter",Inter,Arial,sans-serif!important;font-size:22px!important;font-weight:400!important;color:#10271d!important;font-weight:750;letter-spacing:-.015em}
+html .ap2-cookie .ap2-cookie-text{font-size:14px!important;color:#5b6e64!important}
+html .ap2-cookie .ap2-cookie-btn{border:1px solid #2e7d57!important;background:transparent!important;color:#2e7d57!important;border-radius:999px!important;font-size:14px!important;font-weight:600!important}
+html .ap2-cookie .ap2-cookie-btn--solid{background:#2e7d57!important;color:#ffffff!important}
+:root:root .has-very-light-gray-background-color{background-color:#eee}
+:root:root .has-very-dark-gray-background-color{background-color:#313131}
+:root:root .has-very-light-gray-color{color:#eee}
+:root:root .has-very-dark-gray-color{color:#313131}
+:root:root .has-vivid-green-cyan-to-vivid-cyan-blue-gradient-background{background:linear-gradient(135deg,#00d084,#0693e3)}
+:root:root .has-purple-crush-gradient-background{background:linear-gradient(135deg,#34e2e4,#4721fb 50%,#ab1dfe)}
+:root:root .has-hazy-dawn-gradient-background{background:linear-gradient(135deg,#faaca8,#dad0ec)}
+:root:root .has-subdued-olive-gradient-background{background:linear-gradient(135deg,#fafae1,#67a671)}
+:root:root .has-atomic-cream-gradient-background{background:linear-gradient(135deg,#fdd79a,#004a59)}
+:root:root .has-nightshade-gradient-background{background:linear-gradient(135deg,#330968,#31cdcf)}
+:root:root .has-midnight-gradient-background{background:linear-gradient(135deg,#020381,#2874fc)}
+@media (max-width: 479px){
+html .appc-ck-title.appc-ck-title{font-size:18px}
+}
+:root:root{--ap2-label:14px;--stone:#f1f6f3;--paper:#ffffff;--moss:#2e7d57;--moss-2:#236445;--sage:#5b6e64;--sage-ink:#2e7d57;--gold:#c7922c}
+html .ap2-cookie .ap2-cookie-title{font-weight:750!important;letter-spacing:-.015em}

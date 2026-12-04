@@ -22,6 +22,7 @@ import tinycss2
 HERE = Path(__file__).parent
 SRC = HERE / 'inner-src.css'
 OUT = HERE / 'files' / 'ap3-inner.css'
+COOKIE = HERE / 'files' / 'ap3-cookie.css'
 SITE = 'https://aquapond.co.uk'
 PAGES = ['/pond-cleaning-services/', '/pond-clearance/', '/pond-maintenance-services/', '/pond-filtration-systems/',
          '/pond-repair/', '/koi-pond-maintenance/', '/water-feature-maintenance/', '/pond-health-check/',
@@ -228,6 +229,16 @@ def build():
         lines.append('%s{\n%s\n}' % (ctx, body) if ctx else body)
     lines.append(EXTRA)
     OUT.write_text('\n'.join(lines) + '\n')
+    # The home page does not load ap3-inner.css; give it just the cookie banner rules.
+    keep = lambda r: re.search(r'cookie|appc-ck|^:root:root', r) and not r.startswith('html :where')
+    ck = []
+    for ctx in order:
+        rs = [r for r in groups[ctx] if keep(r)]
+        if rs:
+            ck.append('%s{\n%s\n}' % (ctx, '\n'.join(rs)) if ctx else '\n'.join(rs))
+    ck += [r for r in EXTRA.split('\n') if keep(r)]
+    COOKIE.write_text('/* AP3: cookie banner for the home page. Built by build_inner.py. */\n' + '\n'.join(ck) + '\n')
+    print('wrote', COOKIE, COOKIE.stat().st_size, 'bytes')
     print('wrote', OUT, OUT.stat().st_size, 'bytes', sum(len(g) for g in groups.values()), 'rules')
 
 
@@ -239,6 +250,7 @@ html .brxe-form .form-group.file label.choose-files{background:#2e7d57;color:#ff
 html .brxe-form .form-group.file label.choose-files:hover{background:#236445}
 /* one mobile bar site-wide: the AP3 tab bar from the footer */
 html .ap2-mbar{display:none!important}
+html .ap2-cookie .ap2-cookie-title{font-weight:750!important;letter-spacing:-.015em}
 html .brxe-section.ap2,html .ap2{font-family:"AP3 Inter",Inter,Arial,sans-serif}
 html .ap2 em,html .ap2 i{font-style:normal}
 html .ap2 h1 em,html .ap2 h2 em,html .ap2 h3 em{color:#2e7d57}

@@ -496,6 +496,7 @@ html .brxe-form .form-group.file label.choose-files{background:#2e7d57;color:#ff
 html .brxe-form .form-group.file label.choose-files:hover{background:#236445}
 /* one mobile bar site-wide: the AP3 tab bar from the footer */
 html .ap2-mbar{display:none!important}
+html .ap2-cookie .ap2-cookie-title{font-weight:750!important;letter-spacing:-.015em}
 html .brxe-section.ap2,html .ap2{font-family:"AP3 Inter",Inter,Arial,sans-serif}
 html .ap2 em,html .ap2 i{font-style:normal}
 html .ap2 h1 em,html .ap2 h2 em,html .ap2 h3 em{color:#2e7d57}
