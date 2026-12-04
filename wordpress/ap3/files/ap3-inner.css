@@ -1,0 +1,152 @@
+/* AP3 inner pages: restyles the ap2/appc page content to the AP3 design. Built by build_inner.py from inner-src.css. Do not edit by hand. */
+:root:root{--appc-ink:#10271d;--appc-teal:#2e7d57;--appc-teal-dark:#236445;--appc-mist:#f1f6f3;--appc-line:#dce5df;--appc-muted:#5b6e64;--appc-font-head:"AP3 Inter",Inter,Arial,sans-serif;--ap-blue:#2e7d57;--ap-blue-dark:#10271d;--ap-navy:#10271d;--ap-green:#2e7d57;--ap-lime:#6fd3a0;--ap-ink:#233a2f;--ap-muted:#5b6e64;--ap-line:#dce5df}
+html body{color:#233a2f}
+html h1,html h2,html h3,html h4,html h5,html h6{color:#233a2f}
+html :where(.brxe-accordion .accordion-content-wrapper) a,html :where(.brxe-icon-box .content) a,html :where(.brxe-list) a,html :where(.brxe-post-content):not([data-source="bricks"]) a:where(:not(.wp-element-button):not(.wp-block-button__link):not(.wp-block-file__button):not(.wp-block-social-link-anchor):not(.wp-block-navigation-item__content):not(.wp-block-image > a):not(.wp-block-image > figure > a)),html :where(.brxe-posts .dynamic p) a,html :where(.brxe-shortcode) a,html :where(.brxe-tabs .tab-content) a,html :where(.brxe-team-members) .description a,html :where(.brxe-testimonials) .testimonial-content-wrapper a,html :where(.brxe-text) a,html :where(a.brxe-text),html :where(.brxe-text-basic) a,html :where(a.brxe-text-basic),html :where(.brxe-post-comments) .comment-content a{color:#2e7d57}
+html :where(.brxe-accordion .accordion-content-wrapper) a:hover,html :where(.brxe-icon-box .content) a:hover,html :where(.brxe-list) a:hover,html :where(.brxe-post-content):not([data-source="bricks"]) a:where(:not(.wp-element-button):not(.wp-block-button__link):not(.wp-block-file__button):not(.wp-block-social-link-anchor):not(.wp-block-navigation-item__content):not(.wp-block-image > a):not(.wp-block-image > figure > a)):hover,html :where(.brxe-posts .dynamic p) a:hover,html :where(.brxe-shortcode) a:hover,html :where(.brxe-tabs .tab-content) a:hover,html :where(.brxe-team-members) .description a:hover,html :where(.brxe-testimonials) .testimonial-content-wrapper a:hover,html :where(.brxe-text) a:hover,html :where(a.brxe-text):hover,html :where(.brxe-text-basic) a:hover,html :where(a.brxe-text-basic):hover,html :where(.brxe-post-comments) .comment-content a:hover{color:#2e7d57}
+html .appc-ck-title{font-family:"AP3 Inter",Inter,Arial,sans-serif;font-weight:750;letter-spacing:-.015em}
+html .brxe-popup-11798 .brx-popup-content{background-color:#ffffff;border:1px solid #dce5df;border-radius:8px;box-shadow:0 24px 48px -20px rgba(16,39,29,0.35)}
+html .brxe-popup-11798.brx-infobox-popup::after{border-top-color:#ffffff}
+html .appc-ap-link{color:#2e7d57}
+html .appc-ap-link:hover{color:#2e7d57}
+html .appc-ap-link,html .appc-ap-link,html .appc-ap-h2-link,html .appc-ap-h2-link,html .appc-ap-single a,html .appc-ap-single-content>p a,html .appc-ap-single-content>ul a,html .appc-ap-single-content>ol a{color:#2e7d57}
+html .appc-ap-link:hover,html .appc-ap-link:hover,html .appc-ap-h2-link:hover,html .appc-ap-h2-link:hover,html .appc-ap-single a:hover,html .appc-ap-archive-link:hover,html .appc-ap-archive-more:hover{color:#10271d}
+html .brxe-form input:not([type=checkbox]):not([type=radio]):not([type=submit]):not([type=file]),html .brxe-form select{border-radius:8px}
+html .brxe-form textarea{border-radius:8px}
+html .brxe-form input:focus,html .brxe-form textarea:focus,html .brxe-form select:focus{border-color:#2e7d57;box-shadow:#2e7d57 0 0 2px}
+html .brxe-section.ap2{--stone:#f1f6f3;--paper:#ffffff;--moss:#2e7d57;--moss-2:#236445;--deep:#10271d;--sage:#5b6e64;--sage-ink:#2e7d57;--line:#dce5df;--ink:#233a2f;--muted:#5b6e64;--gold:#c7922c}
+html .brxe-section.ap2.ap2-dark{color:#f1f6f3}
+html .ap2 h1,html .ap2 h2,html .ap2 h3{font-family:"AP3 Inter",Inter,Arial,sans-serif;font-weight:750;letter-spacing:-.015em}
+html .ap2 .ap2-kicker{text-transform:none;color:#2e7d57;letter-spacing:0;font-weight:650;font-size:14px}
+html .ap2 .ap2-kicker--light{color:#b5c9bd}
+html .ap2 .ap2-h1 em{font-style:normal}
+html .ap2 .ap2-btn{color:#ffffff;border-radius:999px}
+html .ap2 .ap2-hero-img{border-radius:8px}
+html .ap2 .ap2-proof-big{font-family:"AP3 Inter",Inter,Arial,sans-serif;font-weight:750;letter-spacing:-.015em}
+html .ap2 .ap2-shot{border-radius:8px}
+html .ap2 .ap2-shot-tag{background:rgba(255,255,255,.94);text-transform:none;border-radius:999px;letter-spacing:0;font-weight:650;font-size:14px}
+html .ap2 .ap2-shot:last-child .ap2-shot-tag{color:#ffffff}
+html .ap2 .ap2-card{border-radius:8px}
+html .ap2 .ap2-card-label{text-transform:none;color:#2e7d57;letter-spacing:0;font-weight:650;font-size:14px}
+html .ap2 .ap2-card-price{font-family:"AP3 Inter",Inter,Arial,sans-serif;font-style:normal;font-weight:750;letter-spacing:-.015em}
+html .ap2 .ap2-card--dark{color:#f1f6f3}
+html .ap2 .ap2-card--dark .ap2-card-price{color:#dce5df}
+html .ap2 .ap2-card--dark .ap2-card-label{color:#b5c9bd}
+html .ap2 .ap2-split-img{border-radius:8px}
+html .ap2 .ap2-step-n{font-family:"AP3 Inter",Inter,Arial,sans-serif;font-style:normal;font-weight:500}
+html .ap2 .ap2-season-months{text-transform:none;letter-spacing:0;font-weight:650;font-size:14px}
+html .ap2 .ap2-season-mood{font-family:"AP3 Inter",Inter,Arial,sans-serif;font-style:normal;font-weight:750;letter-spacing:-.015em}
+html .ap2 .ap2-pull{font-family:"AP3 Inter",Inter,Arial,sans-serif;color:#ffffff;font-weight:750;letter-spacing:-.015em}
+html .ap2 .ap2-cite{text-transform:none;letter-spacing:0;font-weight:650;font-size:14px}
+html .ap2 .ap2-quote-grid{border-top:1px solid rgba(241,246,243,.18)}
+html .ap2 .ap2-quote-topic{text-transform:none;color:#b5c9bd;letter-spacing:0;font-weight:650;font-size:14px}
+html .ap2 .ap2-quote-text{font-family:"AP3 Inter",Inter,Arial,sans-serif;color:#f1f6f3;font-weight:500}
+html .ap2 .ap2-form-card{border-radius:8px;box-shadow:0 1px 0 var(--line),0 30px 60px -40px rgba(16,39,29,.35)}
+html .ap2 .ap2-form-card button[type=submit],html .ap2 .ap2-form-card .bricks-button{border-radius:999px!important}
+html .ap2 .ap2-form-card input,html .ap2 .ap2-form-card textarea,html .ap2 .ap2-form-card select{border-radius:8px!important}
+html .ap2 .ap2-h2--light{color:#ffffff}
+html .ap2 .ap2-plan{border-radius:8px}
+html .ap2 .ap2-plan-label{text-transform:none;letter-spacing:0;font-weight:650;font-size:14px}
+html .ap2 .ap2-plan-price{font-family:"AP3 Inter",Inter,Arial,sans-serif;font-weight:750;letter-spacing:-.015em}
+html .ap2 .ap2-plan--feat{color:#f1f6f3}
+html .ap2 .ap2-plan--feat .ap2-plan-label{color:#dce5df}
+html .ap2 .ap2-plan--feat .ap2-plan-unit{color:#dce5df}
+html .ap2 .ap2-plan--feat .ap2-ticks,html .ap2 .ap2-plan--feat .ap2-tick{color:#f1f6f3}
+html .ap2 .ap2-plan--feat .ap2-tick:before{border-color:#dce5df}
+html .ap2 .ap2-factors-title{font-family:"AP3 Inter",Inter,Arial,sans-serif;font-weight:750;letter-spacing:-.015em}
+html .ap2 .ap2-tl-n{font-family:"AP3 Inter",Inter,Arial,sans-serif;font-style:normal;font-weight:750;letter-spacing:-.015em}
+html .ap2 .ap2-review-grid{border-top:1px solid rgba(241,246,243,.18)}
+html .ap2 .ap2-chip--solid{color:#ffffff}
+html .ap2 .ap2-post-img{border-radius:8px}
+html .ap2 .ap2-aside-card{border-radius:8px}
+html .ap2 .ap2-prose ol li::marker{font-family:"AP3 Inter",Inter,Arial,sans-serif;font-weight:500}
+html .ap2 .ap2-prose blockquote{font-family:"AP3 Inter",Inter,Arial,sans-serif;font-weight:500}
+html .ap2 .ap2-prose img{border-radius:8px}
+html .ap2 .ap2-blog-card{border-radius:8px}
+html .ap2 .ap2-pagination .page-numbers a,html .ap2 .ap2-pagination .page-numbers span{border-radius:8px}
+html .ap2 .ap2-pagination .page-numbers .current{color:#ffffff}
+html .ap2 .ap2-inline-quote-text{font-family:"AP3 Inter",Inter,Arial,sans-serif;font-weight:500}
+html .ap2 .ap2-contact-card{border-radius:8px;box-shadow:0 1px 0 var(--line),0 30px 60px -40px rgba(16,39,29,.35)}
+html .ap2 .ap2-cc-label{text-transform:none;letter-spacing:0;font-weight:650;font-size:14px}
+html .ap2 .ap2-cc-val{font-family:"AP3 Inter",Inter,Arial,sans-serif;font-weight:750;letter-spacing:-.015em}
+html .ap2 .ap2-county{border-radius:8px}
+html .ap2 .ap2-map-wrap{border-radius:8px}
+html .ap2.ap2-legal h2,html .ap2.ap2-legal h3,html .ap2.ap2-legal h4,html .ap2.ap2-legal .brxe-heading{font-family:"AP3 Inter",Inter,Arial,sans-serif!important;font-weight:750;letter-spacing:-.015em}
+html .ap2-cookie{background:#ffffff!important}
+html .ap2-cookie .ap2-cookie-title{font-family:"AP3 Inter",Inter,Arial,sans-serif!important;color:#10271d!important;font-weight:750;letter-spacing:-.015em}
+html .ap2-cookie .ap2-cookie-text{color:#5b6e64!important}
+html .ap2-cookie .ap2-cookie-btn{border:1px solid #2e7d57!important;color:#2e7d57!important;border-radius:999px!important}
+html .ap2-cookie .ap2-cookie-btn--solid{background:#2e7d57!important;color:#ffffff!important}
+html .ap2 .ap2-cs-outcome{font-family:"AP3 Inter",Inter,Arial,sans-serif;font-style:normal;font-weight:750;letter-spacing:-.015em}
+html .ap2 .ap2-frame-img{border-radius:8px}
+html .ap2 .ap2-cap-time{font-family:"AP3 Inter",Inter,Arial,sans-serif;font-style:normal;font-weight:500}
+html .ap2 .ap2-cap-label{text-transform:none;letter-spacing:0;font-weight:650;font-size:14px}
+html .ap2 .ap2-facts dt{text-transform:none;letter-spacing:0;font-weight:650;font-size:14px}
+html .ap2 .ap2-card-price{font-family:"AP3 Inter",Inter,Arial,sans-serif;font-weight:750;letter-spacing:-.015em}
+html .ap2 .ap2-season-mood{text-transform:none;letter-spacing:0;font-weight:650}
+html .ap2-dark .ap2-h2 em{color:#dce5df}
+html .ap2 figure.ap2-ba-fig{border-radius:8px}
+html .ap2 .ap2-ba-tag{background:rgba(255,255,255,.94);text-transform:none;border-radius:999px;letter-spacing:0;font-weight:650;font-size:14px}
+html .ap2 .ap2-ba-fig--after .ap2-ba-tag{color:#ffffff}
+html .ap2 .ap2-ba-h{font-family:"AP3 Inter",Inter,Arial,sans-serif;font-weight:750;letter-spacing:-.015em}
+html .brxe-form .form-group.file{border-radius:8px;background:#f7faf8}
+html .brxe-form .form-group.file label.choose-files{color:#ffffff;border-radius:8px}
+html .brxe-form .form-group.file .file-result.show{border-radius:8px}
+html .ap2 .ap2-cta-band-h{font-family:"AP3 Inter",Inter,Arial,sans-serif;color:#ffffff;font-weight:750;letter-spacing:-.015em}
+html .ap2 .ap2-cta-band-h em{color:#dce5df;font-style:normal}
+html .ap2 .ap2-cta-band-sub{color:#dce5df}
+html .ap2 .ap2-btn--light{background:#ffffff;border:1px solid #ffffff}
+html .ap2 .ap2-btn--ghost-light{color:#ffffff;border:1px solid rgba(255,255,255,.55)}
+html .ap2 .ap2-btn--ghost-light:hover{background:rgba(255,255,255,.12)}
+html .ap2-season-dot{box-shadow:0 0 0 4px rgba(46,125,87,.16)}
+html #brxe-37q10d .form-group input{border-radius:8px}
+html #brxe-37q10d .flatpickr{border-radius:8px}
+html #brxe-37q10d select{border-radius:8px}
+html #brxe-37q10d textarea{border-radius:8px}
+html #brxe-37q10d .form-field-richtext + .tox-tinymce{border-radius:8px}
+html #brxe-37q10d .bricks-button:not([type=submit]){border-radius:999px}
+html #brxe-37q10d .choose-files{border-radius:8px}
+html #brxe-37q10d .bricks-button{background-color:#2e7d57}
+html #brxe-37q10d button[type=submit].bricks-button{border-radius:999px}
+html .appc-pg-hero{background-image:linear-gradient(90deg,rgba(16,39,29,.92) 0%,rgba(16,39,29,.8) 60%,rgba(16,39,29,.6) 100%),url(https://aquapond.co.uk/wp-content/uploads/2026/11/20221220_144134-scaled-2.webp)}
+html .appc-pg-hero{background-image:linear-gradient(90deg,rgba(16,39,29,.85) 0%,rgba(16,39,29,.6) 60%,rgba(16,39,29,.35) 100%),url(/wp-content/uploads/2026/11/hero-image-sm1200.webp)!important}
+html .appc-pg-hero-about{background-image:linear-gradient(90deg,rgba(16,39,29,.92) 0%,rgba(16,39,29,.8) 60%,rgba(16,39,29,.6) 100%),url(https://aquapond.co.uk/wp-content/uploads/2026/11/20230212_140816-scaled-1.webp)}
+html .appc-hp-eyebrow{text-transform:none;letter-spacing:0;font-weight:650;font-size:14px}
+html .appc-hp-text{color:#233a2f}
+html .appc-pg-quote{font-style:normal}
+html .appc-hp-check{color:#233a2f}
+html .appc-hp-check-text{color:#233a2f}
+html #brxe-urvscy .form-group input{border-radius:8px}
+html #brxe-urvscy .flatpickr{border-radius:8px}
+html #brxe-urvscy select{border-radius:8px}
+html #brxe-urvscy textarea{border-radius:8px}
+html #brxe-urvscy .form-field-richtext + .tox-tinymce{border-radius:8px}
+html #brxe-urvscy .bricks-button:not([type=submit]){border-radius:999px}
+html #brxe-urvscy .choose-files{border-radius:8px}
+html #brxe-urvscy .bricks-button{background-color:#2e7d57}
+html #brxe-urvscy button[type=submit].bricks-button{border-radius:999px}
+html .appc-ap-link:hover{color:#10271d}
+html .appc-ap-subhead{color:#2e7d57;text-transform:none;letter-spacing:0;font-weight:650}
+html .has-drop-cap:not(:focus):first-letter{text-transform:none;letter-spacing:0;font-weight:650}
+@media (max-width:1119px){
+html .appc-nh .bricks-mobile-menu>li>a,html .appc-nh .bricks-mobile-menu>li>.brx-submenu-toggle>a{color:#233a2f}
+html .appc-nh .bricks-mobile-menu .sub-menu a{color:#2e7d57}
+html .appc-nh .bricks-mobile-menu>li>.brx-submenu-toggle button{color:#5b6e64}
+}
+@media (max-width:600px){
+html .ap2-mbar{background:rgba(255,255,255,.97);border-top:1px solid #dce5df}
+html .ap2-mbar .ap2-mbar-btn{border:1px solid #2e7d57;color:#2e7d57;border-radius:999px}
+html .ap2-mbar .ap2-mbar-btn--solid{background:#2e7d57;color:#ffffff}
+}
+@media (hover:hover){
+html .ap2 .ap2-plan--feat:has(.ap2-arrow):hover,html .ap2 .ap2-card--dark:has(.ap2-arrow):hover{box-shadow:inset 0 0 0 1px #dce5df}
+html .ap2 .ap2-shot:hover .ap2-shot-tag{color:#ffffff}
+}
+
+/* ---- hand-written ---- */
+html .brxe-section.ap2,html .ap2{font-family:"AP3 Inter",Inter,Arial,sans-serif}
+html .ap2 em,html .ap2 i{font-style:normal}
+html .ap2 h1 em,html .ap2 h2 em,html .ap2 h3 em{color:#2e7d57}
+html .ap2 .ap2-btn{font-weight:700;letter-spacing:0;font-size:16px}
+html #brx-content h1,html #brx-content h2,html #brx-content h3,html #brx-content h4{font-family:"AP3 Inter",Inter,Arial,sans-serif;font-style:normal}
+
