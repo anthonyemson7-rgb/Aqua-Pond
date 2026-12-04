@@ -74,7 +74,8 @@ EXTRA = r"""
 .ap3 .brxe-form select:invalid,.ap3 .brxe-form select:has(option[value=""]:checked){color:#7C8C83}
 .ap3 .brxe-form textarea{min-height:7rem;resize:vertical}
 .ap3 .brxe-form input:focus-visible,.ap3 .brxe-form select:focus-visible,.ap3 .brxe-form textarea:focus-visible{outline:3px solid rgba(46,125,87,.35);outline-offset:0;border-color:var(--green)}
-.ap3 .brxe-form label:not(.choose-files){display:block;font-weight:650;font-size:.9375rem;margin:0 0 .35rem;color:var(--deep);padding:0}
+.ap3 .brxe-form label:not(.choose-files){display:block;font-weight:650;font-size:.9375rem;margin:0 0 .35rem;color:var(--deep);padding:0;text-transform:none;letter-spacing:0}
+.ap3 .brxe-form .form-group.file > label:not(.choose-files){display:none}
 .ap3 .brxe-form .submit-button-wrapper{margin-top:.35rem}
 .ap3 .brxe-form .bricks-button[type=submit]{display:inline-flex;align-items:center;justify-content:center;gap:.6rem;width:100%;min-height:3.25rem;padding:.8rem 1.75rem;border:0;border-radius:999px;background:var(--green);color:#fff;font:700 1.0625rem/1.2 var(--font);cursor:pointer;box-shadow:0 8px 20px -10px rgba(46,125,87,.8);transition:background-color .15s,transform .15s}
 .ap3 .brxe-form .bricks-button[type=submit]:hover{background:var(--green-dark);transform:translateY(-1px)}
@@ -95,13 +96,10 @@ EXTRA = r"""
 .ap3 .big-form .brxe-form{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1rem}
 .ap3 .big-form .brxe-form .form-group:has(select),.ap3 .big-form .brxe-form .form-group:has(textarea),.ap3 .big-form .brxe-form .form-group.file,.ap3 .big-form .brxe-form .submit-button-wrapper{grid-column:1 / -1}
 .ap3 .big-form .qnote{margin-top:.75rem}
+.ap3 .foot a.btn-ochre,.ap3 .foot a.btn-ochre:hover{color:#fff;text-decoration:none}
 .ap3 .brxe-form .form-group.file{display:grid;grid-template-columns:minmax(0,1fr);gap:.5rem}
 .ap3 .brxe-form .form-group label{max-width:100%;white-space:normal}
 .ap3 .brxe-form .form-group.file input[type=file]{position:absolute;opacity:0;width:1px;height:1px}
-.ap3 .brxe-form .choose-files{display:grid;place-items:center;gap:.2rem;text-align:center;padding:1.3rem;border:2px dashed #CBD6CF;border-radius:8px;cursor:pointer;background:var(--ice);color:var(--green);font-weight:700;font-size:1rem;margin:0}
-.ap3 .brxe-form .choose-files::after{content:"A wide shot of the whole pond helps most";font-weight:400;font-size:.875rem;color:var(--muted)}
-.ap3 .brxe-form .choose-files:hover{border-color:var(--green)}
-.ap3 .brxe-form .form-group.file:has(input:focus-visible) .choose-files{outline:3px solid var(--ochre);outline-offset:2px}
 .ap3 .brxe-form .file-result{display:none;align-items:center;gap:.5rem;font-size:.875rem;color:var(--text)}
 .ap3 .brxe-form .file-result.show{display:flex}
 .ap3 .brxe-form .file-result svg{display:none}
