@@ -55,7 +55,8 @@ add_action( 'template_redirect', function () {
 }, 1 );
 
 // ap3_add_srcset: the home page images are written with one fixed size. Add a srcset from the sizes WordPress
-// already holds for each upload (same aspect ratio and file type only), so phones fetch a smaller file.
+// already holds for each upload (same aspect ratio and file type, no wider than the original src), so
+// smaller screens fetch a smaller file.
 // Lookups are cached in transients (ap3_ss_*) for a week.
 function ap3_add_srcset( $html ) {
 	return preg_replace_callback( '/<img\b[^>]*>/i', function ( $m ) {
@@ -82,8 +83,10 @@ function ap3_add_srcset( $html ) {
 					$cands[] = array( $sz['width'], $sz['height'], $sz['file'] );
 				}
 				$list = array();
+				$maxw = preg_match( '/\swidth="(\d+)"/', $tag, $mw ) ? (int) $mw[1] : 0;
 				foreach ( $cands as $c ) {
-					if ( abs( $c[1] / $c[0] - $ratio ) > 0.02 ) {
+					// Never offer a file larger than the one the page was designed with.
+					if ( abs( $c[1] / $c[0] - $ratio ) > 0.02 || ( $maxw && $c[0] > $maxw ) ) {
 						continue;
 					}
 					$f = preg_replace( '/\.\w+$/', '.' . $ext, $c[2] );
