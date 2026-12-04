@@ -95,7 +95,8 @@ EXTRA = r"""
 .ap3 .big-form .brxe-form{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1rem}
 .ap3 .big-form .brxe-form .form-group:has(select),.ap3 .big-form .brxe-form .form-group:has(textarea),.ap3 .big-form .brxe-form .form-group.file,.ap3 .big-form .brxe-form .submit-button-wrapper{grid-column:1 / -1}
 .ap3 .big-form .qnote{margin-top:.75rem}
-.ap3 .brxe-form .form-group.file{display:grid;gap:.5rem}
+.ap3 .brxe-form .form-group.file{display:grid;grid-template-columns:minmax(0,1fr);gap:.5rem}
+.ap3 .brxe-form .form-group label{max-width:100%;white-space:normal}
 .ap3 .brxe-form .form-group.file input[type=file]{position:absolute;opacity:0;width:1px;height:1px}
 .ap3 .brxe-form .choose-files{display:grid;place-items:center;gap:.2rem;text-align:center;padding:1.3rem;border:2px dashed #CBD6CF;border-radius:8px;cursor:pointer;background:var(--ice);color:var(--green);font-weight:700;font-size:1rem;margin:0}
 .ap3 .brxe-form .choose-files::after{content:"A wide shot of the whole pond helps most";font-weight:400;font-size:.875rem;color:var(--muted)}
