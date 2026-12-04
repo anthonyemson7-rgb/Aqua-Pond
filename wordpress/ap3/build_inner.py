@@ -252,6 +252,9 @@ html .brxe-form .form-group.file label.choose-files:hover{background:#236445}
 html .ap2-mbar{display:none!important}
 /* blog post breadcrumb: posts with several categories must wrap on phones */
 html .ap2 .ap2-crumbs{flex-wrap:wrap;row-gap:4px;min-width:0}
+/* Bricks heading elements switched to <div> (template labels, not page sections) keep the heading look. */
+html .ap2 div.brxe-heading{font-weight:750;letter-spacing:-.015em;color:#10271d;text-wrap:balance}
+html .ap2 div.brxe-heading.ap2-h2{line-height:1.12}
 html .ap2-cookie .ap2-cookie-title{font-weight:750!important;letter-spacing:-.015em}
 html .brxe-section.ap2,html .ap2{font-family:"AP3 Inter",Inter,Arial,sans-serif}
 html .ap2 em,html .ap2 i{font-style:normal}
