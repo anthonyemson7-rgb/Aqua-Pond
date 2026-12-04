@@ -99,7 +99,7 @@ EXTRA = r"""
 .ap3 .big-form .brxe-form{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1rem}
 .ap3 .big-form .brxe-form .form-group:has(select),.ap3 .big-form .brxe-form .form-group:has(textarea),.ap3 .big-form .brxe-form .form-group.file,.ap3 .big-form .brxe-form .submit-button-wrapper{grid-column:1 / -1}
 .ap3 .big-form .qnote{margin-top:.75rem}
-.ap3 .foot a.btn-ochre,.ap3 .foot a.btn-ochre:hover{color:#fff;text-decoration:none}
+.ap3 .foot a.btn-ochre,.ap3 .foot a.btn-ochre:hover{color:var(--deep);text-decoration:none}
 .ap3 .brxe-form .form-group.file{display:grid;grid-template-columns:minmax(0,1fr);gap:.5rem}
 .ap3 .brxe-form .form-group label{max-width:100%;white-space:normal}
 .ap3 .brxe-form .form-group.file input[type=file]{position:absolute;opacity:0;width:1px;height:1px}
@@ -215,6 +215,9 @@ def scale_rem(m):
 css = re.sub(r"(?<![\w.])(\d*\.?\d+)rem\b", scale_rem, css)
 # The wordmark is visual, not emphasis: a <b> there is flagged as repeated bold text on every page by SEO audits.
 css = css.replace(".lw b", ".lw .lw-n")
+# White on ochre is 2.8:1 (fails WCAG AA). Dark green on ochre is 5.7:1; the hover goes lighter (6.7:1) so it still passes.
+css = css.replace("btn-ochre{background:var(--ochre);color:#fff}", "btn-ochre{background:var(--ochre);color:var(--deep)}")
+css = css.replace("btn-ochre:hover{background:var(--ochre-dark);color:#fff}", "btn-ochre:hover{background:#D6A040;color:var(--deep)}")
 FONT = "@font-face{font-family:\"AP3 Inter\";font-style:normal;font-weight:100 900;font-display:swap;src:url(/wp-content/uploads/ap3/fonts/inter-latin-wght-normal.woff2) format(\"woff2\")}\n"
 css = FONT + "/* AP3 new design. Built from concepts/home/index.html by wordpress/ap3/build_ap3.py. Do not edit by hand. */\n" + css
 

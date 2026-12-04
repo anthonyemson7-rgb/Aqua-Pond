@@ -17,6 +17,7 @@ add_shortcode( 'ap3', function ( $atts ) {
 	if ( 'home' === $part ) {
 		$html = str_replace( '{{FORM_HERO}}', do_shortcode( '[bricks_template id="12111"]' ), $html );
 		$html = str_replace( '{{FORM_QUOTE}}', do_shortcode( '[bricks_template id="12112"]' ), $html );
+		$html = ap3_add_srcset( $html );
 	}
 	return $html;
 } );
@@ -52,3 +53,72 @@ add_action( 'template_redirect', function () {
 		return preg_replace( '/<img\b(?![^>]*\sloading=)/i', '<img loading="lazy" decoding="async"', $html );
 	} );
 }, 1 );
+
+// ap3_add_srcset: the home page images are written with one fixed size. Add a srcset from the sizes WordPress
+// already holds for each upload (same aspect ratio and file type only), so phones fetch a smaller file.
+// Lookups are cached in transients (ap3_ss_*) for a week.
+function ap3_add_srcset( $html ) {
+	return preg_replace_callback( '/<img\b[^>]*>/i', function ( $m ) {
+		$tag = $m[0];
+		if ( false !== strpos( $tag, 'srcset=' ) || ! preg_match( '/\ssrc="(\/wp-content\/uploads\/([^"]+))"/', $tag, $s ) ) {
+			return $tag;
+		}
+		$src = $s[1];
+		$rel = $s[2];
+		$key = 'ap3_ss_' . md5( $src );
+		$ss  = get_transient( $key );
+		if ( false === $ss ) {
+			global $wpdb;
+			$ss   = '';
+			$stem = preg_replace( '/(-\d+x\d+)?\.\w+$/', '', $rel );
+			$id   = $wpdb->get_var( $wpdb->prepare( "SELECT post_id FROM {$wpdb->postmeta} WHERE meta_key = '_wp_attached_file' AND meta_value LIKE %s LIMIT 1", $wpdb->esc_like( $stem ) . '.%' ) );
+			$meta = $id ? wp_get_attachment_metadata( $id ) : null;
+			if ( $meta && ! empty( $meta['width'] ) ) {
+				$ext   = pathinfo( $rel, PATHINFO_EXTENSION );
+				$dir   = dirname( $rel );
+				$ratio = $meta['height'] / $meta['width'];
+				$cands = array( array( $meta['width'], $meta['height'], basename( $meta['file'] ) ) );
+				foreach ( (array) $meta['sizes'] as $sz ) {
+					$cands[] = array( $sz['width'], $sz['height'], $sz['file'] );
+				}
+				$list = array();
+				foreach ( $cands as $c ) {
+					if ( abs( $c[1] / $c[0] - $ratio ) > 0.02 ) {
+						continue;
+					}
+					$f = preg_replace( '/\.\w+$/', '.' . $ext, $c[2] );
+					if ( is_readable( WP_CONTENT_DIR . '/uploads/' . $dir . '/' . $f ) ) {
+						$list[ (int) $c[0] ] = '/wp-content/uploads/' . $dir . '/' . $f . ' ' . (int) $c[0] . 'w';
+					}
+				}
+				ksort( $list );
+				if ( count( $list ) > 1 ) {
+					$ss = implode( ', ', $list );
+				}
+			}
+			set_transient( $key, $ss, WEEK_IN_SECONDS );
+		}
+		if ( '' === $ss ) {
+			return $tag;
+		}
+		if ( preg_match( '/\swidth="(\d+)"/', $tag, $w ) && (int) $w[1] <= 200 ) {
+			$sizes = '48px';
+		} elseif ( false !== strpos( $tag, 'class="after"' ) || preg_match( '/-1024x\d+\./', $src ) ) {
+			$sizes = '(max-width: 900px) 94vw, 45vw';
+		} else {
+			$sizes = '(max-width: 767px) 92vw, (max-width: 1199px) 46vw, 280px';
+		}
+		if ( false !== strpos( $tag, 'loading="lazy"' ) ) {
+			$sizes = 'auto, ' . $sizes;
+		}
+		return preg_replace( '/^<img\b/i', '<img srcset="' . esc_attr( $ss ) . '" sizes="' . $sizes . '"', $tag );
+	}, $html );
+}
+
+// The cookie banner opens after the page has loaded, so its CSS need not hold up the first paint.
+add_filter( 'style_loader_tag', function ( $tag, $handle ) {
+	if ( 'ap3-cookie' !== $handle ) {
+		return $tag;
+	}
+	return str_replace( " media='all'", " media='print' onload=\"this.media='all'\"", $tag );
+}, 10, 2 );
