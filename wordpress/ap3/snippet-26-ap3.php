@@ -32,7 +32,9 @@ add_action( 'wp_enqueue_scripts', function () {
 		wp_enqueue_style( 'ap3-inner', $u . 'ap3-inner.css', array( 'ap3' ), filemtime( $d . 'ap3-inner.css' ) );
 	}
 	if ( is_front_page() && is_readable( $d . 'ap3-cookie.css' ) ) {
-		wp_enqueue_style( 'ap3-cookie', $u . 'ap3-cookie.css', array( 'ap3' ), filemtime( $d . 'ap3-cookie.css' ) );
+		// Inline, not a separate file: it swaps the cookie banner's serif title to Inter, and if it arrives late
+		// the browser has already started downloading the serif font.
+		wp_add_inline_style( 'ap3', file_get_contents( $d . 'ap3-cookie.css' ) );
 	}
 	wp_enqueue_script( 'ap3', $u . 'ap3.js', array(), filemtime( $d . 'ap3.js' ), true );
 }, 20 );
@@ -120,11 +122,3 @@ function ap3_add_srcset( $html ) {
 	}, $html );
 }
 }
-
-// The cookie banner opens after the page has loaded, so its CSS need not hold up the first paint.
-add_filter( 'style_loader_tag', function ( $tag, $handle ) {
-	if ( 'ap3-cookie' !== $handle ) {
-		return $tag;
-	}
-	return str_replace( " media='all'", " media='print' onload=\"this.media='all'\"", $tag );
-}, 10, 2 );
