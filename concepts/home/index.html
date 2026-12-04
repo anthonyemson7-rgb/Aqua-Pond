@@ -41,7 +41,7 @@ a{color:var(--green)}
 .wrap{max-width:var(--max);margin-inline:auto;padding-inline:var(--gutter)}
 .section{padding-block:clamp(3.5rem,7vw,5.5rem)}
 .ice{background:var(--ice)}
-.eyebrow{display:block;font-size:.8125rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--green);margin-bottom:.6rem}
+.eyebrow{display:block;font-size:.9375rem;font-weight:650;color:var(--green);margin-bottom:.5rem}
 .sub{margin-top:.75rem;color:var(--muted);font-size:1.125rem;max-width:40em}
 .center{text-align:center}
 .center .sub{margin-inline:auto}
@@ -90,9 +90,11 @@ a{color:var(--green)}
 @keyframes tick{to{transform:translateX(-50%)}}
 
 /* Hero */
-.hero{position:relative;color:#fff;background:linear-gradient(135deg,#10271D 0%,#1B3E2D 100%)}
-.hero .wrap{position:relative;display:grid;grid-template-columns:1.35fr 1fr;gap:clamp(2rem,4vw,4rem);align-items:center;padding-block:clamp(2.5rem,5vw,4rem)}
-.hero-tags{display:flex;flex-wrap:wrap;gap:.35rem .9rem;font-size:.875rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.hero{position:relative;overflow:hidden;color:#fff;background:#12291F}
+.ripples{position:absolute;left:56%;top:58%;width:74rem;height:74rem;transform:translate(-50%,-50%);color:#2F6B4D;pointer-events:none}
+.ripples circle{fill:none;stroke:currentColor;stroke-width:1.2}
+.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:1.35fr 1fr;gap:clamp(2rem,4vw,4rem);align-items:center;padding-block:clamp(2.5rem,5vw,4rem)}
+.hero-tags{display:flex;flex-wrap:wrap;gap:.35rem .9rem;font-size:.9375rem;font-weight:600;color:#CFE3D7}
 .hero-tags li{display:flex;align-items:center;gap:.9rem}
 .hero-tags li + li::before{content:"";width:5px;height:5px;border-radius:50%;background:#fff;opacity:.8}
 .hero-tags{list-style:none;padding:0}
@@ -125,7 +127,7 @@ a{color:var(--green)}
 
 /* Trust strip */
 .trust{padding-block:2.75rem;border-bottom:1px solid var(--line)}
-.trust-title{display:flex;align-items:center;gap:1.5rem;font-size:1.125rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--deep);text-align:center}
+.trust-title{display:flex;align-items:center;gap:1.5rem;font-size:1.125rem;font-weight:750;color:var(--deep);text-align:center}
 .trust-title::before,.trust-title::after{content:"";flex:1;height:1px;background:var(--line)}
 .trust-row{list-style:none;padding:0;display:flex;flex-wrap:wrap;justify-content:space-around;align-items:center;gap:1.5rem 2.5rem;margin-top:1.75rem}
 .trust-row li{display:flex;align-items:center;gap:.7rem;font-weight:800;font-size:1.375rem;letter-spacing:-.01em;color:var(--deep)}
@@ -171,14 +173,14 @@ a{color:var(--green)}
 .clock{display:flex;align-items:center;gap:1rem;margin-top:1.1rem;color:#CBD9D0;font-size:.9688rem}
 .clock-time{font-size:2.5rem;font-weight:800;line-height:1;color:#fff;font-variant-numeric:tabular-nums;letter-spacing:-.02em;min-width:4.6ch}
 
-/* Steps */
-.steps{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem;margin-top:2.5rem}
-.step{background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden}
-.step img{aspect-ratio:4 / 3;width:100%;object-fit:cover}
-.step-body{padding:1.1rem 1.2rem 1.3rem}
-.step .time{display:inline-block;padding:.2rem .6rem;border-radius:999px;background:var(--ice);color:var(--green);font-weight:800;font-size:.875rem;font-variant-numeric:tabular-nums}
-.step h3{margin-top:.6rem;font-size:1.125rem}
-.step p{margin-top:.35rem;font-size:.9375rem;color:var(--muted)}
+/* Steps: one morning as a timeline */
+.steps{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem;margin-top:2.5rem;position:relative}
+.steps::before{content:"";position:absolute;left:0;right:0;top:.85rem;height:2px;background:var(--line)}
+.step{position:relative}
+.step .time{position:relative;display:inline-block;padding:.2rem .7rem;border-radius:999px;background:var(--green);color:#fff;font-weight:750;font-size:.9375rem;font-variant-numeric:tabular-nums}
+.step img{margin-top:1rem;aspect-ratio:4 / 3;width:100%;object-fit:cover;border-radius:8px}
+.step h3{margin-top:.9rem;font-size:1.125rem}
+.step p{margin-top:.3rem;font-size:.9375rem;color:var(--muted)}
 
 /* Jobs near you */
 .jobs-head > *{min-width:0}
@@ -202,7 +204,7 @@ a{color:var(--green)}
 .pair figcaption{position:absolute;left:.5rem;top:.5rem;padding:.15rem .55rem;border-radius:999px;background:rgba(16,39,29,.85);color:#fff;font-size:.75rem;font-weight:700}
 .pair figure + figure figcaption{background:var(--green)}
 .town-body{padding:1rem 1.2rem 1.25rem}
-.town-body .loc{display:flex;align-items:center;gap:.35rem;font-size:.8125rem;font-weight:700;color:var(--green);text-transform:uppercase;letter-spacing:.04em}
+.town-body .loc{display:flex;align-items:center;gap:.35rem;font-size:.875rem;font-weight:650;color:var(--green)}
 .town-body h3{margin-top:.35rem;font-size:1.125rem}
 .town-body p{margin-top:.35rem;font-size:.9375rem;color:var(--muted)}
 .more-link{margin-top:2rem;text-align:center}
@@ -293,6 +295,7 @@ a{color:var(--green)}
   .site-head .btn{display:none}
   .cards{grid-template-columns:1fr 1fr}
   .steps{grid-template-columns:1fr 1fr}
+  .steps::before{display:none}
   .towns{grid-template-columns:1fr 1fr}
 }
 @media (max-width:960px){
@@ -354,16 +357,16 @@ a{color:var(--green)}
     <a class="logo" href="/"><img src="../../src/wp-content/uploads/2026/11/aquapond-emblem-lockup.png" width="524" height="138" alt="Aqua Pond home"></a>
     <nav class="nav" id="nav" aria-label="Main">
       <a href="/" aria-current="page">Home</a>
-      <a href="/pond-cleaning-services/">Pond Cleaning</a>
+      <a href="/pond-cleaning-services/">Pond cleaning</a>
       <a href="/pond-maintenance-services/">Maintenance</a>
       <a href="/pond-filtration-systems/">Filtration</a>
-      <a href="/our-work/">Our Work</a>
+      <a href="/our-work/">Our work</a>
       <a href="/areas-we-cover/">Areas</a>
       <a href="/about-us-aqua-pond-specialist/">About</a>
       <a class="nav-extra" href="/faqs/">FAQs</a>
       <a class="nav-extra" href="tel:01525552150">Call 01525 552150</a>
     </nav>
-    <a class="btn btn-ochre" href="#quote"><svg class="icon" aria-hidden="true"><use href="#i-doc"/></svg>Get a Free Quote</a>
+    <a class="btn btn-ochre" href="#quote"><svg class="icon" aria-hidden="true"><use href="#i-doc"/></svg>Get a free quote</a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu"><span></span></button>
   </div>
 </header>
@@ -390,19 +393,20 @@ a{color:var(--green)}
 <main id="main">
 
 <section class="hero" aria-labelledby="hero-title">
+  <svg class="ripples" viewBox="0 0 1000 1000" aria-hidden="true"><circle cx="500" cy="500" r="70" opacity="0.9"/><circle cx="500" cy="500" r="130" opacity="0.8"/><circle cx="500" cy="500" r="200" opacity="0.7"/><circle cx="500" cy="500" r="280" opacity="0.6"/><circle cx="500" cy="500" r="370" opacity="0.45"/><circle cx="500" cy="500" r="470" opacity="0.3"/></svg>
   <div class="wrap">
     <div>
-      <ul class="hero-tags"><li>Pond Cleaning</li><li>Maintenance</li><li>Beds, Herts &amp; Bucks</li></ul>
+      <ul class="hero-tags"><li>Pond cleaning</li><li>Maintenance</li><li>Repairs</li><li>Beds, Herts and Bucks</li></ul>
       <h1 id="hero-title">Clear Water.<br><span class="hl">Healthy Fish.</span></h1>
       <p class="hero-lead">Professional pond cleaning, maintenance and repairs for garden and koi ponds, from Anthony and the team at Aqua Pond in Leighton Buzzard.</p>
       <div class="hero-actions">
-        <a class="btn btn-green" href="tel:01525552150"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>Call Us Now</a>
-        <a class="btn btn-ghost" href="https://api.whatsapp.com/send?phone=443300432546"><svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp Us</a>
+        <a class="btn btn-green" href="tel:01525552150"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>Call 01525 552150</a>
+        <a class="btn btn-ghost" href="https://api.whatsapp.com/send?phone=443300432546"><svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp us</a>
       </div>
       <ul class="usps">
-        <li><svg aria-hidden="true"><use href="#i-fish"/></svg><b>Fish Kept Safe</b><span>Holding tanks on site</span></li>
-        <li><svg aria-hidden="true"><use href="#i-doc"/></svg><b>Written Quotes</b><span>Before any work starts</span></li>
-        <li><svg aria-hidden="true"><use href="#i-wrench"/></svg><b>Oase Equipment</b><span>Spare parts on the van</span></li>
+        <li><svg aria-hidden="true"><use href="#i-fish"/></svg><b>Fish kept safe</b><span>Holding tanks on site</span></li>
+        <li><svg aria-hidden="true"><use href="#i-doc"/></svg><b>Written quotes</b><span>Before any work starts</span></li>
+        <li><svg aria-hidden="true"><use href="#i-wrench"/></svg><b>Oase equipment</b><span>Spare parts on the van</span></li>
         <li><svg aria-hidden="true"><use href="#i-star"/></svg><b>Rated 4.9</b><span>From 100+ Google reviews</span></li>
       </ul>
     </div>
@@ -411,7 +415,7 @@ a{color:var(--green)}
       <div class="qcard-head">
         <svg aria-hidden="true"><use href="#i-drop"/></svg>
         <div>
-          <h2>Get a <span class="hl">Free Quote</span></h2>
+          <h2>Get a free quote</h2>
           <p>Tell us about your pond and we'll get back to you, usually within one working day.</p>
         </div>
       </div>
@@ -429,7 +433,7 @@ a{color:var(--green)}
             <option value="unsure">Not sure yet</option>
           </select>
         </div>
-        <button class="btn btn-green" type="submit">Get My Free Quote <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+        <button class="btn btn-green" type="submit">Send for a free quote <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
         <p class="qstatus" role="status"></p>
         <p class="qnote">We only use your details to reply to your enquiry. <a href="/privacy-policy/">Privacy policy</a>.</p>
       </form>
@@ -439,7 +443,7 @@ a{color:var(--green)}
 
 <section class="trust" aria-labelledby="trust-title">
   <div class="wrap">
-    <h2 class="trust-title" id="trust-title">Rated &amp; Recommended</h2>
+    <h2 class="trust-title" id="trust-title">Rated and recommended</h2>
     <ul class="trust-row">
       <li><span class="g-logo" aria-label="Google"><i>G</i><i>o</i><i>o</i><i>g</i><i>l</i><i>e</i></span><span>4.9 ★<small>100+ reviews</small></span></li>
       <li><span>Checkatrade<small>Listed member</small></span></li>
@@ -453,14 +457,13 @@ a{color:var(--green)}
 
 <section class="section ice" aria-labelledby="services-title">
   <div class="wrap">
-    <span class="eyebrow">Our Services</span>
-    <h2 id="services-title">Pond Care for Every Kind of Pond</h2>
+    <h2 id="services-title">Pond care for every kind of pond</h2>
     <p class="sub">From a one-off deep clean to year-round maintenance, we look after garden ponds, wildlife ponds and koi ponds.</p>
     <ul class="cards">
-      <li class="card"><img src="../../src/wp-content/uploads/2026/11/20230425_130940-scaled-1-768x576.webp" width="768" height="576" alt="A round brick pond refilling after a full clean." loading="lazy"><div class="card-body"><h3>Pond Cleaning</h3><p>Drained, de-silted and pressure washed, with your fish safe in holding tanks.</p><p class="price">From £250</p><a href="/pond-cleaning-services/">View Pond Cleaning <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></div></li>
-      <li class="card"><img src="../../src/wp-content/uploads/2026/11/aquapond-home-hero-rickmansworth.webp" width="744" height="558" alt="A clear koi pond with a stone waterfall in Rickmansworth." loading="lazy"><div class="card-body"><h3>Maintenance Plans</h3><p>Monthly visits from February to December to keep the water balanced.</p><p class="price">£125 to £165 a visit</p><a href="/pond-maintenance-services/">View Maintenance <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></div></li>
-      <li class="card"><img src="../../src/wp-content/uploads/2026/11/20230106_111957-compress-768x576.webp" width="768" height="576" alt="A new liner fitted inside a raised timber pond." loading="lazy"><div class="card-body"><h3>Repairs &amp; Relining</h3><p>Leaks, torn liners and failed pumps found and fixed, often on the same visit.</p><p class="price">Call-outs from £165</p><a href="/our-work/">View Our Work <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></div></li>
-      <li class="card"><img src="../../src/wp-content/uploads/2026/11/OASE105678-BioTec30-768x614.webp" width="768" height="614" alt="An Oase BioTec 30 pond filter." loading="lazy" style="object-fit:contain;background:#fff;padding:1rem"><div class="card-body"><h3>Filtration &amp; Equipment</h3><p>Oase pumps, filters and UV units supplied, fitted and serviced.</p><p class="price">Priced on survey</p><a href="/pond-filtration-systems/">View Filtration <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></div></li>
+      <li class="card"><img src="../../src/wp-content/uploads/2026/11/20230425_130940-scaled-1-768x576.webp" width="768" height="576" alt="A round brick pond refilling after a full clean." loading="lazy"><div class="card-body"><h3>Pond cleaning</h3><p>Drained, de-silted and pressure washed, with your fish safe in holding tanks.</p><p class="price">From £250</p><a href="/pond-cleaning-services/">About pond cleaning <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></div></li>
+      <li class="card"><img src="../../src/wp-content/uploads/2026/11/aquapond-home-hero-rickmansworth.webp" width="744" height="558" alt="A clear koi pond with a stone waterfall in Rickmansworth." loading="lazy"><div class="card-body"><h3>Maintenance plans</h3><p>Monthly visits from February to December to keep the water balanced.</p><p class="price">£125 to £165 a visit</p><a href="/pond-maintenance-services/">About maintenance <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></div></li>
+      <li class="card"><img src="../../src/wp-content/uploads/2026/11/20230106_111957-compress-768x576.webp" width="768" height="576" alt="A new liner fitted inside a raised timber pond." loading="lazy"><div class="card-body"><h3>Repairs and relining</h3><p>Leaks, torn liners and failed pumps found and fixed, often on the same visit.</p><p class="price">Call-outs from £165</p><a href="/our-work/">See repair jobs <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></div></li>
+      <li class="card"><img src="../../src/wp-content/uploads/2026/11/OASE105678-BioTec30-768x614.webp" width="768" height="614" alt="An Oase BioTec 30 pond filter." loading="lazy" style="object-fit:contain;background:#fff;padding:1rem"><div class="card-body"><h3>Filtration and equipment</h3><p>Oase pumps, filters and UV units supplied, fitted and serviced.</p><p class="price">Priced on survey</p><a href="/pond-filtration-systems/">About filtration <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></div></li>
     </ul>
   </div>
 </section>
@@ -481,8 +484,8 @@ a{color:var(--green)}
     </figure>
   </div>
   <div class="why-copy">
-    <span class="eyebrow">Why Choose Aqua Pond</span>
-    <h2 id="why-title">Local Experts. <span class="hl">Proper Pond Care.</span></h2>
+    <span class="eyebrow">Why Aqua Pond</span>
+    <h2 id="why-title">A small local team that knows fish</h2>
     <p>Aqua Pond is run by Anthony, who spent years working with fish and aquatics before starting the business. When you call, you speak to him, and he or the team will do the work.</p>
     <ul class="ticks">
       <li><svg aria-hidden="true"><use href="#i-check"/></svg>Free, no-obligation written quotes</li>
@@ -490,22 +493,22 @@ a{color:var(--green)}
       <li><svg aria-hidden="true"><use href="#i-check"/></svg>Spare Oase parts carried on the van</li>
       <li><svg aria-hidden="true"><use href="#i-check"/></svg>Card payments taken on every job</li>
     </ul>
-    <a class="btn btn-outline" href="#quote"><svg class="icon" aria-hidden="true"><use href="#i-doc"/></svg>Get a Free Quote</a>
+    <a class="btn btn-outline" href="#quote"><svg class="icon" aria-hidden="true"><use href="#i-doc"/></svg>Get a free quote</a>
   </div>
 </section>
 
 <section class="section" aria-labelledby="steps-title">
-  <div class="wrap center">
-    <span class="eyebrow">How It Works</span>
-    <h2 id="steps-title">A Full Pond Clean, Start to Finish</h2>
+  <div class="wrap">
+    <span class="eyebrow">25 April 2023, one round brick pond</span>
+    <h2 id="steps-title">A full clean, start to finish</h2>
     <p class="sub">The round brick pond above, photographed through the morning. You don't need to be home, we just need the pond, a tap and a power socket.</p>
   </div>
   <div class="wrap">
     <ol class="steps">
-      <li class="step"><img src="../../src/wp-content/uploads/2026/11/20230425_083119-scaled-1-768x576.webp" width="768" height="576" alt="Dark, murky water in the raised brick pond." loading="lazy"><div class="step-body"><span class="time">08:31</span><h3>Fish Out First</h3><p>Fish go into aerated holding tanks filled with their own pond water.</p></div></li>
-      <li class="step"><img src="../../src/wp-content/uploads/2026/11/20230425_091232-scaled-1-768x576.webp" width="768" height="576" alt="The pond partly drained, with water being pumped out." loading="lazy"><div class="step-body"><span class="time">09:12</span><h3>Drained &amp; De-silted</h3><p>Water pumped down and the silt lifted out with a pond vacuum.</p></div></li>
-      <li class="step"><img src="../../src/wp-content/uploads/2026/11/20230425_121003-scaled-1-768x576.webp" width="768" height="576" alt="The last cloudy water being lifted out of the empty pond." loading="lazy"><div class="step-body"><span class="time">12:10</span><h3>Cleaned &amp; Serviced</h3><p>Liner washed down. Pumps, filters and UV cleaned and checked.</p></div></li>
-      <li class="step"><img src="../../src/wp-content/uploads/2026/11/20230425_130940-scaled-1-768x576.webp" width="768" height="576" alt="The cleaned pond refilling with clean water." loading="lazy"><div class="step-body"><span class="time">13:09</span><h3>Refilled &amp; Settled</h3><p>Fresh water treated, then your fish go home once it's stable.</p></div></li>
+      <li class="step"><span class="time">08:31</span><img src="../../src/wp-content/uploads/2026/11/20230425_083119-scaled-1-768x576.webp" width="768" height="576" alt="Dark, murky water in the raised brick pond." loading="lazy"><div class="step-body"><h3>Fish out first</h3><p>Fish go into aerated holding tanks filled with their own pond water.</p></div></li>
+      <li class="step"><span class="time">09:12</span><img src="../../src/wp-content/uploads/2026/11/20230425_091232-scaled-1-768x576.webp" width="768" height="576" alt="The pond partly drained, with water being pumped out." loading="lazy"><div class="step-body"><h3>Drained and de-silted</h3><p>Water pumped down and the silt lifted out with a pond vacuum.</p></div></li>
+      <li class="step"><span class="time">12:10</span><img src="../../src/wp-content/uploads/2026/11/20230425_121003-scaled-1-768x576.webp" width="768" height="576" alt="The last cloudy water being lifted out of the empty pond." loading="lazy"><div class="step-body"><h3>Cleaned and serviced</h3><p>Liner washed down. Pumps, filters and UV cleaned and checked.</p></div></li>
+      <li class="step"><span class="time">13:09</span><img src="../../src/wp-content/uploads/2026/11/20230425_130940-scaled-1-768x576.webp" width="768" height="576" alt="The cleaned pond refilling with clean water." loading="lazy"><div class="step-body"><h3>Refilled and settled</h3><p>Fresh water treated, then your fish go home once it's stable.</p></div></li>
     </ol>
   </div>
 </section>
@@ -514,8 +517,8 @@ a{color:var(--green)}
   <div class="wrap">
     <div class="jobs-head">
       <div>
-        <span class="eyebrow">Recent Work</span>
-        <h2 id="jobs-title">Ponds We've Transformed Near You</h2>
+        <span class="eyebrow">Recent work</span>
+        <h2 id="jobs-title">Ponds we've cleaned near you</h2>
         <p class="sub">We cover 62 towns and villages across Bedfordshire, Hertfordshire and Buckinghamshire. Every photo is our own, taken on the day.</p>
       </div>
       <form class="area" id="area-check" novalidate>
@@ -534,53 +537,52 @@ a{color:var(--green)}
           <figure><img src="../../src/wp-content/uploads/2026/11/pond-cleaning-leighton-buzzard-before.avif" width="1008" height="756" alt="Before: a wildlife pond hidden under reeds and duckweed in Leighton Buzzard." loading="lazy"><figcaption>Before</figcaption></figure>
           <figure><img src="../../src/wp-content/uploads/2026/11/pond-cleaning-leighton-buzzard-after.avif" width="1008" height="756" alt="After: the same pond with open water and thinned plants." loading="lazy"><figcaption>After</figcaption></figure>
         </div>
-        <div class="town-body"><span class="loc"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>Leighton Buzzard, Bedfordshire</span><h3>Wildlife Pond Clean</h3><p>Choked with reeds and duckweed. Cleared out and replanted so it stays good for wildlife.</p></div>
+        <div class="town-body"><span class="loc"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>Leighton Buzzard, Bedfordshire</span><h3>Wildlife pond clean</h3><p>Choked with reeds and duckweed. Cleared out and replanted so it stays good for wildlife.</p></div>
       </li>
       <li class="town">
         <div class="pair">
           <figure><img src="../../src/wp-content/uploads/2026/11/Fish-Pond-Clean-in-Milton-Keynes-Before.avif" width="1008" height="756" alt="Before: a fish pond overgrown with plants in Milton Keynes." loading="lazy"><figcaption>Before</figcaption></figure>
           <figure><img src="../../src/wp-content/uploads/2026/11/Fish-Pond-Clean-in-Milton-Keynes-After.avif" width="1008" height="756" alt="After: the same pond with clear water and the fountain running." loading="lazy"><figcaption>After</figcaption></figure>
         </div>
-        <div class="town-body"><span class="loc"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>Milton Keynes, Buckinghamshire</span><h3>Fish Pond Clean</h3><p>Overgrown with plants. Now cleared, with clear water and the fountain working again.</p></div>
+        <div class="town-body"><span class="loc"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>Milton Keynes, Buckinghamshire</span><h3>Fish pond clean</h3><p>Overgrown with plants. Now cleared, with clear water and the fountain working again.</p></div>
       </li>
       <li class="town">
         <div class="pair">
           <figure><img src="../../src/wp-content/uploads/2026/11/Fish-Pond-Clean-in-St-Albans-Before.avif" width="1008" height="756" alt="Before: a pond surface covered in green weed in St Albans." loading="lazy"><figcaption>Before</figcaption></figure>
           <figure><img src="../../src/wp-content/uploads/2026/11/Fish-Pond-Clean-in-St-Albans-After.avif" width="1008" height="756" alt="After: the same pond with clear water." loading="lazy"><figcaption>After</figcaption></figure>
         </div>
-        <div class="town-body"><span class="loc"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>St Albans, Hertfordshire</span><h3>Fish Pond Clean</h3><p>The surface was covered in green weed. Now you can see right into the water.</p></div>
+        <div class="town-body"><span class="loc"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>St Albans, Hertfordshire</span><h3>Fish pond clean</h3><p>The surface was covered in green weed. Now you can see right into the water.</p></div>
       </li>
       <li class="town">
         <div class="pair">
           <figure><img src="../../src/wp-content/uploads/2026/11/Pond-Plant-Cut-Back-Start-Bedford.avif" width="1008" height="756" alt="Before: a pond taken over by marginal plants in Bedford." loading="lazy"><figcaption>Before</figcaption></figure>
           <figure><img src="../../src/wp-content/uploads/2026/11/Pond-Plant-Cut-Back-Done-Bedford.avif" width="1008" height="756" alt="After: the same pond with the plants cut back." loading="lazy"><figcaption>After</figcaption></figure>
         </div>
-        <div class="town-body"><span class="loc"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>Bedford, Bedfordshire</span><h3>Plant Cut-Back</h3><p>Marginal plants had taken over the water. Cut back to open the pond up again.</p></div>
+        <div class="town-body"><span class="loc"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>Bedford, Bedfordshire</span><h3>Plant cut-back</h3><p>Marginal plants had taken over the water. Cut back to open the pond up again.</p></div>
       </li>
       <li class="town">
         <div class="pair">
           <figure><img src="../../src/wp-content/uploads/2026/11/pond-renovation-start-Letchworth-Garden-City.avif" width="1008" height="756" alt="Before: an overgrown pond covered in duckweed in Letchworth Garden City." loading="lazy"><figcaption>Before</figcaption></figure>
           <figure><img src="../../src/wp-content/uploads/2026/11/pond-renovation-Finished-Letchworth-Garden-City.avif" width="1008" height="756" alt="After: the same pond relined with a rebuilt stone edge." loading="lazy"><figcaption>After</figcaption></figure>
         </div>
-        <div class="town-body"><span class="loc"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>Letchworth Garden City, Hertfordshire</span><h3>Pond Renovation</h3><p>Overgrown and covered in duckweed. New liner fitted and the stone edge rebuilt.</p></div>
+        <div class="town-body"><span class="loc"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>Letchworth Garden City, Hertfordshire</span><h3>Pond renovation</h3><p>Overgrown and covered in duckweed. New liner fitted and the stone edge rebuilt.</p></div>
       </li>
       <li class="town">
         <div class="pair">
           <figure><img src="../../src/wp-content/uploads/2026/11/Fish-Pond-Clean-in-Harpenden-Before.avif" width="1008" height="756" alt="Before: a pond with plants spilling over the water in Harpenden." loading="lazy"><figcaption>Before</figcaption></figure>
           <figure><img src="../../src/wp-content/uploads/2026/11/Fish-Pond-Clean-in-Harpenden-Finished-2.avif" width="1008" height="756" alt="After: the same pond drained, cleaned and refilling." loading="lazy"><figcaption>After</figcaption></figure>
         </div>
-        <div class="town-body"><span class="loc"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>Harpenden, Hertfordshire</span><h3>Fish Pond Clean</h3><p>Plants spilling over the water. Drained, cleaned out and refilling.</p></div>
+        <div class="town-body"><span class="loc"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>Harpenden, Hertfordshire</span><h3>Fish pond clean</h3><p>Plants spilling over the water. Drained, cleaned out and refilling.</p></div>
       </li>
     </ul>
-    <p class="more-link"><a class="btn btn-outline" href="/our-work/">View All Our Work <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
+    <p class="more-link"><a class="btn btn-outline" href="/our-work/">See all our work <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
   </div>
 </section>
 
 <section class="section" aria-labelledby="reviews-title">
   <div class="wrap">
     <div class="center">
-      <span class="eyebrow">Customer Reviews</span>
-      <h2 id="reviews-title">What Our Customers Say</h2>
+      <h2 id="reviews-title">What our customers say</h2>
     </div>
     <ul class="reviews">
       <li class="review"><svg aria-hidden="true"><use href="#i-quote"/></svg><blockquote>Anthony and Barry were fantastic. Did a great, great job on a very dirty and unmanaged pond which is now clean and clear with happy fish once again.</blockquote><footer><cite>Kim H.<small>Google review</small></cite><span class="st" aria-label="5 stars">★★★★★</span></footer></li>
@@ -594,10 +596,9 @@ a{color:var(--green)}
 <section class="section ice" aria-labelledby="faq-title">
   <div class="wrap faq-wrap">
     <div>
-      <span class="eyebrow">FAQs</span>
-      <h2 id="faq-title">Your Questions Answered</h2>
+      <h2 id="faq-title">Common questions</h2>
       <p class="sub">Can't see your question? Give Anthony a call on <a href="tel:01525552150">01525 552150</a>.</p>
-      <p style="margin-top:1.5rem"><a class="btn btn-outline" href="/faqs/">View All FAQs</a></p>
+      <p style="margin-top:1.5rem"><a class="btn btn-outline" href="/faqs/">See all questions</a></p>
     </div>
     <div class="faq-list">
       <details><summary>How much does a pond clean cost?</summary><p>Full cleans start from £250 for a small pond, £350 for medium and £600 for large, within 25 miles of Leighton Buzzard. Send a photo and we'll give you a written price before any work starts.</p></details>
@@ -612,8 +613,7 @@ a{color:var(--green)}
 <section class="section" id="quote" aria-labelledby="quote-title">
   <div class="wrap big">
     <div>
-      <span class="eyebrow">Free Quote</span>
-      <h2 id="quote-title">Send Us a Photo of Your Pond</h2>
+      <h2 id="quote-title">Send us a photo of your pond</h2>
       <p class="sub">The more we can see, the quicker we can price it. We usually reply within one working day.</p>
       <ul class="contact-list">
         <li><span class="ic"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg></span><span><small>Call Anthony</small><a href="tel:01525552150">01525 552150</a></span></li>
@@ -639,9 +639,9 @@ a{color:var(--green)}
       </div>
       <div class="full"><label for="f-msg">About your pond <span class="opt">(optional)</span></label><textarea id="f-msg" name="message"></textarea></div>
       <div class="full">
-        <label class="drop" for="f-photos"><input id="f-photos" name="photos" type="file" accept="image/*" multiple><strong>Add Photos</strong><span id="f-photos-hint">A wide shot of the whole pond helps most</span></label>
+        <label class="drop" for="f-photos"><input id="f-photos" name="photos" type="file" accept="image/*" multiple><strong>Add photos</strong><span id="f-photos-hint">A wide shot of the whole pond helps most</span></label>
       </div>
-      <button class="btn btn-green" type="submit">Get My Free Quote <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+      <button class="btn btn-green" type="submit">Send for a free quote <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
       <p class="qstatus" role="status"></p>
       <p class="qnote">We only use your details to reply to your enquiry. <a href="/privacy-policy/">Privacy policy</a>.</p>
     </form>
@@ -653,8 +653,8 @@ a{color:var(--green)}
     <div class="cta-l">
       <span class="ic"><svg aria-hidden="true"><use href="#i-drop"/></svg></span>
       <div>
-        <h2 id="cta-title">Ready for a Clear, Healthy Pond?</h2>
-        <p>Book your clean early. Spring is our busiest time of year.</p>
+        <h2 id="cta-title">Spring is our busiest time</h2>
+        <p>Book your clean early to get the week you want.</p>
       </div>
     </div>
     <a class="btn btn-white" href="tel:01525552150"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>Call 01525 552150</a>
@@ -670,7 +670,7 @@ a{color:var(--green)}
       <p>Pond cleaning, maintenance and repairs from Leighton Buzzard, covering Bedfordshire, Hertfordshire and Buckinghamshire.</p>
     </div>
     <div>
-      <h2>Our Services</h2>
+      <h2>Services</h2>
       <ul>
         <li><a href="/pond-cleaning-services/">Pond Cleaning</a></li>
         <li><a href="/pond-maintenance-services/">Maintenance Plans</a></li>
@@ -679,7 +679,7 @@ a{color:var(--green)}
       </ul>
     </div>
     <div>
-      <h2>Useful Links</h2>
+      <h2>Useful links</h2>
       <ul>
         <li><a href="/about-us-aqua-pond-specialist/">About Us</a></li>
         <li><a href="/areas-we-cover/">Areas We Cover</a></li>
@@ -688,13 +688,13 @@ a{color:var(--green)}
       </ul>
     </div>
     <div>
-      <h2>Get in Touch</h2>
+      <h2>Get in touch</h2>
       <ul class="contact">
         <li><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg><a href="tel:01525552150">01525 552150</a></li>
         <li><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg><a href="mailto:info@aquapond.co.uk">info@aquapond.co.uk</a></li>
         <li><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>Leighton Buzzard, Bedfordshire</li>
       </ul>
-      <a class="btn btn-ochre" href="#quote">Get a Free Quote</a>
+      <a class="btn btn-ochre" href="#quote">Get a free quote</a>
     </div>
   </div>
   <div class="foot-bottom">
