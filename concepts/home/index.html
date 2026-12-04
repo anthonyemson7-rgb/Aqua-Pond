@@ -43,7 +43,7 @@
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
 body{margin:0;background:var(--clear);color:var(--pond);font-family:var(--sans);font-size:var(--t-body);line-height:1.6;font-feature-settings:"kern","liga"}
 img{display:block;max-width:100%;height:auto}
-h1,h2,h3{font-family:var(--serif);font-weight:400;margin:0;color:inherit}
+h1,h2,h3{font-family:var(--serif);font-weight:400;margin:0;color:inherit;text-wrap:balance}
 p,ul,ol,dl,figure{margin:0}
 a{color:var(--lily);text-underline-offset:.18em;text-decoration-thickness:1px}
 a:hover{color:var(--lily-dark);text-decoration-thickness:2px}
@@ -65,7 +65,7 @@ a:hover{color:var(--lily-dark);text-decoration-thickness:2px}
 .btn svg{width:1.15em;height:1.15em;flex:none}
 
 /* Header */
-.site-head{border-bottom:1px solid var(--rule)}
+.site-head{border-bottom:1px solid var(--rule);position:relative;z-index:30;background:var(--clear)}
 .site-head .wrap{display:flex;align-items:center;gap:2rem;min-height:5.5rem}
 .logo img{width:12.5rem}
 .nav{display:flex;gap:1.75rem;margin-left:auto}
@@ -73,13 +73,23 @@ a:hover{color:var(--lily-dark);text-decoration-thickness:2px}
 .nav a:hover{text-decoration:underline}
 .head-phone{font-weight:600;color:var(--pond);text-decoration:none;white-space:nowrap}
 .site-head .btn{min-height:2.75rem;padding:.55rem 1.2rem;font-size:1rem}
+.menu-btn{display:none;align-items:center;gap:.5rem;min-height:2.75rem;padding:.5rem .9rem;border:1px solid var(--rule);border-radius:999px;background:transparent;color:var(--pond);font:600 1rem/1 var(--sans);cursor:pointer}
+.menu-btn span{position:relative;display:block;width:1.1rem;height:2px;background:currentColor;transition:background-color .15s}
+.menu-btn span::before,.menu-btn span::after{content:"";position:absolute;left:0;width:100%;height:2px;background:currentColor;transition:transform .2s}
+.menu-btn span::before{top:-6px}
+.menu-btn span::after{top:6px}
+.menu-btn[aria-expanded="true"] span{background:transparent}
+.menu-btn[aria-expanded="true"] span::before{transform:translateY(6px) rotate(45deg)}
+.menu-btn[aria-expanded="true"] span::after{transform:translateY(-6px) rotate(-45deg)}
+.nav-extra{display:none}
 
 /* Hero */
 .hero{padding-block:clamp(2.5rem,5vw,4.5rem) var(--band)}
 .hero .wrap{display:grid;grid-template-columns:repeat(12,1fr);grid-template-rows:1fr auto auto 1fr;column-gap:clamp(1rem,2.5vw,2.5rem)}
 .hero-title{grid-column:1 / span 5;grid-row:2}
 .hero-rest{grid-column:1 / span 5;grid-row:3}
-.hero-figure{grid-column:6 / span 7;grid-row:1 / -1;align-self:center;margin:0}
+.hero-figure{grid-column:6 / span 7;grid-row:1 / -1;align-self:center}
+.hero-figure figure{margin:0}
 .hero h1{font-size:var(--t-h1);line-height:1.02;letter-spacing:-.015em}
 .hero-lead{font-size:var(--t-lead);line-height:1.5;margin-top:1.5rem;color:var(--muted)}
 .hero-actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:2rem}
@@ -116,7 +126,7 @@ h2{font-size:var(--t-h2);line-height:1.08;letter-spacing:-.01em}
 .price-rows .what{flex:0 1 auto;min-width:0}
 .price-rows .lead{flex:1;border-bottom:2px dotted var(--rule);transform:translateY(-.3em);min-width:1.5rem}
 .price-rows .cost{flex:none;font-family:var(--serif);font-size:1.3125rem;font-variant-numeric:tabular-nums}
-.price-group .more{display:inline-block;margin-top:1rem;font-weight:600}
+.price-group .more{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;margin-top:1rem;font-weight:600}
 
 /* Day of a clean */
 .day{background:var(--paving)}
@@ -129,6 +139,12 @@ h2{font-size:var(--t-h2);line-height:1.08;letter-spacing:-.01em}
 .timeline li::before{content:counter(step);display:grid;place-items:center;width:2.5rem;height:2.5rem;border-radius:50%;background:var(--pond);color:var(--clear);font-family:var(--serif);font-size:1.125rem;position:relative}
 .timeline h3{font-size:1.3125rem;line-height:1.25;margin-top:1.25rem}
 .timeline p{margin-top:.5rem;color:var(--muted);font-size:1rem}
+.morning{margin-top:4rem;padding-top:1.5rem;border-top:1px solid rgba(28,46,38,.2)}
+.morning h3{font-size:1.3125rem;line-height:1.3;max-width:28em}
+.shots{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(.75rem,2vw,1.5rem);margin-top:1.5rem}
+.shots img{width:100%;aspect-ratio:4 / 3;object-fit:cover;border-radius:4px}
+.shots figcaption{margin-top:.6rem;font-size:1rem;color:var(--muted)}
+.shots b{display:block;font-family:var(--serif);font-weight:400;font-size:1.5rem;line-height:1.1;color:var(--pond);font-variant-numeric:tabular-nums}
 .timeline-ends{display:flex;justify-content:space-between;margin-top:2.5rem;padding-top:1rem;border-top:1px solid rgba(28,46,38,.2);font-size:1rem;color:var(--muted)}
 .timeline-ends b{font-family:var(--serif);font-weight:400;color:var(--pond);font-size:1.3125rem;margin-right:.4em}
 
@@ -143,6 +159,33 @@ h2{font-size:var(--t-h2);line-height:1.08;letter-spacing:-.01em}
 .checks{list-style:none;padding:0;margin-top:1.75rem}
 .checks li{padding:.8rem 0 .8rem 2rem;border-top:1px solid rgba(237,241,234,.18);position:relative}
 .checks li::before{content:"";position:absolute;left:.15rem;top:1.25rem;width:.9rem;height:.45rem;border-left:2px solid var(--ochre);border-bottom:2px solid var(--ochre);transform:rotate(-45deg)}
+
+/* Ponds near you */
+.near-head{display:grid;grid-template-columns:repeat(12,1fr);column-gap:clamp(1rem,2.5vw,2.5rem);row-gap:2rem;align-items:end}
+.near-head > div{grid-column:1 / span 6}
+.near-head > div p{margin-top:1.25rem;color:var(--muted);max-width:30em}
+.area-check{grid-column:8 / span 5;background:var(--white);border-radius:6px;padding:1.25rem 1.25rem 1.1rem}
+.area-check label{display:block;font-weight:600;font-size:1rem}
+.area-row{display:flex;gap:.5rem;margin-top:.6rem}
+.area-row input{flex:1;min-width:0;font:inherit;font-size:1rem;color:var(--pond);background:var(--clear);border:1px solid #AEB6A9;border-radius:999px;padding:.6rem 1.1rem;min-height:3rem}
+.area-row input:focus-visible{outline:3px solid var(--ochre);outline-offset:1px;border-color:var(--pond)}
+.area-row .btn{min-height:3rem;padding:.55rem 1.3rem;font-size:1rem}
+.area-result{margin-top:.75rem;font-size:1rem;color:var(--muted)}
+.area-result:empty{display:none}
+.area-result b{color:var(--pond);font-weight:600}
+.area-result.yes b{color:var(--lily-dark)}
+.towns{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(2rem,3vw,3rem) clamp(1rem,2.5vw,2.5rem);margin-top:3.5rem}
+.town-photo{position:relative}
+.town-photo .after{width:100%;aspect-ratio:4 / 3;object-fit:cover;border-radius:6px}
+.town-photo .before{position:absolute;left:.75rem;bottom:.75rem;width:38%;margin:0}
+.town-photo .before img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:4px;border:3px solid var(--clear)}
+.town-photo .before span{position:absolute;left:3px;top:3px;background:var(--pond);color:var(--clear);font-size:.75rem;font-weight:600;line-height:1;padding:.3rem .45rem;border-radius:3px 0 3px 0}
+.towns h3{font-size:var(--t-h3);line-height:1.2;margin-top:1rem}
+.towns .town-job{font-size:var(--t-small);color:var(--muted);margin-top:.15rem}
+.towns p + p{margin-top:.4rem;font-size:1rem}
+.near-foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:1rem;margin-top:3rem;padding-top:1.25rem;border-top:1px solid var(--rule)}
+.near-foot p{color:var(--muted);max-width:40em}
+.near-foot a{font-weight:600}
 
 /* Second result */
 .result .wrap > h2{max-width:16em}
@@ -219,6 +262,14 @@ h2{font-size:var(--t-h2);line-height:1.08;letter-spacing:-.01em}
 .quote-form .btn{grid-column:1 / -1;width:100%}
 .form-note{grid-column:1 / -1;font-size:var(--t-small);color:var(--muted)}
 .form-status{grid-column:1 / -1;font-weight:600;color:var(--lily-dark)}
+.service{border:0;padding:0;margin:0;min-width:0}
+.service legend{font-weight:600;font-size:1rem;padding:0;margin-bottom:.5rem}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem}
+.chips label{position:relative;display:inline-flex;align-items:center;min-height:2.75rem;padding:.5rem 1rem;border:1px solid #AEB6A9;border-radius:999px;background:var(--white);font-size:1rem;cursor:pointer;transition:background-color .15s,border-color .15s,color .15s}
+.chips label:hover{border-color:var(--lily)}
+.chips input{position:absolute;opacity:0;width:1px;height:1px}
+.chips label:has(input:checked){background:var(--pond);border-color:var(--pond);color:var(--clear)}
+.chips label:has(input:focus-visible){outline:3px solid var(--ochre);outline-offset:2px}
 .form-status:empty{display:none}
 
 /* Footer */
@@ -229,17 +280,24 @@ h2{font-size:var(--t-h2);line-height:1.08;letter-spacing:-.01em}
 .foot a{color:var(--clear)}
 .foot ul{list-style:none;padding:0;margin-top:.75rem}
 .foot li + li{margin-top:.4rem}
+.foot dl{margin-top:1rem;display:grid;grid-template-columns:auto 1fr;gap:.3rem 1rem}
+.foot dt{color:#9FB0A3}
+.foot dd{margin:0}
 .foot-small{grid-column:1 / -1;border-top:1px solid rgba(237,241,234,.15);padding-top:1.5rem;font-size:var(--t-small)}
 
 /* Mobile action bar */
 .bar{display:none}
 
 @media (max-width:1100px){
-  .nav{display:none}
+  .menu-btn{display:inline-flex}
   .head-phone{margin-left:auto}
+  .nav{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;gap:0;margin:0;padding:.5rem var(--gutter) 1.5rem;background:var(--clear);border-bottom:1px solid var(--rule);box-shadow:0 18px 30px -24px rgba(28,46,38,.5)}
+  .nav.open{display:flex}
+  .nav a{padding:.9rem 0;border-bottom:1px solid var(--rule);font-size:1.125rem}
+  .nav-extra{display:block}
 }
 @media (max-width:900px){
-  .hero-title,.hero-rest,.hero-figure,.prices-intro,.prices-list,.day-head h2,.day-head p,.fish-photo,.fish-copy,.owner h2,.owner-copy,.faq-head,.faq-list,.quote-intro,.quote-form{grid-column:1 / -1}
+  .near-head > div,.area-check,.hero-title,.hero-rest,.hero-figure,.prices-intro,.prices-list,.day-head h2,.day-head p,.fish-photo,.fish-copy,.owner h2,.owner-copy,.faq-head,.faq-list,.quote-intro,.quote-form{grid-column:1 / -1}
   .hero .wrap{grid-template-rows:none}
   .hero-title,.hero-rest,.hero-figure{grid-row:auto}
   .hero-figure{margin-top:1.75rem}
@@ -249,7 +307,9 @@ h2{font-size:var(--t-h2);line-height:1.08;letter-spacing:-.01em}
   .day-head p{margin-top:1.25rem}
   .timeline{grid-template-columns:1fr 1fr;row-gap:2.5rem}
   .timeline::before{display:none}
+  .shots{grid-template-columns:1fr 1fr}
   .quotes{grid-template-columns:1fr}
+  .towns{grid-template-columns:1fr 1fr}
   .season-grid{grid-template-columns:1fr 1fr}
   .season:nth-child(3){border-left:0;padding-left:0}
   .season:nth-child(n+3){margin-top:2rem}
@@ -265,6 +325,10 @@ h2{font-size:var(--t-h2);line-height:1.08;letter-spacing:-.01em}
   .clock{flex-direction:column;align-items:flex-start;gap:.5rem}
   .timeline{grid-template-columns:1fr}
   .pair{grid-template-columns:1fr}
+  .towns{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:82%;gap:1rem;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(var(--gutter) * -1);padding:0 var(--gutter) .75rem;scroll-padding-inline:var(--gutter)}
+  .towns li{scroll-snap-align:start}
+  .site-head .wrap{gap:1rem}
+  .menu-btn{margin-left:auto}
   .season-grid{grid-template-columns:1fr}
   .season,.season + .season{border-left:0;padding-left:0;padding-top:1.25rem}
   .season + .season{border-top:1px solid var(--rule);margin-top:1.25rem}
@@ -286,15 +350,18 @@ h2{font-size:var(--t-h2);line-height:1.08;letter-spacing:-.01em}
 <header class="site-head">
   <div class="wrap">
     <a class="logo" href="/"><img src="../../src/wp-content/uploads/2026/11/aquapond-emblem-lockup.png" width="524" height="138" alt="Aqua Pond home"></a>
-    <nav class="nav" aria-label="Main">
+    <nav class="nav" id="nav" aria-label="Main">
       <a href="/pond-cleaning-services/">Pond cleaning</a>
       <a href="/pond-maintenance-services/">Maintenance</a>
       <a href="/our-work/">Our work</a>
       <a href="/areas-we-cover/">Areas</a>
       <a href="/about-us-aqua-pond-specialist/">About</a>
+      <a class="nav-extra" href="/faqs/">FAQs</a>
+      <a class="nav-extra" href="tel:01525552150">Call 01525 552150</a>
     </nav>
     <a class="head-phone" href="tel:01525552150">01525 552150</a>
     <a class="btn btn-primary" href="#quote">Get a free quote</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav"><span aria-hidden="true"></span>Menu</button>
   </div>
 </header>
 
@@ -315,7 +382,8 @@ h2{font-size:var(--t-h2);line-height:1.08;letter-spacing:-.01em}
       <p class="hero-proof"><span class="stars" aria-hidden="true">★★★★★</span><a href="https://www.google.com/maps/search/?api=1&amp;query=Aqua%20Pond&amp;query_place_id=ChIJq-VISABRdkgRT1sEkUi5UVY">4.9 on Google from 100+ reviews</a>. Or call <a class="nowrap" href="tel:01525552150">01525 552150</a>.</p>
     </div>
 
-    <figure class="hero-figure">
+    <div class="hero-figure">
+    <figure>
       <div class="scrub" id="scrub" style="--pos:0%">
         <img src="../../src/wp-content/uploads/2026/11/20230425_083119-scaled-1-1024x768.webp" width="1024" height="768" alt="Round brick pond at 08:31: dark, murky water full of debris." fetchpriority="high">
         <img class="after" src="../../src/wp-content/uploads/2026/11/20230425_130940-scaled-1-1024x768.webp" width="1024" height="768" alt="The same pond at 13:09: drained, pressure washed and refilling with clean water.">
@@ -328,6 +396,7 @@ h2{font-size:var(--t-h2);line-height:1.08;letter-spacing:-.01em}
         <span class="clock-note"><strong>One morning, one pond.</strong> Drag across the photo to see it go from murky at 08:31 to refilling clean at 13:09.</span>
       </figcaption>
     </figure>
+    </div>
   </div>
 </section>
 
@@ -346,7 +415,7 @@ h2{font-size:var(--t-h2);line-height:1.08;letter-spacing:-.01em}
           <li><span class="what">Medium pond</span><span class="lead" aria-hidden="true"></span><span class="cost">from £350</span></li>
           <li><span class="what">Large pond</span><span class="lead" aria-hidden="true"></span><span class="cost">from £600</span></li>
         </ul>
-        <a class="more" href="/pond-cleaning-services/">About pond cleaning</a>
+        <p class="more"><a href="#quote" data-service="clean">Get a price for a full clean</a><a href="/pond-cleaning-services/">About pond cleaning</a></p>
       </div>
       <div class="price-group">
         <h3>Maintenance and repairs</h3>
@@ -356,7 +425,7 @@ h2{font-size:var(--t-h2);line-height:1.08;letter-spacing:-.01em}
           <li><span class="what">Pond Care Deluxe</span><span class="lead" aria-hidden="true"></span><span class="cost">from £1,500 a year</span></li>
           <li><span class="what">Emergency call-out</span><span class="lead" aria-hidden="true"></span><span class="cost">from £165</span></li>
         </ul>
-        <a class="more" href="/pond-maintenance-services/">About maintenance plans</a>
+        <p class="more"><a href="#quote" data-service="maintenance">Get a price for visits</a><a href="/pond-maintenance-services/">About maintenance plans</a></p>
       </div>
     </div>
   </div>
@@ -374,7 +443,15 @@ h2{font-size:var(--t-h2);line-height:1.08;letter-spacing:-.01em}
       <li><h3>Pumps, filters and UV serviced</h3><p>Cleaned and checked while everything's out. Spare Oase parts are on the van.</p></li>
       <li><h3>Refilled and settled</h3><p>Fresh water dechlorinated, beneficial bacteria added, then your fish go home.</p></li>
     </ol>
-    <p class="timeline-ends"><span><b>08:31</b>arrival at the round brick pond</span><span><b>13:09</b>refilling with clean water</span></p>
+    <div class="morning">
+      <h3>The round brick pond from the top of the page, through the morning.</h3>
+      <ol class="shots">
+        <li><figure><img src="../../src/wp-content/uploads/2026/11/20230425_083119-scaled-1-768x576.webp" width="768" height="576" alt="Dark, murky water in the raised brick pond." loading="lazy"><figcaption><b>08:31</b>Dark, murky water.</figcaption></figure></li>
+        <li><figure><img src="../../src/wp-content/uploads/2026/11/20230425_091232-scaled-1-768x576.webp" width="768" height="576" alt="The pond partly drained, water being pumped out." loading="lazy"><figcaption><b>09:12</b>Water pumped down.</figcaption></figure></li>
+        <li><figure><img src="../../src/wp-content/uploads/2026/11/20230425_121003-scaled-1-768x576.webp" width="768" height="576" alt="The last cloudy water being lifted out of the empty pond." loading="lazy"><figcaption><b>12:10</b>Last cloudy water out.</figcaption></figure></li>
+        <li><figure><img src="../../src/wp-content/uploads/2026/11/20230425_130940-scaled-1-768x576.webp" width="768" height="576" alt="The cleaned pond refilling with clean water." loading="lazy"><figcaption><b>13:09</b>Clean water going in.</figcaption></figure></li>
+      </ol>
+    </div>
   </div>
 </section>
 
@@ -396,22 +473,82 @@ h2{font-size:var(--t-h2);line-height:1.08;letter-spacing:-.01em}
   </div>
 </section>
 
-<section class="band result" aria-labelledby="result-title">
+<section class="band near" id="areas" aria-labelledby="near-title">
   <div class="wrap">
-    <h2 id="result-title">Wildlife ponds get the same care, minus the fish tanks.</h2>
-    <div class="pair">
-      <figure>
-        <img src="../../src/wp-content/uploads/2026/11/pond-cleaning-leighton-buzzard-before.avif" width="1024" height="768" alt="A wildlife pond in Leighton Buzzard hidden under reeds and duckweed." loading="lazy">
-        <figcaption><b>Before.</b> Choked with reeds and duckweed.</figcaption>
-      </figure>
-      <figure>
-        <img src="../../src/wp-content/uploads/2026/11/pond-cleaning-leighton-buzzard-after.avif" width="1024" height="768" alt="The same wildlife pond after cleaning, with open water and replanted marginals." loading="lazy">
-        <figcaption><b>After.</b> Liner cleaned, marginals thinned and replanted.</figcaption>
-      </figure>
+    <div class="near-head">
+      <div>
+        <h2 id="near-title">Ponds we've cleaned near you.</h2>
+        <p>We're based in Leighton Buzzard and cover 62 towns and villages across Bedfordshire, Hertfordshire and Buckinghamshire.</p>
+      </div>
+      <form class="area-check" id="area-check" novalidate>
+        <label for="town">Check if we cover your town</label>
+        <div class="area-row">
+          <input id="town" name="town" list="town-list" autocomplete="address-level2" spellcheck="false">
+          <button class="btn btn-primary" type="submit">Check</button>
+        </div>
+        <datalist id="town-list"></datalist>
+        <p class="area-result" id="area-result" role="status"></p>
+      </form>
     </div>
-    <div class="result-foot">
-      <p>Every photo here is a real customer pond, taken by us on the day.</p>
-      <a href="/our-work/">See all six case studies</a>
+    <ul class="towns">
+      <li>
+        <div class="town-photo">
+          <img class="after" src="../../src/wp-content/uploads/2026/11/pond-cleaning-leighton-buzzard-after.avif" width="1008" height="756" alt="After: The same wildlife pond with open water and thinned marginal plants, Leighton Buzzard." loading="lazy">
+          <figure class="before"><img src="../../src/wp-content/uploads/2026/11/pond-cleaning-leighton-buzzard-before.avif" width="400" height="400" alt="Before: wildlife pond hidden under reeds and duckweed." loading="lazy"><span aria-hidden="true">Before</span></figure>
+        </div>
+        <h3>Leighton Buzzard</h3>
+        <p class="town-job">Wildlife pond clean, Bedfordshire</p>
+        <p>Choked with reeds and duckweed. Cleared out and replanted so it stays good for wildlife.</p>
+      </li>
+      <li>
+        <div class="town-photo">
+          <img class="after" src="../../src/wp-content/uploads/2026/11/Fish-Pond-Clean-in-Milton-Keynes-After.avif" width="1008" height="756" alt="After: The same fish pond with clear water and the fountain running, Milton Keynes." loading="lazy">
+          <figure class="before"><img src="../../src/wp-content/uploads/2026/11/Fish-Pond-Clean-in-Milton-Keynes-Before.avif" width="400" height="400" alt="Before: fish pond overgrown with plants." loading="lazy"><span aria-hidden="true">Before</span></figure>
+        </div>
+        <h3>Milton Keynes</h3>
+        <p class="town-job">Fish pond clean, Buckinghamshire</p>
+        <p>Overgrown with plants. Now cleared, with clear water and the fountain running again.</p>
+      </li>
+      <li>
+        <div class="town-photo">
+          <img class="after" src="../../src/wp-content/uploads/2026/11/Fish-Pond-Clean-in-St-Albans-After.avif" width="1008" height="756" alt="After: The same pond with clear water, St Albans." loading="lazy">
+          <figure class="before"><img src="../../src/wp-content/uploads/2026/11/Fish-Pond-Clean-in-St-Albans-Before.avif" width="400" height="400" alt="Before: pond surface covered in green weed." loading="lazy"><span aria-hidden="true">Before</span></figure>
+        </div>
+        <h3>St Albans</h3>
+        <p class="town-job">Fish pond clean, Hertfordshire</p>
+        <p>The surface was covered in green weed. Now clear water you can see into.</p>
+      </li>
+      <li>
+        <div class="town-photo">
+          <img class="after" src="../../src/wp-content/uploads/2026/11/Pond-Plant-Cut-Back-Done-Bedford.avif" width="1008" height="756" alt="After: The same pond with the plants cut back and open water, Bedford." loading="lazy">
+          <figure class="before"><img src="../../src/wp-content/uploads/2026/11/Pond-Plant-Cut-Back-Start-Bedford.avif" width="400" height="400" alt="Before: pond taken over by marginal plants." loading="lazy"><span aria-hidden="true">Before</span></figure>
+        </div>
+        <h3>Bedford</h3>
+        <p class="town-job">Plant cut-back, Bedfordshire</p>
+        <p>Marginal plants had taken over the water. Cut back so the pond is open again.</p>
+      </li>
+      <li>
+        <div class="town-photo">
+          <img class="after" src="../../src/wp-content/uploads/2026/11/pond-renovation-Finished-Letchworth-Garden-City.avif" width="1008" height="756" alt="After: The same pond relined with a rebuilt stone edge, Letchworth Garden City." loading="lazy">
+          <figure class="before"><img src="../../src/wp-content/uploads/2026/11/pond-renovation-start-Letchworth-Garden-City.avif" width="400" height="400" alt="Before: overgrown pond covered in duckweed." loading="lazy"><span aria-hidden="true">Before</span></figure>
+        </div>
+        <h3>Letchworth Garden City</h3>
+        <p class="town-job">Pond renovation, Hertfordshire</p>
+        <p>Overgrown and covered in duckweed. New liner in and the stone edge rebuilt.</p>
+      </li>
+      <li>
+        <div class="town-photo">
+          <img class="after" src="../../src/wp-content/uploads/2026/11/Fish-Pond-Clean-in-Harpenden-Finished-2.avif" width="1008" height="756" alt="After: The same pond drained, cleaned and refilling, Harpenden." loading="lazy">
+          <figure class="before"><img src="../../src/wp-content/uploads/2026/11/Fish-Pond-Clean-in-Harpenden-Before.avif" width="400" height="400" alt="Before: pond with plants spilling over the water." loading="lazy"><span aria-hidden="true">Before</span></figure>
+        </div>
+        <h3>Harpenden</h3>
+        <p class="town-job">Fish pond clean, Hertfordshire</p>
+        <p>Plants spilling over the water. Drained, cleaned out and refilling.</p>
+      </li>
+    </ul>
+    <div class="near-foot">
+      <p>Every photo here is a real customer pond, taken by us on the day. The large photo is after, the small one before.</p>
+      <a href="/our-work/">See all our case studies</a>
     </div>
   </div>
 </section>
@@ -478,7 +615,7 @@ h2{font-size:var(--t-h2);line-height:1.08;letter-spacing:-.01em}
       <ul>
         <li>Call <a href="tel:01525552150">01525 552150</a></li>
         <li>Or <a href="https://api.whatsapp.com/send?phone=443300432546">send photos on WhatsApp</a></li>
-        <li><a href="/areas-we-cover/">Check we cover your area</a></li>
+        <li><a href="#areas">Check we cover your town</a></li>
       </ul>
     </div>
     <form class="quote-form" id="quote-form" novalidate>
@@ -486,6 +623,15 @@ h2{font-size:var(--t-h2);line-height:1.08;letter-spacing:-.01em}
       <div class="field"><label for="f-phone">Phone</label><input id="f-phone" name="phone" type="tel" autocomplete="tel" required></div>
       <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email"></div>
       <div class="field"><label for="f-town">Town or postcode</label><input id="f-town" name="town" autocomplete="postal-code" required></div>
+      <fieldset class="field full service">
+        <legend>What do you need?</legend>
+        <div class="chips">
+          <label><input type="radio" name="service" value="clean">Full clean</label>
+          <label><input type="radio" name="service" value="maintenance">Maintenance visits</label>
+          <label><input type="radio" name="service" value="repair">Repair or leak</label>
+          <label><input type="radio" name="service" value="unsure">Not sure yet</label>
+        </div>
+      </fieldset>
       <div class="field full"><label for="f-msg">What's bothering you about the pond? <span class="hint">Optional</span></label><textarea id="f-msg" name="message"></textarea></div>
       <div class="field full">
         <span class="label" id="f-photos-label">Photos of the pond</span>
@@ -509,7 +655,12 @@ h2{font-size:var(--t-h2);line-height:1.08;letter-spacing:-.01em}
     <div>
       <h2>Aqua Pond</h2>
       <p>Pond cleaning, maintenance and repairs from Leighton Buzzard, covering Bedfordshire, Hertfordshire and Buckinghamshire.</p>
-      <p><a href="tel:01525552150">01525 552150</a><br><a href="mailto:info@aquapond.co.uk">info@aquapond.co.uk</a></p>
+      <dl>
+        <dt>Phone</dt><dd><a href="tel:01525552150">01525 552150</a></dd>
+        <dt>WhatsApp</dt><dd><a href="https://api.whatsapp.com/send?phone=443300432546">03300 432546</a></dd>
+        <dt>Email</dt><dd><a href="mailto:info@aquapond.co.uk">info@aquapond.co.uk</a></dd>
+        <dt>Hours</dt><dd>Monday to Friday, 9am to 5pm</dd>
+      </dl>
     </div>
     <div>
       <h2>Services</h2>
@@ -541,6 +692,7 @@ h2{font-size:var(--t-h2);line-height:1.08;letter-spacing:-.01em}
 
 <script>
 (function(){
+  /* Before/after scrubber */
   var scrub=document.getElementById('scrub'),range=document.getElementById('scrub-range'),clock=document.getElementById('clock');
   var START=8*60+31,END=13*60+9;
   function two(n){return(n<10?'0':'')+n}
@@ -553,9 +705,7 @@ h2{font-size:var(--t-h2);line-height:1.08;letter-spacing:-.01em}
   }
   range.addEventListener('input',function(){set(+range.value)});
   set(0);
-
-  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var touched=false;
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches,touched=false;
   range.addEventListener('pointerdown',function(){touched=true});
   range.addEventListener('keydown',function(){touched=true});
   function intro(){
@@ -575,6 +725,50 @@ h2{font-size:var(--t-h2);line-height:1.08;letter-spacing:-.01em}
   imgs.forEach(function(i){if(i.complete){n++}else{i.addEventListener('load',function(){if(++n===imgs.length)intro()})}});
   if(n===imgs.length)intro();
 
+  /* Mobile menu */
+  var menu=document.querySelector('.menu-btn'),nav=document.getElementById('nav');
+  function closeMenu(){menu.setAttribute('aria-expanded','false');nav.classList.remove('open')}
+  menu.addEventListener('click',function(){
+    var open=menu.getAttribute('aria-expanded')!=='true';
+    menu.setAttribute('aria-expanded',open);nav.classList.toggle('open',open);
+    if(open)nav.querySelector('a').focus();
+  });
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&nav.classList.contains('open')){closeMenu();menu.focus()}});
+  nav.addEventListener('click',function(e){if(e.target.closest('a'))closeMenu()});
+
+  /* Area checker */
+  var AREAS={
+    'Bedfordshire':['Bedford','Luton','Dunstable','Leighton Buzzard','Ampthill','Arlesey','Barton-le-Clay','Biggleswade','Caddington','Cople','Cranfield','Eaton Bray','Flitwick','Harlington','Houghton Regis','Husborne Crawley','Kempston','Lidlington','Linslade','Potton'],
+    'Hertfordshire':['Berkhamsted','Tring','Hemel Hempstead','Watford','St Albans','Harpenden','Stevenage','Hitchin','Letchworth Garden City','Welwyn Garden City','Abbots Langley','Ashwell','Baldock','Barnet','Borehamwood','Buntingford','Bushey','Chorleywood','Cuffley','Elstree','Hatfield','Hertford','Hertingfordbury'],
+    'Buckinghamshire':['Aylesbury','Milton Keynes','Buckingham','Wendover','Amersham','Aston Clinton','Beaconsfield','Bierton','Bletchley','Bourne End','Chalfont St Giles','Chalfont St Peter','Chesham','Farnham Royal','Gerrards Cross','Great Missenden','Haddenham','Hazlemere','High Wycombe']
+  };
+  var index={},dl=document.getElementById('town-list');
+  function norm(x){return x.toLowerCase().replace(/\bsaint\b/g,'st').replace(/[^a-z]/g,'')}
+  Object.keys(AREAS).forEach(function(c){AREAS[c].forEach(function(t){index[norm(t)]={town:t,county:c};var o=document.createElement('option');o.value=t;dl.appendChild(o)})});
+  var out=document.getElementById('area-result'),townIn=document.getElementById('town');
+  document.getElementById('area-check').addEventListener('submit',function(e){
+    e.preventDefault();
+    var q=townIn.value.trim(),hit=index[norm(q)];
+    out.className='area-result';out.textContent='';
+    if(!q){out.textContent='Type a town or village, then press Check.';townIn.focus();return}
+    if(hit){
+      out.classList.add('yes');
+      var b=document.createElement('b');
+      b.textContent=hit.town==='Leighton Buzzard'?'Yes, that’s where we’re based.':'Yes, we cover '+hit.town+', '+hit.county+'.';
+      out.appendChild(b);out.appendChild(document.createTextNode(' '));
+      var a=document.createElement('a');a.href='#quote';a.textContent='Send a photo for a quote';out.appendChild(a);
+    }else{
+      var b2=document.createElement('b');b2.textContent=q+' isn’t on our list yet.';
+      out.appendChild(b2);out.appendChild(document.createTextNode(' We may still reach you. Send your postcode with a photo and we’ll confirm.'));
+    }
+  });
+
+  /* Price links preselect the service */
+  [].forEach.call(document.querySelectorAll('[data-service]'),function(a){
+    a.addEventListener('click',function(){var r=document.querySelector('input[name="service"][value="'+a.dataset.service+'"]');if(r)r.checked=true});
+  });
+
+  /* Quote form */
   var photos=document.getElementById('f-photos'),hint=document.getElementById('f-photos-hint');
   photos.addEventListener('change',function(){
     var c=photos.files.length;
