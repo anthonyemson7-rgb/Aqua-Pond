@@ -209,6 +209,8 @@
 /* Reviews */
 .ap3 .reviews{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:2.4rem;margin-top:4rem}
 .ap3 .review{background:var(--ice);border-radius:12px;padding:2.56rem;display:flex;flex-direction:column}
+/* The theme styles every blockquote in a serif with a grey rule; quotes here use the site type. */
+.ap3 .review blockquote,.ap3 .qproof blockquote{font-family:inherit;font-style:normal;border:0;padding:0;quotes:none}
 .ap3 .review > svg{width:3.2rem;height:3.2rem;color:var(--green)}
 .ap3 .review blockquote{margin:1.2rem 0 0;color:var(--text);font-size:1.6rem;flex:1}
 .ap3 .review footer{display:flex;justify-content:space-between;align-items:flex-end;margin-top:2rem}
