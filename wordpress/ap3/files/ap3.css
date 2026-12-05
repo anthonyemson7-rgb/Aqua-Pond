@@ -215,6 +215,11 @@
 .ap3 .review cite{font-style:normal;font-weight:750;color:var(--deep)}
 .ap3 .review cite small{display:block;font-weight:500;color:var(--muted);font-size:1.3rem}
 .ap3 .review .st{color:var(--star);letter-spacing:.06em}
+.ap3 .qproof{margin:2rem 0 0;padding-top:1.76rem;border-top:1px solid var(--line)}
+.ap3 .qproof blockquote{margin:0;font-size:1.5rem;color:var(--text);line-height:1.5}
+.ap3 .qproof figcaption{display:flex;align-items:center;gap:0.8rem;margin-top:0.8rem;font-size:1.3rem;font-weight:650;color:var(--muted)}
+.ap3 .qproof .st{color:var(--star);letter-spacing:.06em;font-size:1.5rem}
+.ap3 .qproof-card{background:#fff;border:0;border-radius:12px;padding:2rem 2.24rem;margin-top:2.8rem;box-shadow:0 14px 34px -24px rgba(16,39,29,.45)}
 .ap3 .rating-line{display:flex;justify-content:center;align-items:center;gap:0.96rem;margin-top:3.2rem;font-weight:650}
 .ap3 .rating-line .st{color:var(--star);font-size:1.92rem;letter-spacing:.06em}
 
@@ -310,6 +315,7 @@
   .ap3 .usps b{font-size:1.6rem}
   .ap3 .cards,.ap3 .steps,.ap3 .towns{grid-template-columns:1fr}
   .ap3 .towns .town:nth-child(n+4){display:none}
+  .ap3 .reviews .review:nth-child(n+5){display:none}
   .ap3 .big-form{grid-template-columns:1fr}
   .ap3 .trust-row li{font-size:1.8rem}
   .ap3 .foot .wrap{grid-template-columns:1fr}

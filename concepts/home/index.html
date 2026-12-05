@@ -223,6 +223,11 @@ a{color:var(--green)}
 .review cite{font-style:normal;font-weight:750;color:var(--deep)}
 .review cite small{display:block;font-weight:500;color:var(--muted);font-size:.8125rem}
 .review .st{color:var(--star);letter-spacing:.06em}
+.qproof{margin:1.25rem 0 0;padding-top:1.1rem;border-top:1px solid var(--line)}
+.qproof blockquote{margin:0;font-size:.9375rem;color:var(--text);line-height:1.5}
+.qproof figcaption{display:flex;align-items:center;gap:.5rem;margin-top:.5rem;font-size:.8125rem;font-weight:650;color:var(--muted)}
+.qproof .st{color:var(--star);letter-spacing:.06em;font-size:.9375rem}
+.qproof-card{background:#fff;border:0;border-radius:12px;padding:1.25rem 1.4rem;margin-top:1.75rem;box-shadow:0 14px 34px -24px rgba(16,39,29,.45)}
 .rating-line{display:flex;justify-content:center;align-items:center;gap:.6rem;margin-top:2rem;font-weight:650}
 .rating-line .st{color:var(--star);font-size:1.2rem;letter-spacing:.06em}
 
@@ -318,6 +323,7 @@ a{color:var(--green)}
   .usps b{font-size:1rem}
   .cards,.steps,.towns{grid-template-columns:1fr}
   .towns .town:nth-child(n+4){display:none}
+  .reviews .review:nth-child(n+5){display:none}
   .big-form{grid-template-columns:1fr}
   .trust-row li{font-size:1.125rem}
   .foot .wrap{grid-template-columns:1fr}
@@ -443,6 +449,7 @@ a{color:var(--green)}
         <p class="qstatus" role="status"></p>
         <p class="qnote">We only use your details to reply to your enquiry. <a href="/privacy-policy/">Privacy policy</a>.</p>
       </form>
+      <figure class="qproof"><blockquote>I received a reminder a couple of days before and Aqua Pond arrived on time… he did a great job.</blockquote><figcaption><span class="st" aria-label="5 stars">★★★★★</span>David Murfitt, Google review</figcaption></figure>
     </div>
   </div>
 </section>
@@ -482,7 +489,10 @@ a{color:var(--green)}
     <ul class="reviews">
       <li class="review"><svg aria-hidden="true"><use href="#i-quote"/></svg><blockquote>Anthony and Barry were fantastic. Did a great, great job on a very dirty and unmanaged pond which is now clean and clear with happy fish once again.</blockquote><footer><cite>Kim H.<small>Google review</small></cite><span class="st" aria-label="5 stars">★★★★★</span></footer></li>
       <li class="review"><svg aria-hidden="true"><use href="#i-quote"/></svg><blockquote>Anthony successfully cleared and rejuvenated our pond today, unblocking two pond pumps and filters and rehomed our very grateful fish. Try Aqua Pond and you will not be disappointed. A very professional and local firm.</blockquote><footer><cite>Colin T.<small>Google review</small></cite><span class="st" aria-label="5 stars">★★★★★</span></footer></li>
+      <li class="review"><svg aria-hidden="true"><use href="#i-quote"/></svg><blockquote>I had my annual pond cleaning recently by Aqua Pond and was completely satisfied with the results as usual. Anthony explained fully the work carried out and answered my questions. Look forward to next year’s clean!</blockquote><footer><cite>Brendan Spillane<small>Google review</small></cite><span class="st" aria-label="5 stars">★★★★★</span></footer></li>
+      <li class="review"><svg aria-hidden="true"><use href="#i-quote"/></svg><blockquote>Anthony was so professional, tidy and considered throughout.</blockquote><footer><cite>Angela Hayibor<small>Google review</small></cite><span class="st" aria-label="5 stars">★★★★★</span></footer></li>
       <li class="review"><svg aria-hidden="true"><use href="#i-quote"/></svg><blockquote>Our pond now looks fab and has gone from green to clean in a few hours.</blockquote><footer><cite>Sam Gilmore<small>Google review</small></cite><span class="st" aria-label="5 stars">★★★★★</span></footer></li>
+      <li class="review"><svg aria-hidden="true"><use href="#i-quote"/></svg><blockquote>I received a reminder a couple of days before and Aqua Pond arrived on time… he did a great job.</blockquote><footer><cite>David Murfitt<small>Google review</small></cite><span class="st" aria-label="5 stars">★★★★★</span></footer></li>
     </ul>
     <p class="rating-line"><span class="st" aria-hidden="true">★★★★★</span>Rated 4.9 from 100+ reviews. <a href="https://www.google.com/maps/search/?api=1&amp;query=Aqua%20Pond&amp;query_place_id=ChIJq-VISABRdkgRT1sEkUi5UVY">Read them on Google</a></p>
   </div>
@@ -627,6 +637,7 @@ a{color:var(--green)}
         <li><span class="ic"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg></span><span><small>Email us</small><a href="mailto:info@aquapond.co.uk">info@aquapond.co.uk</a></span></li>
         <li><span class="ic"><svg class="icon" aria-hidden="true"><use href="#i-home"/></svg></span><span><small>Opening hours</small><b style="color:var(--deep)">Mon to Fri, 9am to 5pm</b></span></li>
       </ul>
+      <figure class="qproof qproof-card"><blockquote>Anthony was so professional, tidy and considered throughout.</blockquote><figcaption><span class="st" aria-label="5 stars">★★★★★</span>Angela Hayibor, Google review</figcaption></figure>
     </div>
     <form class="big-form" id="quote-form" novalidate>
       <div><label for="f-name">Name</label><input id="f-name" name="name" autocomplete="name" required></div>
