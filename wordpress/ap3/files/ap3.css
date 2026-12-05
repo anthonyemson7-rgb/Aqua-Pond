@@ -309,6 +309,7 @@
   .ap3 .hero-actions .btn{flex:1 1 calc(50% - 0.8rem);padding-inline:1.2rem;font-size:1.6rem;white-space:nowrap}
   .ap3 .usps b{font-size:1.6rem}
   .ap3 .cards,.ap3 .steps,.ap3 .towns{grid-template-columns:1fr}
+  .ap3 .towns .town:nth-child(n+4){display:none}
   .ap3 .big-form{grid-template-columns:1fr}
   .ap3 .trust-row li{font-size:1.8rem}
   .ap3 .foot .wrap{grid-template-columns:1fr}
