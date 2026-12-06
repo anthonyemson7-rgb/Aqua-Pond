@@ -124,6 +124,10 @@ EXTRA = r"""
   html body{padding-bottom:4.5rem}
   .ap3 .big-form .brxe-form{grid-template-columns:minmax(0,1fr)}
 }
+/* Spring campaign prompt above the home hero heading ([ap2_season only="spring"], empty outside the campaign) */
+.ap3 .hero .ap2-season-pill{display:inline-flex;align-items:center;gap:.625rem;margin-bottom:1.25rem;padding:.5rem 1rem;border:1px solid rgba(255,255,255,.35);border-radius:999px;background:rgba(255,255,255,.08);color:#fff;font-size:.9rem;font-weight:600;line-height:1.3;text-decoration:none}
+.ap3 .hero .ap2-season-pill:hover{border-color:var(--mint);color:#fff}
+.ap3 .hero .ap2-season-dot{flex:0 0 8px;width:8px;height:8px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 4px rgba(111,211,160,.18)}
 """
 css += EXTRA
 css = css.replace("max-width:1150px", "max-width:1200px")
@@ -292,6 +296,9 @@ main = re.sub(r'<form class="big-form" id="quote-form".*?</form>',
               main, flags=re.S)
 main = main.replace("../../src/wp-content/", "/wp-content/")
 assert "{{FORM_HERO}}" in main and "{{FORM_QUOTE}}" in main
+# seasonal campaign prompt above the hero heading (filled by [ap2_season style="pill" only="spring"])
+main = main.replace('<h1 id="hero-title">', '{{SEASON}}\n      <h1 id="hero-title">', 1)
+assert "{{SEASON}}" in main
 home = f'<div class="ap3 ap3-home">\n{ticker}\n{main.rstrip()}\n</div>\n'
 
 footer_html = f"""<div class="ap3">

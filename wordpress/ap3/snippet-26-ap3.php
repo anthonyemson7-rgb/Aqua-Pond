@@ -17,6 +17,7 @@ add_shortcode( 'ap3', function ( $atts ) {
 	if ( 'home' === $part ) {
 		$html = str_replace( '{{FORM_HERO}}', do_shortcode( '[bricks_template id="12111"]' ), $html );
 		$html = str_replace( '{{FORM_QUOTE}}', do_shortcode( '[bricks_template id="12112"]' ), $html );
+		$html = str_replace( '{{SEASON}}', do_shortcode( '[ap2_season style="pill" only="spring"]' ), $html );
 		$html = ap3_add_srcset( $html );
 	}
 	return $html;
