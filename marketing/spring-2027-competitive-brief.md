@@ -25,7 +25,7 @@ None of these firms puts together everything Aqua Pond can show on one page: pub
 ## 2. Competitor profiles
 
 ### Lilypad Ponds (Watford)
-- **Where they win:** #1 in Google Maps for "pond cleaning" in St Albans and Watford (30 Nov 2026). 49 reviews averaging 5.0. Open 7 days a week, 8am to 8:30pm. No replies to reviews.
+- **Where they win:** #1 in Google Maps for "pond cleaning" in St Albans and Watford (30 Nov 2026). 49 reviews averaging 5.0. Open 7 days a week, 8am to 8:30pm. Replied to older reviews, but not to any of the last 27 (checked 6 Dec 2026).
 - **What they say:** "Elevate Your Pond Experience" and "Revive, Renew, Restore". Over 10 years' experience, "2K+ Ponds Serviced" and "2k+ Happy Customers". Cleaning, servicing, equipment, fibreglassing and relining.
 - **Prices:** none shown.
 - **Proof:** headline figures only. No reviews, insurance or accreditations on the site, and no job write-ups.
