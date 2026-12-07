@@ -115,4 +115,4 @@ Don't mention pond building or construction.
 
 - **Check the review count** before printing or launching ads. It will have gone up, so use the current number.
 - **Ads need a budget from you** first. Nothing has been set up.
-- **The landing page link** (`/spring-pond-cleaning/`) only works once the page is published, which happens after the Seobility crawl.
+- **The landing page** (`/spring-pond-cleaning/`) has been live since 7 December 2026.
