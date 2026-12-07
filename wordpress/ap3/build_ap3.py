@@ -43,6 +43,9 @@ EXTRA = r"""
 .ap3 a{text-decoration-thickness:1px}
 .ap3 button{font-family:var(--font)}
 #brx-header:has(.ap3){position:sticky;top:var(--wp-admin--admin-bar--height,0px);z-index:100;background:#fff}
+@media screen and (max-width:600px){
+  #brx-header:has(.ap3){top:0}
+}
 #brx-header .ap3 .site-head{position:relative}
 
 .ap3 h1,.ap3 h2,.ap3 h3,.ap3 h4{font-family:var(--font);text-transform:none}
