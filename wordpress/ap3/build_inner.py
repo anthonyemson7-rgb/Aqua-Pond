@@ -275,7 +275,13 @@ html #brx-content h1,html #brx-content h2,html #brx-content h3,html #brx-content
 .appc-bl-reviews blockquote.appc-bl-review{margin:0;padding:18px;background:rgba(255,255,255,.08);border-left:4px solid var(--ap-green);border-radius:10px}
 .appc-bl-reviews .appc-bl-review p{margin:0 0 10px;color:#fff;font-size:16px;line-height:1.55}
 .appc-bl-reviews .appc-bl-review footer{color:rgba(255,255,255,.75);font-size:14px}
-.appc-bl-reviews .appc-bl-reviews-link{display:inline-block;margin-top:16px;color:var(--ap-lime);font-weight:700}'''
+.appc-bl-reviews .appc-bl-reviews-link{display:inline-block;margin-top:16px;color:var(--ap-lime);font-weight:700}
+
+/* Inner-page quote forms, 2026-12-07: visible labels and WCAG contrast, matching the home page forms */
+html body .brxe-form input:not([type=checkbox]):not([type=radio]):not([type=submit]):not([type=file]):not(:focus),html body .brxe-form select:not(:focus),html body .brxe-form textarea:not(:focus){border-color:#7C8C83!important}
+html body .brxe-form input::placeholder,html body .brxe-form textarea::placeholder{color:#5B6E64;opacity:1}
+html body .ap2 .brxe-form label:not(.choose-files){text-transform:none;letter-spacing:0;font-size:15px;font-weight:650;color:#10271d}
+html body .ap2 .brxe-form .form-group.file > label:not(.choose-files){position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}'''
 
 if __name__ == '__main__':
     if '--collect' in sys.argv:
