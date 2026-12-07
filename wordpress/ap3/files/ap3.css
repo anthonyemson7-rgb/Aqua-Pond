@@ -177,7 +177,7 @@
 .ap3 .clock-time{font-size:4rem;font-weight:800;line-height:1;color:#fff;font-variant-numeric:tabular-nums;letter-spacing:-.02em;min-width:4.6ch}
 
 /* Steps: one morning as a timeline */
-.ap3 .steps{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:2.4rem;margin-top:4rem;position:relative}
+.ap3 .steps{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:2.4rem;margin-top:4rem;position:relative}
 .ap3 .steps::before{content:"";position:absolute;left:0;right:0;top:1.36rem;height:2px;background:var(--line)}
 .ap3 .step{position:relative}
 .ap3 .step .time{position:relative;display:inline-block;padding:0.32rem 1.12rem;border-radius:999px;background:var(--green);color:#fff;font-weight:750;font-size:1.5rem;font-variant-numeric:tabular-nums}
@@ -307,7 +307,7 @@
   .ap3 .menu-btn{display:grid}
   .ap3 .site-head .btn{display:none}
   .ap3 .cards{grid-template-columns:1fr 1fr}
-  .ap3 .steps{grid-template-columns:1fr 1fr}
+  .ap3 .steps{grid-template-columns:repeat(3,1fr)}
   .ap3 .steps::before{display:none}
   .ap3 .towns{grid-template-columns:1fr 1fr}
 }
