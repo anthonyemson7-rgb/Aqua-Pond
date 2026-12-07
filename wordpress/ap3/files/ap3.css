@@ -140,6 +140,7 @@
 .ap3 .g-logo i{font-style:normal}
 .ap3 .g-logo i:nth-child(1),.ap3 .g-logo i:nth-child(4){color:#4285F4}.ap3 .g-logo i:nth-child(2),.ap3 .g-logo i:nth-child(6){color:#EA4335}.ap3 .g-logo i:nth-child(3){color:#FBBC05}.ap3 .g-logo i:nth-child(5){color:#34A853}
 .ap3 .trust-row img{width:4.16rem}
+.ap3 .trust-row li.logo-only{flex-direction:column;gap:0.56rem;text-align:center}
 .ap3 .trust-note{display:flex;justify-content:center;align-items:center;gap:0.8rem;margin-top:2.4rem;font-size:1.4rem;color:var(--muted)}
 .ap3 .trust-note svg{color:var(--green)}
 
