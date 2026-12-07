@@ -278,7 +278,7 @@ header = f"""<div class="ap3">
   <div class="wrap">
     <a class="logo" href="/" aria-label="Aqua Pond home">{lockup}</a>
     <nav class="nav" id="ap3-nav" aria-label="Main"><ul class="menu">{''.join(items)}</ul></nav>
-    <a class="btn btn-ochre ap3-quote" href="/contact-us/"><svg class="icon" aria-hidden="true"><use href="#i-doc"/></svg>Get a free quote</a>
+    <a class="btn btn-green ap3-quote" href="/contact-us/"><svg class="icon" aria-hidden="true"><use href="#i-doc"/></svg>Get a free quote</a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="ap3-nav" aria-label="Menu"><span></span></button>
   </div>
 </div>
