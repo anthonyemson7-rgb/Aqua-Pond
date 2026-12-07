@@ -281,7 +281,10 @@ html #brx-content h1,html #brx-content h2,html #brx-content h3,html #brx-content
 html body .brxe-form input:not([type=checkbox]):not([type=radio]):not([type=submit]):not([type=file]):not(:focus),html body .brxe-form select:not(:focus),html body .brxe-form textarea:not(:focus){border-color:#7C8C83!important}
 html body .brxe-form input::placeholder,html body .brxe-form textarea::placeholder{color:#5B6E64;opacity:1}
 html body .ap2 .brxe-form label:not(.choose-files){text-transform:none;letter-spacing:0;font-size:15px;font-weight:650;color:#10271d}
-html body .ap2 .brxe-form .form-group.file > label:not(.choose-files){position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}'''
+html body .ap2 .brxe-form .form-group.file > label:not(.choose-files){position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* Cleaning price cards, 2026-12-07: pond size band as its own bold line */
+html .ap2 .ap2-plan-unit .ap2-plan-size{display:block;margin-bottom:2px;font-size:17px;font-weight:700;line-height:1.3;color:#10271d}
+html .ap2 .ap2-plan--feat .ap2-plan-unit .ap2-plan-size{color:#fff}'''
 
 if __name__ == '__main__':
     if '--collect' in sys.argv:
