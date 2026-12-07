@@ -307,7 +307,7 @@ footer_html = f"""<div class="ap3">
     <div>
       <a class="foot-logo" href="/" aria-label="Aqua Pond home">{lockup}</a>
       <p>Pond cleaning, maintenance and repairs from Leighton Buzzard, covering Bedfordshire, Hertfordshire and Buckinghamshire.</p>
-      <p class="foot-social"><a href="https://www.facebook.com/aquapondltd" rel="noopener" target="_blank">Facebook<span class="vh"> (opens in a new tab)</span></a> &nbsp;·&nbsp; <a href="https://www.instagram.com/aquapondltd/" rel="noopener" target="_blank">Instagram<span class="vh"> (opens in a new tab)</span></a> &nbsp;·&nbsp; <a href="https://uk.pinterest.com/aquariumandpondmaintenance/" rel="noopener" target="_blank">Pinterest<span class="vh"> (opens in a new tab)</span></a></p>
+      <p class="foot-social"><a href="https://www.facebook.com/aquapondltd" rel="noopener" target="_blank">Facebook<span class="vh"> (opens in a new tab)</span></a><span aria-hidden="true"> &nbsp;·&nbsp; </span><a href="https://www.instagram.com/aquapondltd/" rel="noopener" target="_blank">Instagram<span class="vh"> (opens in a new tab)</span></a><span aria-hidden="true"> &nbsp;·&nbsp; </span><a href="https://uk.pinterest.com/aquariumandpondmaintenance/" rel="noopener" target="_blank">Pinterest<span class="vh"> (opens in a new tab)</span></a></p>
     </div>
     <div>
       <div class="foot-h" id="foot-h-services">Services</div>
@@ -345,7 +345,7 @@ footer_html = f"""<div class="ap3">
   <div class="foot-bottom">
     <div class="wrap">
       <span>© 2026 Aqua Pond. Froglife corporate sponsor. Public liability insured.</span>
-      <span><a href="/privacy-policy/">Privacy policy</a> &nbsp;|&nbsp; <a href="/terms-and-conditions/">Terms</a> &nbsp;|&nbsp; <a href="/customer-complaints-policy/">Complaints policy</a> &nbsp;|&nbsp; <a href="#cookie-settings">Cookie settings</a></span>
+      <span><a href="/privacy-policy/">Privacy policy</a><span aria-hidden="true"> &nbsp;|&nbsp; </span><a href="/terms-and-conditions/">Terms</a><span aria-hidden="true"> &nbsp;|&nbsp; </span><a href="/customer-complaints-policy/">Complaints policy</a><span aria-hidden="true"> &nbsp;|&nbsp; </span><a href="#cookie-settings">Cookie settings</a></span>
     </div>
   </div>
 </div>
