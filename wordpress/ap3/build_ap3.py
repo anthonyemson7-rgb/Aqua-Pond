@@ -93,6 +93,12 @@ EXTRA = r"""
 .ap3 .qcard input[name="form-field-name"]{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235B6E64' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='8' r='4'/%3E%3Cpath d='M4 21a8 8 0 0 1 16 0'/%3E%3C/svg%3E")}
 .ap3 .qcard input[name="form-field-phone"]{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235B6E64' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z'/%3E%3C/svg%3E")}
 .ap3 .qcard input[name="form-field-town"]{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235B6E64' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z'/%3E%3Ccircle cx='12' cy='10' r='3'/%3E%3C/svg%3E")}
+/* Wide screens: hero quote fields in two columns, so the send button sits on the first screen of a laptop */
+@media (min-width:1200px){
+.ap3 .qcard .brxe-form{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:1.2rem}
+.ap3 .qcard .brxe-form .submit-button-wrapper,.ap3 .qcard .brxe-form .message{grid-column:1 / -1}
+.ap3 .qcard .brxe-form select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235B6E64' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-position:right 1.6rem center;background-size:1.76rem;padding-left:1.6rem}
+}
 /* Full form: two columns, long fields full width */
 .ap3 .big-form{display:block;min-width:0}
 .ap3 .brxe-form,.ap3 .brxe-form .form-group{min-width:0}
@@ -393,6 +399,11 @@ js = """/* AP3 new design. Built by wordpress/ap3/build_ap3.py. */
   }
   /* Quote links go to the form on the home page */
   if(document.getElementById('quote')){[].forEach.call(document.querySelectorAll('a.ap3-quote'),function(a){a.setAttribute('href','#quote')})}
+
+  /* Swipe rows on phones: focusable only while they scroll sideways (keyboard users can then scroll them) */
+  var rows=document.querySelectorAll('.ap3 .cards,.ap3 .steps,.ap3 .towns,.ap3 .reviews');
+  var syncRows=function(){[].forEach.call(rows,function(r){if(r.scrollWidth>r.clientWidth+4){r.setAttribute('tabindex','0')}else{r.removeAttribute('tabindex')}})};
+  syncRows();window.addEventListener('resize',syncRows);
 
   /* Ticker pause */
   var tk=document.querySelector('.ap3 .ticker'),tb=tk&&tk.querySelector('.ticker-btn');
