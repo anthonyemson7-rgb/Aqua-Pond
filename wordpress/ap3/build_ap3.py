@@ -68,10 +68,10 @@ EXTRA = r"""
 .ap3 .brxe-form{display:grid;gap:.75rem;margin:0;width:100%}
 .ap3 .brxe-form .form-group{margin:0;padding:0;width:100%;position:relative}
 .ap3 .brxe-form .form-group:has(input[name="form-field-hpweb"]){position:absolute!important;left:-9999px;width:1px;height:1px;overflow:hidden}
-.ap3 .brxe-form input:not([type=file]):not([type=checkbox]):not([type=radio]),.ap3 .brxe-form select,.ap3 .brxe-form textarea{width:100%;font:inherit;font-size:1rem;color:var(--text);background-color:#fff;border:1px solid #CBD6CF;border-radius:6px;min-height:3.2rem;padding:.7rem 1rem;appearance:none;box-shadow:none;margin:0}
-.ap3 .brxe-form input::placeholder,.ap3 .brxe-form textarea::placeholder{color:#7C8C83;opacity:1}
+.ap3 .brxe-form input:not([type=file]):not([type=checkbox]):not([type=radio]),.ap3 .brxe-form select,.ap3 .brxe-form textarea{width:100%;font:inherit;font-size:1rem;color:var(--text);background-color:#fff;border:1px solid #7C8C83;border-radius:6px;min-height:3.2rem;padding:.7rem 1rem;appearance:none;box-shadow:none;margin:0}
+.ap3 .brxe-form input::placeholder,.ap3 .brxe-form textarea::placeholder{color:#5B6E64;opacity:1}
 .ap3 .brxe-form select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235B6E64' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 1rem center;background-size:1.1rem;padding-right:2.75rem}
-.ap3 .brxe-form select:invalid,.ap3 .brxe-form select:has(option[value=""]:checked){color:#7C8C83}
+.ap3 .brxe-form select:invalid,.ap3 .brxe-form select:has(option[value=""]:checked){color:#5B6E64}
 .ap3 .brxe-form textarea{min-height:7rem;resize:vertical}
 .ap3 .brxe-form input:focus-visible,.ap3 .brxe-form select:focus-visible,.ap3 .brxe-form textarea:focus-visible{outline:3px solid rgba(46,125,87,.35);outline-offset:0;border-color:var(--green)}
 .ap3 .brxe-form label:not(.choose-files){display:block;font-weight:650;font-size:.9375rem;margin:0 0 .35rem;color:var(--deep);padding:0;text-transform:none;letter-spacing:0}
