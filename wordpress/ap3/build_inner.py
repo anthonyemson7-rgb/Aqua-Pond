@@ -264,7 +264,18 @@ html .ap2 em,html .ap2 i{font-style:normal}
 html .ap2 h1 em,html .ap2 h2 em,html .ap2 h3 em{color:#2e7d57}
 html .ap2 .ap2-btn{font-weight:700;letter-spacing:0;font-size:16px}
 html #brx-content h1,html #brx-content h2,html #brx-content h3,html #brx-content h4{font-family:"AP3 Inter",Inter,Arial,sans-serif;font-style:normal}
-'''
+
+
+/* ap-reviews blog block 2026-12-06 */
+.appc-bl-reviews{margin:40px 0;padding:28px 24px;background:var(--ap-navy);border-radius:14px;color:#fff}
+.appc-bl-reviews .appc-bl-reviews-kicker{margin:0 0 6px;color:var(--ap-lime);font-weight:700;font-size:14px;letter-spacing:.02em}
+.appc-bl-reviews .appc-bl-reviews-title{margin:0 0 18px;color:#fff;font-weight:700;font-size:22px;line-height:1.3}
+.appc-bl-reviews-grid{display:grid;gap:14px;grid-template-columns:1fr}
+@media(min-width:720px){.appc-bl-reviews-grid{grid-template-columns:1fr 1fr}}
+.appc-bl-reviews blockquote.appc-bl-review{margin:0;padding:18px;background:rgba(255,255,255,.08);border-left:4px solid var(--ap-green);border-radius:10px}
+.appc-bl-reviews .appc-bl-review p{margin:0 0 10px;color:#fff;font-size:16px;line-height:1.55}
+.appc-bl-reviews .appc-bl-review footer{color:rgba(255,255,255,.75);font-size:14px}
+.appc-bl-reviews .appc-bl-reviews-link{display:inline-block;margin-top:16px;color:var(--ap-lime);font-weight:700}'''
 
 if __name__ == '__main__':
     if '--collect' in sys.argv:
