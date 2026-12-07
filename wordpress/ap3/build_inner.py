@@ -284,7 +284,9 @@ html body .ap2 .brxe-form label:not(.choose-files){text-transform:none;letter-sp
 html body .ap2 .brxe-form .form-group.file > label:not(.choose-files){position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 /* Cleaning price cards, 2026-12-07: pond size band as its own bold line */
 html .ap2 .ap2-plan-unit .ap2-plan-size{display:block;margin-bottom:2px;font-size:17px;font-weight:700;line-height:1.3;color:#10271d}
-html .ap2 .ap2-plan--feat .ap2-plan-unit .ap2-plan-size{color:#fff}'''
+html .ap2 .ap2-plan--feat .ap2-plan-unit .ap2-plan-size{color:#fff}
+/* 2026-12-07: space between the lead and the next paragraph in page heroes (Contact page) */
+html .ap2 .ap2-lead + .ap2-text{margin-top:14px}'''
 
 if __name__ == '__main__':
     if '--collect' in sys.argv:
