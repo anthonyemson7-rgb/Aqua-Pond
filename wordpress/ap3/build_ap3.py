@@ -78,7 +78,7 @@ EXTRA = r"""
 .ap3 .brxe-form .form-group.file > label:not(.choose-files){display:none}
 .ap3 .brxe-form .form-group.file label.choose-files{background:var(--green);color:#fff;border-radius:999px;justify-self:start;padding:0 1.25rem}
 .ap3 .brxe-form .form-group.file label.choose-files:hover{background:var(--green-dark)}
-.ap3 .brxe-form .form-group.file:focus-within label.choose-files{outline:3px solid var(--ochre);outline-offset:2px}
+.ap3 .brxe-form .form-group.file:focus-within label.choose-files{outline:3px solid var(--ochre-dark);outline-offset:2px}
 .ap3 .brxe-form .submit-button-wrapper{margin-top:.35rem}
 .ap3 .brxe-form .bricks-button[type=submit]{display:inline-flex;align-items:center;justify-content:center;gap:.6rem;width:100%;min-height:3.25rem;padding:.8rem 1.75rem;border:0;border-radius:999px;background:var(--green);color:#fff;font:700 1.0625rem/1.2 var(--font);cursor:pointer;box-shadow:0 8px 20px -10px rgba(46,125,87,.8);transition:background-color .15s,transform .15s}
 .ap3 .brxe-form .bricks-button[type=submit]:hover{background:var(--green-dark);transform:translateY(-1px)}
@@ -307,7 +307,7 @@ footer_html = f"""<div class="ap3">
     <div>
       <a class="foot-logo" href="/" aria-label="Aqua Pond home">{lockup}</a>
       <p>Pond cleaning, maintenance and repairs from Leighton Buzzard, covering Bedfordshire, Hertfordshire and Buckinghamshire.</p>
-      <p class="foot-social"><a href="https://www.facebook.com/aquapondltd" rel="noopener" target="_blank">Facebook</a> &nbsp;·&nbsp; <a href="https://www.instagram.com/aquapondltd/" rel="noopener" target="_blank">Instagram</a> &nbsp;·&nbsp; <a href="https://uk.pinterest.com/aquariumandpondmaintenance/" rel="noopener" target="_blank">Pinterest</a></p>
+      <p class="foot-social"><a href="https://www.facebook.com/aquapondltd" rel="noopener" target="_blank">Facebook<span class="vh"> (opens in a new tab)</span></a> &nbsp;·&nbsp; <a href="https://www.instagram.com/aquapondltd/" rel="noopener" target="_blank">Instagram<span class="vh"> (opens in a new tab)</span></a> &nbsp;·&nbsp; <a href="https://uk.pinterest.com/aquariumandpondmaintenance/" rel="noopener" target="_blank">Pinterest<span class="vh"> (opens in a new tab)</span></a></p>
     </div>
     <div>
       <div class="foot-h" id="foot-h-services">Services</div>
@@ -335,7 +335,7 @@ footer_html = f"""<div class="ap3">
       <div class="foot-h" id="foot-h-contact">Get in touch</div>
       <ul class="contact" aria-labelledby="foot-h-contact">
         <li><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg><a href="tel:01525552150">01525 552150</a></li>
-        <li><svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg><a href="https://api.whatsapp.com/send?phone=443300432546" rel="noopener" target="_blank">WhatsApp 03300 432546</a></li>
+        <li><svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg><a href="https://api.whatsapp.com/send?phone=443300432546" rel="noopener" target="_blank">WhatsApp 03300 432546<span class="vh"> (opens in a new tab)</span></a></li>
         <li><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg><a href="mailto:info@aquapond.co.uk">info@aquapond.co.uk</a></li>
         <li><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>Leighton Buzzard, Bedfordshire</li>
       </ul>
@@ -351,7 +351,7 @@ footer_html = f"""<div class="ap3">
 </div>
 <nav class="tabbar" aria-label="Quick contact">
   <a href="/"><svg aria-hidden="true"><use href="#i-home"/></svg>Home</a>
-  <a class="wa" href="https://api.whatsapp.com/send?phone=443300432546" rel="noopener" target="_blank"><svg aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp</a>
+  <a class="wa" href="https://api.whatsapp.com/send?phone=443300432546" rel="noopener" target="_blank"><svg aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp<span class="vh"> (opens in a new tab)</span></a>
   <a href="tel:01525552150"><svg aria-hidden="true"><use href="#i-phone"/></svg>Call</a>
   <a class="ap3-quote" href="/contact-us/"><svg aria-hidden="true"><use href="#i-doc"/></svg>Quote</a>
 </nav>
@@ -393,6 +393,10 @@ js = """/* AP3 new design. Built by wordpress/ap3/build_ap3.py. */
   }
   /* Quote links go to the form on the home page */
   if(document.getElementById('quote')){[].forEach.call(document.querySelectorAll('a.ap3-quote'),function(a){a.setAttribute('href','#quote')})}
+
+  /* Ticker pause */
+  var tk=document.querySelector('.ap3 .ticker'),tb=tk&&tk.querySelector('.ticker-btn');
+  if(tb){tb.addEventListener('click',function(){var p=!tk.classList.contains('is-paused');tk.classList.toggle('is-paused',p);tb.setAttribute('aria-pressed',p);tb.setAttribute('aria-label',p?'Play scrolling reviews':'Pause scrolling reviews')})}
 
   if(document.getElementById('scrub')){
   """ + scrub_part + """  }

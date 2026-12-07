@@ -29,6 +29,10 @@
   /* Quote links go to the form on the home page */
   if(document.getElementById('quote')){[].forEach.call(document.querySelectorAll('a.ap3-quote'),function(a){a.setAttribute('href','#quote')})}
 
+  /* Ticker pause */
+  var tk=document.querySelector('.ap3 .ticker'),tb=tk&&tk.querySelector('.ticker-btn');
+  if(tb){tb.addEventListener('click',function(){var p=!tk.classList.contains('is-paused');tk.classList.toggle('is-paused',p);tb.setAttribute('aria-pressed',p);tb.setAttribute('aria-label',p?'Play scrolling reviews':'Pause scrolling reviews')})}
+
   if(document.getElementById('scrub')){
   /* Before/after scrubber: sweeps once when it scrolls into view */
   var scrub=document.getElementById('scrub'),range=document.getElementById('scrub-range'),clock=document.getElementById('clock');

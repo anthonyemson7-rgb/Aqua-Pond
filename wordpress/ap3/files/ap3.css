@@ -28,7 +28,7 @@
 .ap3 h3{font-size:2rem;font-weight:720}
 .ap3 p,.ap3 ul,.ap3 ol,.ap3 figure{margin:0}
 .ap3 a{color:var(--green)}
-.ap3 :focus-visible{outline:3px solid var(--ochre);outline-offset:3px}
+.ap3 :focus-visible{outline:3px solid var(--ochre-dark);outline-offset:3px}
 .ap3 .skip{position:absolute;left:1.6rem;top:-6.4rem;background:var(--deep);color:#fff;padding:1.2rem 1.6rem;z-index:99}
 .ap3 .skip:focus{top:1.6rem}
 .ap3 .wrap{max-width:var(--max);margin-inline:auto;padding-inline:var(--gutter)}
@@ -80,7 +80,13 @@
 /* Review ticker */
 .ap3 .ticker{background:#fff;border-bottom:1px solid var(--line);overflow:hidden;padding:0.96rem 0}
 .ap3 .ticker-track{display:flex;gap:1.2rem;width:max-content;animation:ap3tick 50s linear infinite}
-.ap3 .ticker:hover .ticker-track{animation-play-state:paused}
+.ap3 .ticker:hover .ticker-track,.ap3 .ticker:focus-within .ticker-track,.ap3 .ticker.is-paused .ticker-track{animation-play-state:paused}
+.ap3 .ticker{position:relative}
+.ap3 .ticker-btn{position:absolute;right:1.2rem;top:50%;transform:translateY(-50%);display:grid;place-items:center;width:4rem;height:4rem;padding:0;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--deep);cursor:pointer;box-shadow:-2rem 0 1.6rem 0.4rem #fff}
+.ap3 .ticker-btn svg{width:1.76rem;height:1.76rem;fill:currentColor}
+.ap3 .ticker-btn .i-play,.ap3 .ticker.is-paused .ticker-btn .i-pause{display:none}
+.ap3 .ticker.is-paused .ticker-btn .i-play{display:block}
+.ap3 .ticker-btn:hover{border-color:var(--green);color:var(--green)}
 .ap3 .chip{display:flex;align-items:center;gap:0.88rem;padding:0.56rem 1.44rem 0.56rem 0.64rem;border:1px solid var(--line);border-radius:999px;background:#fff;font-size:1.4rem;font-weight:650;color:var(--deep);white-space:nowrap}
 .ap3 .chip .av{display:grid;place-items:center;width:2.8rem;height:2.8rem;border-radius:50%;color:#fff;font-size:1.3rem;font-weight:700}
 .ap3 .chip .st{color:var(--star);letter-spacing:.04em;font-size:1.3rem}
@@ -163,7 +169,7 @@
 .ap3 .scrub-knob{position:absolute;top:50%;left:var(--pos,0%);width:5.2rem;height:5.2rem;margin:-2.6rem 0 0 -2.6rem;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;box-shadow:0 0 0 4px #fff;pointer-events:none}
 .ap3 .scrub-knob svg{width:2.24rem;height:2.24rem}
 .ap3 .scrub input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize}
-.ap3 .scrub input:focus-visible ~ .scrub-knob{outline:3px solid var(--ochre);outline-offset:4px}
+.ap3 .scrub input:focus-visible ~ .scrub-knob{outline:3px solid var(--ochre-dark);outline-offset:4px}
 .ap3 .scrub-tag{position:absolute;top:1.36rem;padding:0.48rem 1.12rem;border-radius:999px;background:rgba(16,39,29,.85);color:#fff;font-size:1.3rem;font-weight:700;pointer-events:none}
 .ap3 .scrub-tag.l{left:1.36rem}
 .ap3 .scrub-tag.r{right:1.36rem}
@@ -257,7 +263,7 @@
 .ap3 .drop strong{color:var(--green)}
 .ap3 .drop span{font-size:1.4rem;color:var(--muted)}
 .ap3 .drop input{position:absolute;opacity:0;width:1px;height:1px}
-.ap3 .drop:has(input:focus-visible){outline:3px solid var(--ochre);outline-offset:2px}
+.ap3 .drop:has(input:focus-visible){outline:3px solid var(--ochre-dark);outline-offset:2px}
 .ap3 .big-form .btn{grid-column:1 / -1;width:100%}
 .ap3 .big-form .qnote,.ap3 .big-form .qstatus{grid-column:1 / -1}
 
@@ -281,6 +287,7 @@
 .ap3 .foot ul{list-style:none;padding:0;margin-top:1.6rem;display:grid;gap:0.8rem}
 .ap3 .foot a{color:#C3D2C9;text-decoration:none}
 .ap3 .foot a:hover{color:#fff;text-decoration:underline}
+.ap3 .foot ul a,.ap3 .foot-social a,.ap3 .foot-bottom a{display:inline-flex;align-items:center;min-height:2.4rem}
 .ap3 .foot .contact li{display:flex;gap:0.96rem;align-items:center}
 .ap3 .foot .contact svg{color:var(--mint)}
 .ap3 .foot .btn{margin-top:2rem;min-height:4.56rem;padding:0.96rem 2rem;font-size:1.5rem}
@@ -332,6 +339,7 @@
   html{scroll-behavior:auto}
   .ap3 .ticker-track{animation:none}
   .ap3 .ticker{overflow-x:auto}
+  .ap3 .ticker-btn{display:none}
   .ap3,.ap3 *,.ap3 *::before,.ap3 *::after{transition:none!important}
   .ap3 .btn:hover{transform:none}
 }
@@ -376,7 +384,7 @@
 .ap3 .brxe-form .form-group.file > label:not(.choose-files){display:none}
 .ap3 .brxe-form .form-group.file label.choose-files{background:var(--green);color:#fff;border-radius:999px;justify-self:start;padding:0 2rem}
 .ap3 .brxe-form .form-group.file label.choose-files:hover{background:var(--green-dark)}
-.ap3 .brxe-form .form-group.file:focus-within label.choose-files{outline:3px solid var(--ochre);outline-offset:2px}
+.ap3 .brxe-form .form-group.file:focus-within label.choose-files{outline:3px solid var(--ochre-dark);outline-offset:2px}
 .ap3 .brxe-form .submit-button-wrapper{margin-top:0.56rem}
 .ap3 .brxe-form .bricks-button[type=submit]{display:inline-flex;align-items:center;justify-content:center;gap:0.96rem;width:100%;min-height:5.2rem;padding:1.28rem 2.8rem;border:0;border-radius:999px;background:var(--green);color:#fff;font:700 1.7rem/1.2 var(--font);cursor:pointer;box-shadow:0 8px 20px -10px rgba(46,125,87,.8);transition:background-color .15s,transform .15s}
 .ap3 .brxe-form .bricks-button[type=submit]:hover{background:var(--green-dark);transform:translateY(-1px)}
