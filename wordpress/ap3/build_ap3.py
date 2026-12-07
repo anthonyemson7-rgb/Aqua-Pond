@@ -99,7 +99,7 @@ EXTRA = r"""
 .ap3 .big-form .brxe-form{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1rem}
 .ap3 .big-form .brxe-form .form-group:has(select),.ap3 .big-form .brxe-form .form-group:has(textarea),.ap3 .big-form .brxe-form .form-group.file,.ap3 .big-form .brxe-form .submit-button-wrapper{grid-column:1 / -1}
 .ap3 .big-form .qnote{margin-top:.75rem}
-.ap3 .foot a.btn-ochre,.ap3 .foot a.btn-ochre:hover{color:var(--deep);text-decoration:none}
+.ap3 .foot a.btn-white,.ap3 .foot a.btn-white:hover{color:var(--deep);text-decoration:none}
 .ap3 .brxe-form .form-group.file{display:grid;grid-template-columns:minmax(0,1fr);gap:.5rem}
 .ap3 .brxe-form .form-group label{max-width:100%;white-space:normal}
 .ap3 .brxe-form .form-group.file input[type=file]{position:absolute;opacity:0;width:1px;height:1px}
@@ -339,7 +339,7 @@ footer_html = f"""<div class="ap3">
         <li><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg><a href="mailto:info@aquapond.co.uk">info@aquapond.co.uk</a></li>
         <li><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>Leighton Buzzard, Bedfordshire</li>
       </ul>
-      <a class="btn btn-ochre ap3-quote" href="/contact-us/">Get a free quote</a>
+      <a class="btn btn-white ap3-quote" href="/contact-us/">Get a free quote</a>
     </div>
   </div>
   <div class="foot-bottom">
