@@ -43,6 +43,9 @@ EXTRA = r"""
 .ap3 a{text-decoration-thickness:1px}
 .ap3 button{font-family:var(--font)}
 #brx-header:has(.ap3){position:sticky;top:var(--wp-admin--admin-bar--height,0px);z-index:100;background:#fff}
+@media screen and (max-width:600px){
+  #brx-header:has(.ap3){top:0}
+}
 #brx-header .ap3 .site-head{position:relative}
 
 .ap3 h1,.ap3 h2,.ap3 h3,.ap3 h4{font-family:var(--font);text-transform:none}
@@ -57,28 +60,28 @@ EXTRA = r"""
 .ap3 .sub-toggle svg{width:.95rem;height:.95rem;transition:transform .15s}
 .ap3 .sub-toggle[aria-expanded="true"] svg{transform:rotate(180deg)}
 .ap3 .sub-toggle:hover{background:var(--ice)}
-.ap3 .sub{display:none;position:absolute;top:calc(100% + .6rem);left:-1rem;min-width:15.5rem;list-style:none;margin:0;padding:.5rem;background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 18px 40px -18px rgba(16,39,29,.45);z-index:60}
-.ap3 .sub::before{content:"";position:absolute;left:0;right:0;top:-.7rem;height:.7rem}
-.ap3 .sub a{display:block;padding:.55rem .75rem;border:0;border-radius:6px;font-weight:600;font-size:.9375rem;white-space:nowrap}
-.ap3 .sub a:hover,.ap3 .sub a[aria-current]{background:var(--ice);color:var(--green)}
-.ap3 .menu > li:hover > .sub,.ap3 .menu > li:focus-within > .sub,.ap3 .menu > li.open > .sub{display:block}
+.ap3 ul.sub{display:none;position:absolute;top:calc(100% + .6rem);left:-1rem;min-width:15.5rem;list-style:none;margin:0;padding:.5rem;background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 18px 40px -18px rgba(16,39,29,.45);z-index:60}
+.ap3 ul.sub::before{content:"";position:absolute;left:0;right:0;top:-.7rem;height:.7rem}
+.ap3 ul.sub a{display:block;padding:.55rem .75rem;border:0;border-radius:6px;font-weight:600;font-size:.9375rem;white-space:nowrap}
+.ap3 ul.sub a:hover,.ap3 ul.sub a[aria-current]{background:var(--ice);color:var(--green)}
+.ap3 .menu > li:hover > ul.sub,.ap3 .menu > li:focus-within > ul.sub,.ap3 .menu > li.open > ul.sub{display:block}
 .ap3 .nav .menu > li > a[aria-current]{color:var(--green);border-bottom-color:var(--green)}
 
 /* Bricks forms inside the design */
 .ap3 .brxe-form{display:grid;gap:.75rem;margin:0;width:100%}
 .ap3 .brxe-form .form-group{margin:0;padding:0;width:100%;position:relative}
 .ap3 .brxe-form .form-group:has(input[name="form-field-hpweb"]){position:absolute!important;left:-9999px;width:1px;height:1px;overflow:hidden}
-.ap3 .brxe-form input:not([type=file]):not([type=checkbox]):not([type=radio]),.ap3 .brxe-form select,.ap3 .brxe-form textarea{width:100%;font:inherit;font-size:1rem;color:var(--text);background-color:#fff;border:1px solid #CBD6CF;border-radius:6px;min-height:3.2rem;padding:.7rem 1rem;appearance:none;box-shadow:none;margin:0}
-.ap3 .brxe-form input::placeholder,.ap3 .brxe-form textarea::placeholder{color:#7C8C83;opacity:1}
+.ap3 .brxe-form input:not([type=file]):not([type=checkbox]):not([type=radio]),.ap3 .brxe-form select,.ap3 .brxe-form textarea{width:100%;font:inherit;font-size:1rem;color:var(--text);background-color:#fff;border:1px solid #7C8C83;border-radius:6px;min-height:3.2rem;padding:.7rem 1rem;appearance:none;box-shadow:none;margin:0}
+.ap3 .brxe-form input::placeholder,.ap3 .brxe-form textarea::placeholder{color:#5B6E64;opacity:1}
 .ap3 .brxe-form select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235B6E64' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 1rem center;background-size:1.1rem;padding-right:2.75rem}
-.ap3 .brxe-form select:invalid,.ap3 .brxe-form select:has(option[value=""]:checked){color:#7C8C83}
+.ap3 .brxe-form select:invalid,.ap3 .brxe-form select:has(option[value=""]:checked){color:#5B6E64}
 .ap3 .brxe-form textarea{min-height:7rem;resize:vertical}
 .ap3 .brxe-form input:focus-visible,.ap3 .brxe-form select:focus-visible,.ap3 .brxe-form textarea:focus-visible{outline:3px solid rgba(46,125,87,.35);outline-offset:0;border-color:var(--green)}
 .ap3 .brxe-form label:not(.choose-files){display:block;font-weight:650;font-size:.9375rem;margin:0 0 .35rem;color:var(--deep);padding:0;text-transform:none;letter-spacing:0}
 .ap3 .brxe-form .form-group.file > label:not(.choose-files){display:none}
 .ap3 .brxe-form .form-group.file label.choose-files{background:var(--green);color:#fff;border-radius:999px;justify-self:start;padding:0 1.25rem}
 .ap3 .brxe-form .form-group.file label.choose-files:hover{background:var(--green-dark)}
-.ap3 .brxe-form .form-group.file:focus-within label.choose-files{outline:3px solid var(--ochre);outline-offset:2px}
+.ap3 .brxe-form .form-group.file:focus-within label.choose-files{outline:3px solid var(--ochre-dark);outline-offset:2px}
 .ap3 .brxe-form .submit-button-wrapper{margin-top:.35rem}
 .ap3 .brxe-form .bricks-button[type=submit]{display:inline-flex;align-items:center;justify-content:center;gap:.6rem;width:100%;min-height:3.25rem;padding:.8rem 1.75rem;border:0;border-radius:999px;background:var(--green);color:#fff;font:700 1.0625rem/1.2 var(--font);cursor:pointer;box-shadow:0 8px 20px -10px rgba(46,125,87,.8);transition:background-color .15s,transform .15s}
 .ap3 .brxe-form .bricks-button[type=submit]:hover{background:var(--green-dark);transform:translateY(-1px)}
@@ -93,13 +96,20 @@ EXTRA = r"""
 .ap3 .qcard input[name="form-field-name"]{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235B6E64' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='8' r='4'/%3E%3Cpath d='M4 21a8 8 0 0 1 16 0'/%3E%3C/svg%3E")}
 .ap3 .qcard input[name="form-field-phone"]{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235B6E64' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z'/%3E%3C/svg%3E")}
 .ap3 .qcard input[name="form-field-town"]{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235B6E64' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z'/%3E%3Ccircle cx='12' cy='10' r='3'/%3E%3C/svg%3E")}
+@media (min-width:1200px){
+  .ap3 .qcard{padding-top:1.5rem}
+  .ap3 .qcard .brxe-form{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:.75rem;margin-top:1rem}
+  .ap3 .qcard .brxe-form .submit-button-wrapper,.ap3 .qcard .brxe-form .message{grid-column:1 / -1}
+  .ap3 .qcard .brxe-form select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235B6E64' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-position:right 1rem center;background-size:1.1rem;padding-left:1rem}
+}
+
 /* Full form: two columns, long fields full width */
 .ap3 .big-form{display:block;min-width:0}
 .ap3 .brxe-form,.ap3 .brxe-form .form-group{min-width:0}
 .ap3 .big-form .brxe-form{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1rem}
 .ap3 .big-form .brxe-form .form-group:has(select),.ap3 .big-form .brxe-form .form-group:has(textarea),.ap3 .big-form .brxe-form .form-group.file,.ap3 .big-form .brxe-form .submit-button-wrapper{grid-column:1 / -1}
 .ap3 .big-form .qnote{margin-top:.75rem}
-.ap3 .foot a.btn-ochre,.ap3 .foot a.btn-ochre:hover{color:var(--deep);text-decoration:none}
+.ap3 .foot a.btn-white,.ap3 .foot a.btn-white:hover{color:var(--deep);text-decoration:none}
 .ap3 .brxe-form .form-group.file{display:grid;grid-template-columns:minmax(0,1fr);gap:.5rem}
 .ap3 .brxe-form .form-group label{max-width:100%;white-space:normal}
 .ap3 .brxe-form .form-group.file input[type=file]{position:absolute;opacity:0;width:1px;height:1px}
@@ -113,11 +123,11 @@ EXTRA = r"""
   .ap3 .menu > li{flex-wrap:wrap;border-bottom:1px solid var(--line)}
   .ap3 .menu > li > a{flex:1;border-bottom:0;padding:.9rem 0;font-size:1.0625rem}
   .ap3 .sub-toggle{width:2.75rem;height:2.75rem}
-  .ap3 .sub{position:static;display:none;flex-basis:100%;min-width:0;padding:0 0 .75rem .75rem;border:0;box-shadow:none;background:none}
-  .ap3 .sub::before{display:none}
-  .ap3 .menu > li:hover > .sub,.ap3 .menu > li:focus-within > .sub{display:none}
-  .ap3 .menu > li.open > .sub{display:block}
-  .ap3 .sub a{white-space:normal;padding:.55rem .5rem}
+  .ap3 ul.sub{position:static;display:none;flex-basis:100%;min-width:0;padding:0 0 .75rem .75rem;border:0;box-shadow:none;background:none}
+  .ap3 ul.sub::before{display:none}
+  .ap3 .menu > li:hover > ul.sub,.ap3 .menu > li:focus-within > ul.sub{display:none}
+  .ap3 .menu > li.open > ul.sub{display:block}
+  .ap3 ul.sub a{white-space:normal;padding:.55rem .5rem}
   .ap3 .nav{max-height:calc(100vh - 4.5rem);overflow-y:auto}
 }
 @media (max-width:640px){
@@ -278,7 +288,7 @@ header = f"""<div class="ap3">
   <div class="wrap">
     <a class="logo" href="/" aria-label="Aqua Pond home">{lockup}</a>
     <nav class="nav" id="ap3-nav" aria-label="Main"><ul class="menu">{''.join(items)}</ul></nav>
-    <a class="btn btn-ochre ap3-quote" href="/contact-us/"><svg class="icon" aria-hidden="true"><use href="#i-doc"/></svg>Get a free quote</a>
+    <a class="btn btn-green ap3-quote" href="/contact-us/"><svg class="icon" aria-hidden="true"><use href="#i-doc"/></svg>Get a free quote</a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="ap3-nav" aria-label="Menu"><span></span></button>
   </div>
 </div>
@@ -307,7 +317,7 @@ footer_html = f"""<div class="ap3">
     <div>
       <a class="foot-logo" href="/" aria-label="Aqua Pond home">{lockup}</a>
       <p>Pond cleaning, maintenance and repairs from Leighton Buzzard, covering Bedfordshire, Hertfordshire and Buckinghamshire.</p>
-      <p class="foot-social"><a href="https://www.facebook.com/aquapondltd" rel="noopener" target="_blank">Facebook</a> &nbsp;·&nbsp; <a href="https://www.instagram.com/aquapondltd/" rel="noopener" target="_blank">Instagram</a> &nbsp;·&nbsp; <a href="https://uk.pinterest.com/aquariumandpondmaintenance/" rel="noopener" target="_blank">Pinterest</a></p>
+      <p class="foot-social"><a href="https://www.facebook.com/aquapondltd" rel="noopener" target="_blank">Facebook<span class="vh"> (opens in a new tab)</span></a><span aria-hidden="true"> &nbsp;·&nbsp; </span><a href="https://www.instagram.com/aquapondltd/" rel="noopener" target="_blank">Instagram<span class="vh"> (opens in a new tab)</span></a><span aria-hidden="true"> &nbsp;·&nbsp; </span><a href="https://uk.pinterest.com/aquariumandpondmaintenance/" rel="noopener" target="_blank">Pinterest<span class="vh"> (opens in a new tab)</span></a></p>
     </div>
     <div>
       <div class="foot-h" id="foot-h-services">Services</div>
@@ -335,23 +345,23 @@ footer_html = f"""<div class="ap3">
       <div class="foot-h" id="foot-h-contact">Get in touch</div>
       <ul class="contact" aria-labelledby="foot-h-contact">
         <li><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg><a href="tel:01525552150">01525 552150</a></li>
-        <li><svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg><a href="https://api.whatsapp.com/send?phone=443300432546" rel="noopener" target="_blank">WhatsApp 03300 432546</a></li>
+        <li><svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg><a href="https://api.whatsapp.com/send?phone=443300432546" rel="noopener" target="_blank">WhatsApp 03300 432546<span class="vh"> (opens in a new tab)</span></a></li>
         <li><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg><a href="mailto:info@aquapond.co.uk">info@aquapond.co.uk</a></li>
         <li><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>Leighton Buzzard, Bedfordshire</li>
       </ul>
-      <a class="btn btn-ochre ap3-quote" href="/contact-us/">Get a free quote</a>
+      <a class="btn btn-white ap3-quote" href="/contact-us/">Get a free quote</a>
     </div>
   </div>
   <div class="foot-bottom">
     <div class="wrap">
       <span>© 2026 Aqua Pond. Froglife corporate sponsor. Public liability insured.</span>
-      <span><a href="/privacy-policy/">Privacy policy</a> &nbsp;|&nbsp; <a href="/terms-and-conditions/">Terms</a> &nbsp;|&nbsp; <a href="/customer-complaints-policy/">Complaints policy</a> &nbsp;|&nbsp; <a href="#cookie-settings">Cookie settings</a></span>
+      <span><a href="/privacy-policy/">Privacy policy</a><span aria-hidden="true"> &nbsp;|&nbsp; </span><a href="/terms-and-conditions/">Terms</a><span aria-hidden="true"> &nbsp;|&nbsp; </span><a href="/customer-complaints-policy/">Complaints policy</a><span aria-hidden="true"> &nbsp;|&nbsp; </span><a href="#cookie-settings">Cookie settings</a></span>
     </div>
   </div>
 </div>
 <nav class="tabbar" aria-label="Quick contact">
   <a href="/"><svg aria-hidden="true"><use href="#i-home"/></svg>Home</a>
-  <a class="wa" href="https://api.whatsapp.com/send?phone=443300432546" rel="noopener" target="_blank"><svg aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp</a>
+  <a class="wa" href="https://api.whatsapp.com/send?phone=443300432546" rel="noopener" target="_blank"><svg aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp<span class="vh"> (opens in a new tab)</span></a>
   <a href="tel:01525552150"><svg aria-hidden="true"><use href="#i-phone"/></svg>Call</a>
   <a class="ap3-quote" href="/contact-us/"><svg aria-hidden="true"><use href="#i-doc"/></svg>Quote</a>
 </nav>
@@ -393,6 +403,15 @@ js = """/* AP3 new design. Built by wordpress/ap3/build_ap3.py. */
   }
   /* Quote links go to the form on the home page */
   if(document.getElementById('quote')){[].forEach.call(document.querySelectorAll('a.ap3-quote'),function(a){a.setAttribute('href','#quote')})}
+
+  /* Swipe rows on phones: focusable only while they scroll sideways (keyboard users can then scroll them) */
+  var rows=document.querySelectorAll('.ap3 .cards,.ap3 .steps,.ap3 .towns,.ap3 .reviews');
+  var syncRows=function(){[].forEach.call(rows,function(r){if(r.scrollWidth>r.clientWidth+4){r.setAttribute('tabindex','0')}else{r.removeAttribute('tabindex')}})};
+  syncRows();window.addEventListener('resize',syncRows);
+
+  /* Ticker pause */
+  var tk=document.querySelector('.ap3 .ticker'),tb=tk&&tk.querySelector('.ticker-btn');
+  if(tb){tb.addEventListener('click',function(){var p=!tk.classList.contains('is-paused');tk.classList.toggle('is-paused',p);tb.setAttribute('aria-pressed',p);tb.setAttribute('aria-label',p?'Play scrolling reviews':'Pause scrolling reviews')})}
 
   if(document.getElementById('scrub')){
   """ + scrub_part + """  }

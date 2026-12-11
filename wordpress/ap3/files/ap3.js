@@ -29,6 +29,15 @@
   /* Quote links go to the form on the home page */
   if(document.getElementById('quote')){[].forEach.call(document.querySelectorAll('a.ap3-quote'),function(a){a.setAttribute('href','#quote')})}
 
+  /* Swipe rows on phones: focusable only while they scroll sideways (keyboard users can then scroll them) */
+  var rows=document.querySelectorAll('.ap3 .cards,.ap3 .steps,.ap3 .towns,.ap3 .reviews');
+  var syncRows=function(){[].forEach.call(rows,function(r){if(r.scrollWidth>r.clientWidth+4){r.setAttribute('tabindex','0')}else{r.removeAttribute('tabindex')}})};
+  syncRows();window.addEventListener('resize',syncRows);
+
+  /* Ticker pause */
+  var tk=document.querySelector('.ap3 .ticker'),tb=tk&&tk.querySelector('.ticker-btn');
+  if(tb){tb.addEventListener('click',function(){var p=!tk.classList.contains('is-paused');tk.classList.toggle('is-paused',p);tb.setAttribute('aria-pressed',p);tb.setAttribute('aria-label',p?'Play scrolling reviews':'Pause scrolling reviews')})}
+
   if(document.getElementById('scrub')){
   /* Before/after scrubber: sweeps once when it scrolls into view */
   var scrub=document.getElementById('scrub'),range=document.getElementById('scrub-range'),clock=document.getElementById('clock');

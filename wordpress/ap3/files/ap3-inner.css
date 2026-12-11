@@ -511,3 +511,51 @@ html .ap2 h1 em,html .ap2 h2 em,html .ap2 h3 em{color:#2e7d57}
 html .ap2 .ap2-btn{font-weight:700;letter-spacing:0;font-size:16px}
 html #brx-content h1,html #brx-content h2,html #brx-content h3,html #brx-content h4{font-family:"AP3 Inter",Inter,Arial,sans-serif;font-style:normal}
 
+
+/* ap-reviews blog block 2026-12-06 */
+.appc-bl-reviews{margin:40px 0;padding:28px 24px;background:var(--ap-navy);border-radius:14px;color:#fff}
+.appc-bl-reviews .appc-bl-reviews-kicker{margin:0 0 6px;color:var(--ap-lime);font-weight:700;font-size:14px;letter-spacing:.02em}
+.appc-bl-reviews .appc-bl-reviews-title{margin:0 0 18px;color:#fff;font-weight:700;font-size:22px;line-height:1.3}
+.appc-bl-reviews-grid{display:grid;gap:14px;grid-template-columns:1fr}
+@media(min-width:720px){.appc-bl-reviews-grid{grid-template-columns:1fr 1fr}}
+.appc-bl-reviews blockquote.appc-bl-review{margin:0;padding:18px;background:rgba(255,255,255,.08);border-left:4px solid var(--ap-green);border-radius:10px}
+.appc-bl-reviews .appc-bl-review p{margin:0 0 10px;color:#fff;font-size:16px;line-height:1.55}
+.appc-bl-reviews .appc-bl-review footer{color:rgba(255,255,255,.75);font-size:14px}
+.appc-bl-reviews .appc-bl-reviews-link{display:inline-block;margin-top:16px;color:var(--ap-lime);font-weight:700}
+
+/* Inner-page quote forms, 2026-12-07: visible labels and WCAG contrast, matching the home page forms */
+html body .brxe-form input:not([type=checkbox]):not([type=radio]):not([type=submit]):not([type=file]):not(:focus),html body .brxe-form select:not(:focus),html body .brxe-form textarea:not(:focus){border-color:#7C8C83!important}
+html body .brxe-form input::placeholder,html body .brxe-form textarea::placeholder{color:#5B6E64;opacity:1}
+html body .ap2 .brxe-form label:not(.choose-files){text-transform:none;letter-spacing:0;font-size:15px;font-weight:650;color:#10271d}
+html body .ap2 .brxe-form .form-group.file > label:not(.choose-files){position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* Cleaning price cards, 2026-12-07: pond size band as its own bold line */
+html .ap2 .ap2-plan-unit .ap2-plan-size{display:block;margin-bottom:2px;font-size:17px;font-weight:700;line-height:1.3;color:#10271d}
+html .ap2 .ap2-plan--feat .ap2-plan-unit .ap2-plan-size{color:#fff}
+/* 2026-12-07: space between the lead and the next paragraph in page heroes (Contact page) */
+html .ap2 .ap2-lead + .ap2-text{margin-top:14px}
+/* 2026-12-07: inner page heroes in the home page's dark green, so every page opens the same way */
+html body .ap2.ap2-hero{background:#12291F!important;color:#D3E0D8}
+html body .ap2.ap2-hero :is(h1,.ap2-h1,.ap2-legal-title){color:#fff}
+html body .ap2.ap2-hero :is(h1,.ap2-h1) em{color:#6FD3A0}
+html body .ap2.ap2-hero :is(.ap2-lead,.ap2-text,.ap2-hero-meta,.ap2-caption,.ap2-work-intro,label,p){color:#D3E0D8}
+html body .ap2.ap2-hero .ap2-kicker{color:#6FD3A0}
+html body .ap2.ap2-hero a:not(.ap2-btn,.ap2-chip,.ap2-season-pill,.ap2-contact-card a){color:#fff}
+html body .ap2.ap2-hero .ap2-btn--ghost{color:#fff;border-color:rgba(255,255,255,.7);background:transparent}
+html body .ap2.ap2-hero .ap2-btn--ghost:hover{color:#fff;background:rgba(255,255,255,.08);border-color:#fff}
+html body .ap2.ap2-hero .ap2-chip:not(.ap2-chip--solid){color:#fff;border-color:rgba(255,255,255,.35);background:rgba(255,255,255,.06)}
+html body .ap2.ap2-hero .ap2-season-pill{color:#fff;border-color:rgba(255,255,255,.35);background:rgba(255,255,255,.08)}
+html body .ap2.ap2-hero .ap2-season-dot{background:#6FD3A0}
+html body .ap2.ap2-hero .ap2-contact-card,html body .ap2.ap2-hero .ap2-contact-card p{color:#233A2F}
+html body .ap2.ap2-hero input[type=search]{background:#fff;color:#233A2F;border-color:#7C8C83}
+html body .ap2.ap2-hero button[type=submit]:not(.ap2-btn){color:#fff}
+html body .ap2.ap2-hero :is(a,button,input,summary):focus-visible{outline-color:#6FD3A0}
+/* one label above the headline: while the seasonal badge shows, the small kicker label is hidden */
+html body .ap2.ap2-hero:has(.ap2-season-pill) .ap2-kicker{display:none}
+/* FAQs as fold-out answers (details/summary, no script); the question stays an h3 inside the summary */
+html .ap2 details.ap2-faq-item > summary.ap2-faq-sum{display:flex;align-items:center;justify-content:space-between;gap:16px;cursor:pointer;list-style:none}
+html .ap2 details.ap2-faq-item > summary.ap2-faq-sum::-webkit-details-marker{display:none}
+html .ap2 details.ap2-faq-item > summary.ap2-faq-sum::after{content:"+";flex:none;font-size:26px;font-weight:400;line-height:1;color:#2e7d57}
+html .ap2 details.ap2-faq-item[open] > summary.ap2-faq-sum::after{content:"\2212"}
+html .ap2 details.ap2-faq-item > summary.ap2-faq-sum .ap2-faq-q{margin:0}
+html .ap2 details.ap2-faq-item > summary.ap2-faq-sum ~ *{margin-top:10px}
+html .ap2 details.ap2-faq-item > summary.ap2-faq-sum:focus-visible{outline:3px solid #A97A20;outline-offset:4px;border-radius:4px}

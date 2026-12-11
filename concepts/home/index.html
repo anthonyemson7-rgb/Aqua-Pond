@@ -36,7 +36,7 @@ h2{font-size:clamp(1.75rem,1.3rem + 1.4vw,2.375rem)}
 h3{font-size:1.25rem;font-weight:720}
 p,ul,ol,figure{margin:0}
 a{color:var(--green)}
-:focus-visible{outline:3px solid var(--ochre);outline-offset:3px}
+:focus-visible{outline:3px solid var(--ochre-dark);outline-offset:3px}
 .skip{position:absolute;left:1rem;top:-4rem;background:var(--deep);color:#fff;padding:.75rem 1rem;z-index:99}
 .skip:focus{top:1rem}
 .wrap{max-width:var(--max);margin-inline:auto;padding-inline:var(--gutter)}
@@ -88,7 +88,13 @@ a{color:var(--green)}
 /* Review ticker */
 .ticker{background:#fff;border-bottom:1px solid var(--line);overflow:hidden;padding:.6rem 0}
 .ticker-track{display:flex;gap:.75rem;width:max-content;animation:tick 50s linear infinite}
-.ticker:hover .ticker-track{animation-play-state:paused}
+.ticker:hover .ticker-track,.ticker:focus-within .ticker-track,.ticker.is-paused .ticker-track{animation-play-state:paused}
+.ticker{position:relative}
+.ticker-btn{position:absolute;right:.75rem;top:50%;transform:translateY(-50%);display:grid;place-items:center;width:2.5rem;height:2.5rem;padding:0;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--deep);cursor:pointer;box-shadow:-1.25rem 0 1rem .25rem #fff}
+.ticker-btn svg{width:1.1rem;height:1.1rem;fill:currentColor}
+.ticker-btn .i-play,.ticker.is-paused .ticker-btn .i-pause{display:none}
+.ticker.is-paused .ticker-btn .i-play{display:block}
+.ticker-btn:hover{border-color:var(--green);color:var(--green)}
 .chip{display:flex;align-items:center;gap:.55rem;padding:.35rem .9rem .35rem .4rem;border:1px solid var(--line);border-radius:999px;background:#fff;font-size:.875rem;font-weight:650;color:var(--deep);white-space:nowrap}
 .chip .av{display:grid;place-items:center;width:1.75rem;height:1.75rem;border-radius:50%;color:#fff;font-size:.8125rem;font-weight:700}
 .chip .st{color:var(--star);letter-spacing:.04em;font-size:.8125rem}
@@ -121,13 +127,14 @@ a{color:var(--green)}
 .qform{display:grid;gap:.75rem;margin-top:1.4rem}
 .inp{position:relative}
 .inp svg{position:absolute;left:1rem;top:50%;transform:translateY(-50%);width:1.15rem;height:1.15rem;color:var(--muted);pointer-events:none}
-.inp input,.inp select,.big-form input,.big-form select,.big-form textarea{width:100%;font:inherit;font-size:1rem;color:var(--text);background:#fff;border:1px solid #CBD6CF;border-radius:6px;min-height:3.2rem;padding:.7rem 1rem .7rem 2.9rem;appearance:none}
+.inp input,.inp select,.big-form input,.big-form select,.big-form textarea{width:100%;font:inherit;font-size:1rem;color:var(--text);background:#fff;border:1px solid #7C8C83;border-radius:6px;min-height:3.2rem;padding:.7rem 1rem .7rem 2.9rem;appearance:none}
 .inp select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235B6E64' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 1rem center;background-size:1.1rem;padding-right:2.75rem}
 .inp input:focus-visible,.inp select:focus-visible{outline:3px solid rgba(46,125,87,.35);outline-offset:0;border-color:var(--green)}
 .qform .btn{width:100%;margin-top:.35rem}
 .qnote{font-size:.8125rem;color:var(--muted);margin-top:.25rem}
 .qstatus{font-weight:650;font-size:.9375rem;color:var(--green-dark)}
 .qstatus:empty{display:none}
+.swipe-hint{display:none}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
 /* Trust strip */
@@ -141,6 +148,7 @@ a{color:var(--green)}
 .g-logo i{font-style:normal}
 .g-logo i:nth-child(1),.g-logo i:nth-child(4){color:#4285F4}.g-logo i:nth-child(2),.g-logo i:nth-child(6){color:#EA4335}.g-logo i:nth-child(3){color:#FBBC05}.g-logo i:nth-child(5){color:#34A853}
 .trust-row img{width:2.6rem}
+.trust-row li.logo-only{flex-direction:column;gap:.35rem;text-align:center}
 .trust-note{display:flex;justify-content:center;align-items:center;gap:.5rem;margin-top:1.5rem;font-size:.875rem;color:var(--muted)}
 .trust-note svg{color:var(--green)}
 
@@ -171,7 +179,7 @@ a{color:var(--green)}
 .scrub-knob{position:absolute;top:50%;left:var(--pos,0%);width:3.25rem;height:3.25rem;margin:-1.625rem 0 0 -1.625rem;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;box-shadow:0 0 0 4px #fff;pointer-events:none}
 .scrub-knob svg{width:1.4rem;height:1.4rem}
 .scrub input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize}
-.scrub input:focus-visible ~ .scrub-knob{outline:3px solid var(--ochre);outline-offset:4px}
+.scrub input:focus-visible ~ .scrub-knob{outline:3px solid var(--ochre-dark);outline-offset:4px}
 .scrub-tag{position:absolute;top:.85rem;padding:.3rem .7rem;border-radius:999px;background:rgba(16,39,29,.85);color:#fff;font-size:.8125rem;font-weight:700;pointer-events:none}
 .scrub-tag.l{left:.85rem}
 .scrub-tag.r{right:.85rem}
@@ -179,7 +187,7 @@ a{color:var(--green)}
 .clock-time{font-size:2.5rem;font-weight:800;line-height:1;color:#fff;font-variant-numeric:tabular-nums;letter-spacing:-.02em;min-width:4.6ch}
 
 /* Steps: one morning as a timeline */
-.steps{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem;margin-top:2.5rem;position:relative}
+.steps{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:2.5rem;position:relative}
 .steps::before{content:"";position:absolute;left:0;right:0;top:.85rem;height:2px;background:var(--line)}
 .step{position:relative}
 .step .time{position:relative;display:inline-block;padding:.2rem .7rem;border-radius:999px;background:var(--green);color:#fff;font-weight:750;font-size:.9375rem;font-variant-numeric:tabular-nums}
@@ -194,7 +202,8 @@ a{color:var(--green)}
 .area label{display:flex;align-items:center;gap:.5rem;font-weight:700;color:var(--deep)}
 .area label svg{color:var(--green)}
 .area-row{display:flex;gap:.5rem;margin-top:.75rem}
-.area-row input{flex:1;min-width:0;font:inherit;font-size:1rem;border:1px solid #CBD6CF;border-radius:999px;padding:.65rem 1.2rem;min-height:3.1rem;color:var(--text)}
+.area-row input{flex:1;min-width:0;font:inherit;font-size:1rem;border:1px solid #7C8C83;border-radius:999px;padding:.65rem 1.2rem;min-height:3.1rem;color:var(--text)}
+.area-row input::placeholder{color:#5B6E64;opacity:1}
 .area-row input:focus-visible{outline:3px solid rgba(46,125,87,.35);outline-offset:0;border-color:var(--green)}
 .area-row .btn{min-height:3.1rem;padding:.6rem 1.4rem;font-size:1rem}
 .area-result{margin-top:.75rem;font-size:.9688rem;color:var(--muted)}
@@ -230,7 +239,7 @@ a{color:var(--green)}
 .qproof figcaption{display:flex;align-items:center;gap:.5rem;margin-top:.5rem;font-size:.8125rem;font-weight:650;color:var(--muted)}
 .qproof .st{color:var(--star);letter-spacing:.06em;font-size:.9375rem}
 .qproof-card{background:#fff;border:0;border-radius:12px;padding:1.25rem 1.4rem;margin-top:1.75rem;box-shadow:0 14px 34px -24px rgba(16,39,29,.45)}
-.rating-line{display:flex;justify-content:center;align-items:center;gap:.6rem;margin-top:2rem;font-weight:650}
+.rating-line{display:flex;justify-content:flex-start;align-items:center;gap:.6rem;margin-top:2rem;font-weight:650}
 .rating-line .st{color:var(--star);font-size:1.2rem;letter-spacing:.06em}
 
 /* FAQ */
@@ -259,12 +268,12 @@ a{color:var(--green)}
 .big-form textarea{min-height:7rem;resize:vertical}
 .big-form input:focus-visible,.big-form select:focus-visible,.big-form textarea:focus-visible{outline:3px solid rgba(46,125,87,.35);outline-offset:0;border-color:var(--green)}
 .opt{font-weight:400;color:var(--muted)}
-.drop{position:relative;display:grid;place-items:center;gap:.2rem;text-align:center;padding:1.3rem;border:2px dashed #CBD6CF;border-radius:8px;cursor:pointer;background:var(--ice)}
+.drop{position:relative;display:grid;place-items:center;gap:.2rem;text-align:center;padding:1.3rem;border:2px dashed #7C8C83;border-radius:8px;cursor:pointer;background:var(--ice)}
 .drop:hover{border-color:var(--green)}
 .drop strong{color:var(--green)}
 .drop span{font-size:.875rem;color:var(--muted)}
 .drop input{position:absolute;opacity:0;width:1px;height:1px}
-.drop:has(input:focus-visible){outline:3px solid var(--ochre);outline-offset:2px}
+.drop:has(input:focus-visible){outline:3px solid var(--ochre-dark);outline-offset:2px}
 .big-form .btn{grid-column:1 / -1;width:100%}
 .big-form .qnote,.big-form .qstatus{grid-column:1 / -1}
 
@@ -288,6 +297,7 @@ a{color:var(--green)}
 .foot ul{list-style:none;padding:0;margin-top:1rem;display:grid;gap:.5rem}
 .foot a{color:#C3D2C9;text-decoration:none}
 .foot a:hover{color:#fff;text-decoration:underline}
+.foot ul a,.foot-social a,.foot-bottom a{display:inline-flex;align-items:center;min-height:1.5rem}
 .foot .contact li{display:flex;gap:.6rem;align-items:center}
 .foot .contact svg{color:var(--mint)}
 .foot .btn{margin-top:1.25rem;min-height:2.85rem;padding:.6rem 1.25rem;font-size:.9375rem}
@@ -307,7 +317,7 @@ a{color:var(--green)}
   .menu-btn{display:grid}
   .site-head .btn{display:none}
   .cards{grid-template-columns:1fr 1fr}
-  .steps{grid-template-columns:1fr 1fr}
+  .steps{grid-template-columns:repeat(3,1fr)}
   .steps::before{display:none}
   .towns{grid-template-columns:1fr 1fr}
 }
@@ -323,9 +333,9 @@ a{color:var(--green)}
   .logo .lp{width:2.4rem;height:2.4rem}.logo .lw b{font-size:1.2rem}.logo .lw small{font-size:.7rem}
   .hero-actions .btn{flex:1 1 calc(50% - .5rem);padding-inline:.75rem;font-size:1rem;white-space:nowrap}
   .usps b{font-size:1rem}
-  .cards,.steps,.towns{grid-template-columns:1fr}
-  .towns .town:nth-child(n+4){display:none}
-  .reviews .review:nth-child(n+5){display:none}
+  .cards,.steps,.towns,.reviews{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:86%;gap:1rem;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-inline:0;padding-bottom:.75rem;margin-inline:calc(var(--gutter) * -1);padding-inline:var(--gutter)}
+  .cards > li,.steps > li,.towns > li,.reviews > li{scroll-snap-align:center}
+  .swipe-hint{display:block;margin-top:.5rem;font-size:.875rem;color:var(--muted)}
   .big-form{grid-template-columns:1fr}
   .trust-row li{font-size:1.125rem}
   .foot .wrap{grid-template-columns:1fr}
@@ -339,6 +349,7 @@ a{color:var(--green)}
   html{scroll-behavior:auto}
   .ticker-track{animation:none}
   .ticker{overflow-x:auto}
+  .ticker-btn{display:none}
   *,*::before,*::after{transition:none!important}
   .btn:hover{transform:none}
 }
@@ -381,28 +392,29 @@ a{color:var(--green)}
       <a class="nav-extra" href="/faqs/">FAQs</a>
       <a class="nav-extra" href="tel:01525552150">Call 01525 552150</a>
     </nav>
-    <a class="btn btn-ochre" href="#quote"><svg class="icon" aria-hidden="true"><use href="#i-doc"/></svg>Get a free quote</a>
+    <a class="btn btn-green" href="#quote"><svg class="icon" aria-hidden="true"><use href="#i-doc"/></svg>Get a free quote</a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu"><span></span></button>
   </div>
 </header>
 
-<div class="ticker" aria-label="Recent Google reviewers">
+<div class="ticker" role="region" aria-label="Recent Google reviewers">
   <ul class="ticker-track" style="list-style:none;margin:0;padding:0">
-    <li class="chip"><span class="av" style="background:#2E7D57" aria-hidden="true">K</span>Kim H.<span class="st" aria-label="5 stars">★★★★★</span></li>
-    <li class="chip"><span class="av" style="background:#C7922C" aria-hidden="true">C</span>Colin Tyler<span class="st" aria-label="5 stars">★★★★★</span></li>
-    <li class="chip"><span class="av" style="background:#3B82C4" aria-hidden="true">A</span>Angela Hayibor<span class="st" aria-label="5 stars">★★★★★</span></li>
-    <li class="chip"><span class="av" style="background:#D2543F" aria-hidden="true">S</span>Sam Gilmore<span class="st" aria-label="5 stars">★★★★★</span></li>
-    <li class="chip"><span class="av" style="background:#2E7D57" aria-hidden="true">B</span>Brendan Spillane<span class="st" aria-label="5 stars">★★★★★</span></li>
-    <li class="chip"><span class="av" style="background:#7A5BC2" aria-hidden="true">D</span>David Murfitt<span class="st" aria-label="5 stars">★★★★★</span></li>
-    <li class="chip"><span class="av" style="background:#C7922C" aria-hidden="true">R</span>R J<span class="st" aria-label="5 stars">★★★★★</span></li>
-    <li class="chip" aria-hidden="true"><span class="av" style="background:#2E7D57" aria-hidden="true">K</span>Kim H.<span class="st" aria-label="5 stars">★★★★★</span></li>
-    <li class="chip" aria-hidden="true"><span class="av" style="background:#C7922C" aria-hidden="true">C</span>Colin Tyler<span class="st" aria-label="5 stars">★★★★★</span></li>
-    <li class="chip" aria-hidden="true"><span class="av" style="background:#3B82C4" aria-hidden="true">A</span>Angela Hayibor<span class="st" aria-label="5 stars">★★★★★</span></li>
-    <li class="chip" aria-hidden="true"><span class="av" style="background:#D2543F" aria-hidden="true">S</span>Sam Gilmore<span class="st" aria-label="5 stars">★★★★★</span></li>
-    <li class="chip" aria-hidden="true"><span class="av" style="background:#2E7D57" aria-hidden="true">B</span>Brendan Spillane<span class="st" aria-label="5 stars">★★★★★</span></li>
-    <li class="chip" aria-hidden="true"><span class="av" style="background:#7A5BC2" aria-hidden="true">D</span>David Murfitt<span class="st" aria-label="5 stars">★★★★★</span></li>
-    <li class="chip" aria-hidden="true"><span class="av" style="background:#C7922C" aria-hidden="true">R</span>R J<span class="st" aria-label="5 stars">★★★★★</span></li>
+    <li class="chip"><span class="av" style="background:#2E7D57" aria-hidden="true">K</span>Kim H.<span class="st" role="img" aria-label="5 stars">★★★★★</span></li>
+    <li class="chip"><span class="av" style="background:#C7922C" aria-hidden="true">C</span>Colin Tyler<span class="st" role="img" aria-label="5 stars">★★★★★</span></li>
+    <li class="chip"><span class="av" style="background:#3B82C4" aria-hidden="true">A</span>Angela Hayibor<span class="st" role="img" aria-label="5 stars">★★★★★</span></li>
+    <li class="chip"><span class="av" style="background:#D2543F" aria-hidden="true">S</span>Sam Gilmore<span class="st" role="img" aria-label="5 stars">★★★★★</span></li>
+    <li class="chip"><span class="av" style="background:#2E7D57" aria-hidden="true">B</span>Brendan Spillane<span class="st" role="img" aria-label="5 stars">★★★★★</span></li>
+    <li class="chip"><span class="av" style="background:#7A5BC2" aria-hidden="true">D</span>David Murfitt<span class="st" role="img" aria-label="5 stars">★★★★★</span></li>
+    <li class="chip"><span class="av" style="background:#C7922C" aria-hidden="true">R</span>R J<span class="st" role="img" aria-label="5 stars">★★★★★</span></li>
+    <li class="chip" aria-hidden="true"><span class="av" style="background:#2E7D57" aria-hidden="true">K</span>Kim H.<span class="st" role="img" aria-label="5 stars">★★★★★</span></li>
+    <li class="chip" aria-hidden="true"><span class="av" style="background:#C7922C" aria-hidden="true">C</span>Colin Tyler<span class="st" role="img" aria-label="5 stars">★★★★★</span></li>
+    <li class="chip" aria-hidden="true"><span class="av" style="background:#3B82C4" aria-hidden="true">A</span>Angela Hayibor<span class="st" role="img" aria-label="5 stars">★★★★★</span></li>
+    <li class="chip" aria-hidden="true"><span class="av" style="background:#D2543F" aria-hidden="true">S</span>Sam Gilmore<span class="st" role="img" aria-label="5 stars">★★★★★</span></li>
+    <li class="chip" aria-hidden="true"><span class="av" style="background:#2E7D57" aria-hidden="true">B</span>Brendan Spillane<span class="st" role="img" aria-label="5 stars">★★★★★</span></li>
+    <li class="chip" aria-hidden="true"><span class="av" style="background:#7A5BC2" aria-hidden="true">D</span>David Murfitt<span class="st" role="img" aria-label="5 stars">★★★★★</span></li>
+    <li class="chip" aria-hidden="true"><span class="av" style="background:#C7922C" aria-hidden="true">R</span>R J<span class="st" role="img" aria-label="5 stars">★★★★★</span></li>
   </ul>
+  <button class="ticker-btn" type="button" aria-pressed="false" aria-label="Pause scrolling reviews"><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg></button>
 </div>
 
 <main id="main">
@@ -451,7 +463,6 @@ a{color:var(--green)}
         <p class="qstatus" role="status"></p>
         <p class="qnote">We only use your details to reply to your enquiry. <a href="/privacy-policy/">Privacy policy</a>.</p>
       </form>
-      <figure class="qproof"><blockquote>I received a reminder a couple of days before and Aqua Pond arrived on time… he did a great job.</blockquote><figcaption><span class="st" aria-label="5 stars">★★★★★</span>David Murfitt, Google review</figcaption></figure>
     </div>
   </div>
 </section>
@@ -460,11 +471,11 @@ a{color:var(--green)}
   <div class="wrap">
     <h2 class="trust-title" id="trust-title">Rated and recommended</h2>
     <ul class="trust-row">
-      <li><span class="g-logo" aria-label="Google"><i>G</i><i>o</i><i>o</i><i>g</i><i>l</i><i>e</i></span><span>4.9 ★<small>100+ reviews</small></span></li>
-      <li><span>Checkatrade<small>Listed member</small></span></li>
-      <li><span>TrustATrader<small>Listed member</small></span></li>
+      <li><span class="g-logo" role="img" aria-label="Google"><i>G</i><i>o</i><i>o</i><i>g</i><i>l</i><i>e</i></span><span>4.9 <span aria-hidden="true">★</span><span class="vh"> out of 5</span><small>100+ reviews</small></span></li>
+      <li class="logo-only"><img src="../../src/wp-content/uploads/2026/12/checkatrade-com-logo-png_seeklogo-215905.avif" width="280" height="49" alt="Checkatrade" loading="lazy" style="width:15rem;height:auto"><span><small>Listed member</small></span></li>
+      <li class="logo-only"><img src="../../src/wp-content/uploads/2026/12/TRUST-A-TRADER-LOGO.avif" width="300" height="300" alt="TrustATrader" loading="lazy" style="width:5.2rem;height:auto"><span><small>Listed member</small></span></li>
       <li><img src="../../src/wp-content/uploads/2026/11/FrogLifeSponsor-sm200.webp" width="200" height="223" alt="" loading="lazy"><span>Froglife<small>Corporate sponsor</small></span></li>
-      <li><span>OASE<small>Pumps &amp; filters fitted</small></span></li>
+      <li class="logo-only"><img src="../../src/wp-content/uploads/2026/12/Oase-logo.avif" width="400" height="171" alt="OASE" loading="lazy" style="width:9.6rem;height:auto"><span><small>Pumps &amp; filters fitted</small></span></li>
     </ul>
     <p class="trust-note"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg>Hundreds of ponds cleaned and maintained across Beds, Herts &amp; Bucks</p>
   </div>
@@ -474,28 +485,30 @@ a{color:var(--green)}
   <div class="wrap">
     <h2 id="services-title">Pond care for every kind of pond</h2>
     <p class="sub">From a one-off deep clean to year-round maintenance, we look after garden ponds, wildlife ponds and koi ponds.</p>
-    <ul class="cards">
-      <li class="card"><img src="../../src/wp-content/uploads/2026/11/20230425_130940-scaled-1-768x576.webp" width="768" height="576" alt="A round brick pond refilling after a full clean." loading="lazy"><div class="card-body"><h3>Pond cleaning</h3><p>Drained, de-silted and pressure washed, with your fish safe in holding tanks.</p><p class="price">From £250</p><a href="/pond-cleaning-services/">About pond cleaning <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></div></li>
-      <li class="card"><img src="../../src/wp-content/uploads/2026/11/aquapond-home-hero-rickmansworth.webp" width="744" height="558" alt="A clear koi pond with a stone waterfall in Rickmansworth." loading="lazy"><div class="card-body"><h3>Maintenance plans</h3><p>Monthly visits from February to December to keep the water balanced.</p><p class="price">£125 to £165 a visit</p><a href="/pond-maintenance-services/">About maintenance <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></div></li>
+    <ul class="cards" aria-label="Our services">
+      <li class="card"><img src="../../src/wp-content/uploads/2026/11/20230212_140821-scaled-1-768x576.webp" width="768" height="576" alt="A large garden pond with clear water after a full clean, with woodland behind." loading="lazy"><div class="card-body"><h3>Pond cleaning</h3><p>Drained, de-silted and pressure washed, with your fish safe in holding tanks.</p><p class="price">From £250</p><a href="/pond-cleaning-services/">Our pond cleaning services <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></div></li>
+      <li class="card"><img src="../../src/wp-content/uploads/2026/11/aquapond-home-hero-rickmansworth.webp" width="744" height="558" alt="A clear koi pond with a stone waterfall in Rickmansworth." loading="lazy"><div class="card-body"><h3>Maintenance plans</h3><p>Monthly visits from February to December to keep the water balanced.</p><p class="price">£125 to £165 a visit</p><a href="/pond-maintenance-services/">Our pond maintenance plans <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></div></li>
       <li class="card"><img src="../../src/wp-content/uploads/2026/11/20230106_111957-compress-768x576.webp" width="768" height="576" alt="A new liner fitted inside a raised timber pond." loading="lazy"><div class="card-body"><h3>Repairs and relining</h3><p>Leaks, torn liners and failed pumps found and fixed, often on the same visit.</p><p class="price">Call-outs from £165</p><a href="/our-work/">See repair jobs <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></div></li>
       <li class="card"><img src="../../src/wp-content/uploads/2026/11/OASE105678-BioTec30-768x614.webp" width="768" height="614" alt="An Oase BioTec 30 pond filter." loading="lazy" style="object-fit:contain;background:#fff;padding:1rem"><div class="card-body"><h3>Filtration and equipment</h3><p>Oase pumps, filters and UV units supplied, fitted and serviced.</p><p class="price">Priced on survey</p><a href="/pond-filtration-systems/">About filtration <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></div></li>
     </ul>
+    <p class="swipe-hint" aria-hidden="true">Swipe for more &rarr;</p>
   </div>
 </section>
 
 <section class="section" aria-labelledby="reviews-title">
   <div class="wrap">
-    <div class="center">
+    <div>
       <h2 id="reviews-title">What our customers say</h2>
     </div>
-    <ul class="reviews">
-      <li class="review"><svg aria-hidden="true"><use href="#i-quote"/></svg><blockquote>Anthony and Barry were fantastic. Did a great, great job on a very dirty and unmanaged pond which is now clean and clear with happy fish once again.</blockquote><footer><cite>Kim H.<small>Google review</small></cite><span class="st" aria-label="5 stars">★★★★★</span></footer></li>
-      <li class="review"><svg aria-hidden="true"><use href="#i-quote"/></svg><blockquote>Anthony successfully cleared and rejuvenated our pond today, unblocking two pond pumps and filters and rehomed our very grateful fish. Try Aqua Pond and you will not be disappointed. A very professional and local firm.</blockquote><footer><cite>Colin T.<small>Google review</small></cite><span class="st" aria-label="5 stars">★★★★★</span></footer></li>
-      <li class="review"><svg aria-hidden="true"><use href="#i-quote"/></svg><blockquote>I had my annual pond cleaning recently by Aqua Pond and was completely satisfied with the results as usual. Anthony explained fully the work carried out and answered my questions. Look forward to next year’s clean!</blockquote><footer><cite>Brendan Spillane<small>Google review</small></cite><span class="st" aria-label="5 stars">★★★★★</span></footer></li>
-      <li class="review"><svg aria-hidden="true"><use href="#i-quote"/></svg><blockquote>Anthony was so professional, tidy and considered throughout.</blockquote><footer><cite>Angela Hayibor<small>Google review</small></cite><span class="st" aria-label="5 stars">★★★★★</span></footer></li>
-      <li class="review"><svg aria-hidden="true"><use href="#i-quote"/></svg><blockquote>Our pond now looks fab and has gone from green to clean in a few hours.</blockquote><footer><cite>Sam Gilmore<small>Google review</small></cite><span class="st" aria-label="5 stars">★★★★★</span></footer></li>
-      <li class="review"><svg aria-hidden="true"><use href="#i-quote"/></svg><blockquote>I received a reminder a couple of days before and Aqua Pond arrived on time… he did a great job.</blockquote><footer><cite>David Murfitt<small>Google review</small></cite><span class="st" aria-label="5 stars">★★★★★</span></footer></li>
+    <ul class="reviews" aria-label="Customer reviews">
+      <li class="review"><svg aria-hidden="true"><use href="#i-quote"/></svg><blockquote>Anthony and Barry were fantastic. Did a great, great job on a very dirty and unmanaged pond which is now clean and clear with happy fish once again.</blockquote><footer><cite>Kim H.<small>Google review</small></cite><span class="st" role="img" aria-label="5 stars">★★★★★</span></footer></li>
+      <li class="review"><svg aria-hidden="true"><use href="#i-quote"/></svg><blockquote>Anthony successfully cleared and rejuvenated our pond today, unblocking two pond pumps and filters and rehomed our very grateful fish. Try Aqua Pond and you will not be disappointed. A very professional and local firm.</blockquote><footer><cite>Colin T.<small>Google review</small></cite><span class="st" role="img" aria-label="5 stars">★★★★★</span></footer></li>
+      <li class="review"><svg aria-hidden="true"><use href="#i-quote"/></svg><blockquote>I had my annual pond cleaning recently by Aqua Pond and was completely satisfied with the results as usual. Anthony explained fully the work carried out and answered my questions. Look forward to next year’s clean!</blockquote><footer><cite>Brendan Spillane<small>Google review</small></cite><span class="st" role="img" aria-label="5 stars">★★★★★</span></footer></li>
+      <li class="review"><svg aria-hidden="true"><use href="#i-quote"/></svg><blockquote>Anthony was so professional, tidy and considered throughout.</blockquote><footer><cite>Angela Hayibor<small>Google review</small></cite><span class="st" role="img" aria-label="5 stars">★★★★★</span></footer></li>
+      <li class="review"><svg aria-hidden="true"><use href="#i-quote"/></svg><blockquote>Our pond now looks fab and has gone from green to clean in a few hours.</blockquote><footer><cite>Sam Gilmore<small>Google review</small></cite><span class="st" role="img" aria-label="5 stars">★★★★★</span></footer></li>
+      <li class="review"><svg aria-hidden="true"><use href="#i-quote"/></svg><blockquote>I received a reminder a couple of days before and Aqua Pond arrived on time… he did a great job.</blockquote><footer><cite>David Murfitt<small>Google review</small></cite><span class="st" role="img" aria-label="5 stars">★★★★★</span></footer></li>
     </ul>
+    <p class="swipe-hint" aria-hidden="true">Swipe for more &rarr;</p>
     <p class="rating-line"><span class="st" aria-hidden="true">★★★★★</span>Rated 4.9 from 100+ reviews. <a href="https://www.google.com/maps/search/?api=1&amp;query=Aqua%20Pond&amp;query_place_id=ChIJq-VISABRdkgRT1sEkUi5UVY">Read them on Google</a></p>
   </div>
 </section>
@@ -531,17 +544,17 @@ a{color:var(--green)}
 
 <section class="section" aria-labelledby="steps-title">
   <div class="wrap">
-    <span class="eyebrow">25 April 2023, one round brick pond</span>
+    <span class="eyebrow">Leighton Buzzard, one overgrown wildlife pond</span>
     <h2 id="steps-title">A full clean, start to finish</h2>
-    <p class="sub">The round brick pond above, photographed through the morning. You don't need to be home, we just need the pond, a tap and a power socket.</p>
+    <p class="sub">One overgrown wildlife pond, from start to finish. You don't need to be home, we just need the pond, a tap and a power socket.</p>
   </div>
   <div class="wrap">
-    <ol class="steps">
-      <li class="step"><span class="time">08:31</span><img src="../../src/wp-content/uploads/2026/11/20230425_083119-scaled-1-768x576.webp" width="768" height="576" alt="Dark, murky water in the raised brick pond." loading="lazy"><div class="step-body"><h3>Fish out first</h3><p>Fish go into aerated holding tanks filled with their own pond water.</p></div></li>
-      <li class="step"><span class="time">09:12</span><img src="../../src/wp-content/uploads/2026/11/20230425_091232-scaled-1-768x576.webp" width="768" height="576" alt="The pond partly drained, with water being pumped out." loading="lazy"><div class="step-body"><h3>Drained and de-silted</h3><p>Water pumped down and the silt lifted out with a pond vacuum.</p></div></li>
-      <li class="step"><span class="time">12:10</span><img src="../../src/wp-content/uploads/2026/11/20230425_121003-scaled-1-768x576.webp" width="768" height="576" alt="The last cloudy water being lifted out of the empty pond." loading="lazy"><div class="step-body"><h3>Cleaned and serviced</h3><p>Liner washed down. Pumps, filters and UV cleaned and checked.</p></div></li>
-      <li class="step"><span class="time">13:09</span><img src="../../src/wp-content/uploads/2026/11/20230425_130940-scaled-1-768x576.webp" width="768" height="576" alt="The cleaned pond refilling with clean water." loading="lazy"><div class="step-body"><h3>Refilled and settled</h3><p>Fresh water treated, then your fish go home once it's stable.</p></div></li>
+    <ol class="steps" aria-label="Steps of the clean">
+      <li class="step"><span class="time">Before</span><img src="../../src/wp-content/uploads/2026/11/pond-cleaning-leighton-buzzard-before.avif" width="540" height="720" alt="The wildlife pond choked with reeds and duckweed before cleaning." loading="lazy"><div class="step-body"><h3>Fish out first</h3><p>Fish go into aerated holding tanks filled with their own pond water.</p></div></li>
+      <li class="step"><span class="time">During</span><img src="../../src/wp-content/uploads/2026/11/pond-cleaning-leighton-buzzard-during.avif" width="720" height="540" alt="The same pond drained, with the silt being lifted out." loading="lazy"><div class="step-body"><h3>Drained and de-silted</h3><p>Water pumped down and the silt lifted out with a pond vacuum. Any pumps, filters and UV are cleaned and checked.</p></div></li>
+      <li class="step"><span class="time">After</span><img src="../../src/wp-content/uploads/2026/11/pond-cleaning-leighton-buzzard-after.avif" width="720" height="540" alt="The same pond with the liner cleaned and the marginal plants thinned and replanted." loading="lazy"><div class="step-body"><h3>Cleared and replanted</h3><p>Liner cleaned and the marginal plants thinned and replanted, so it stays good for wildlife.</p></div></li>
     </ol>
+    <p class="swipe-hint" aria-hidden="true">Swipe for more &rarr;</p>
   </div>
 </section>
 
@@ -563,27 +576,27 @@ a{color:var(--green)}
         <p class="area-result" id="area-result" role="status"></p>
       </form>
     </div>
-    <ul class="towns">
+    <ul class="towns" aria-label="Recent jobs">
       <li class="town">
         <div class="pair">
-          <figure><img src="../../src/wp-content/uploads/2026/11/pond-cleaning-leighton-buzzard-before.avif" width="1008" height="756" alt="Before: a wildlife pond hidden under reeds and duckweed in Leighton Buzzard." loading="lazy"><figcaption>Before</figcaption></figure>
-          <figure><img src="../../src/wp-content/uploads/2026/11/pond-cleaning-leighton-buzzard-after.avif" width="1008" height="756" alt="After: the same pond with open water and thinned plants." loading="lazy"><figcaption>After</figcaption></figure>
+          <figure><img src="../../src/wp-content/uploads/2026/12/Wildlife-Pond-Clean-Leighton-Buzzard.avif" width="600" height="800" alt="Before: a long raised pond in Leighton Buzzard choked with weed and lily leaves." loading="lazy"><figcaption>Before</figcaption></figure>
+          <figure><img src="../../src/wp-content/uploads/2026/12/Wildlife-Pond-Clean-Leighton-Buzzard-Finished.avif" width="600" height="800" alt="After: the same pond cleaned out and refilling." loading="lazy"><figcaption>After</figcaption></figure>
         </div>
-        <div class="town-body"><span class="loc"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>Leighton Buzzard, Bedfordshire</span><h3>Wildlife pond clean</h3><p>Choked with reeds and duckweed. Cleared out and replanted so it stays good for wildlife.</p></div>
+        <div class="town-body"><span class="loc"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>Leighton Buzzard, Bedfordshire</span><h3>Weed-choked raised pond cleaned</h3><p>Choked with weed and lily leaves. Cleaned out and refilling with fresh water.</p></div>
       </li>
       <li class="town">
         <div class="pair">
           <figure><img src="../../src/wp-content/uploads/2026/11/Fish-Pond-Clean-in-Milton-Keynes-Before.avif" width="1008" height="756" alt="Before: a fish pond overgrown with plants in Milton Keynes." loading="lazy"><figcaption>Before</figcaption></figure>
           <figure><img src="../../src/wp-content/uploads/2026/11/Fish-Pond-Clean-in-Milton-Keynes-After.avif" width="1008" height="756" alt="After: the same pond with clear water and the fountain running." loading="lazy"><figcaption>After</figcaption></figure>
         </div>
-        <div class="town-body"><span class="loc"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>Milton Keynes, Buckinghamshire</span><h3>Fish pond clean</h3><p>Overgrown with plants. Now cleared, with clear water and the fountain working again.</p></div>
+        <div class="town-body"><span class="loc"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>Milton Keynes, Buckinghamshire</span><h3>Overgrown fish pond cleared</h3><p>Overgrown with plants. Now cleared, with clear water and the fountain working again.</p></div>
       </li>
       <li class="town">
         <div class="pair">
           <figure><img src="../../src/wp-content/uploads/2026/11/Fish-Pond-Clean-in-St-Albans-Before.avif" width="1008" height="756" alt="Before: a pond surface covered in green weed in St Albans." loading="lazy"><figcaption>Before</figcaption></figure>
           <figure><img src="../../src/wp-content/uploads/2026/11/Fish-Pond-Clean-in-St-Albans-After.avif" width="1008" height="756" alt="After: the same pond with clear water." loading="lazy"><figcaption>After</figcaption></figure>
         </div>
-        <div class="town-body"><span class="loc"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>St Albans, Hertfordshire</span><h3>Fish pond clean</h3><p>The surface was covered in green weed. Now you can see right into the water.</p></div>
+        <div class="town-body"><span class="loc"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>St Albans, Hertfordshire</span><h3>Weed-covered fish pond cleaned</h3><p>The surface was covered in green weed. Now you can see right into the water.</p></div>
       </li>
       <li class="town">
         <div class="pair">
@@ -604,9 +617,10 @@ a{color:var(--green)}
           <figure><img src="../../src/wp-content/uploads/2026/11/Fish-Pond-Clean-in-Harpenden-Before.avif" width="1008" height="756" alt="Before: a pond with plants spilling over the water in Harpenden." loading="lazy"><figcaption>Before</figcaption></figure>
           <figure><img src="../../src/wp-content/uploads/2026/11/Fish-Pond-Clean-in-Harpenden-Finished-2.avif" width="1008" height="756" alt="After: the same pond drained, cleaned and refilling." loading="lazy"><figcaption>After</figcaption></figure>
         </div>
-        <div class="town-body"><span class="loc"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>Harpenden, Hertfordshire</span><h3>Fish pond clean</h3><p>Plants spilling over the water. Drained, cleaned out and refilling.</p></div>
+        <div class="town-body"><span class="loc"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>Harpenden, Hertfordshire</span><h3>Overgrown pond drained and cleaned</h3><p>Plants spilling over the water. Drained, cleaned out and refilling.</p></div>
       </li>
     </ul>
+    <p class="swipe-hint" aria-hidden="true">Swipe for more &rarr;</p>
     <p class="more-link"><a class="btn btn-outline" href="/our-work/">See all our work <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
   </div>
 </section>
@@ -619,7 +633,7 @@ a{color:var(--green)}
       <p style="margin-top:1.5rem"><a class="btn btn-outline" href="/faqs/">See all questions</a></p>
     </div>
     <div class="faq-list">
-      <details><summary>How much does a pond clean cost?</summary><p>Full cleans start from £250 for a small pond, £350 for medium and £600 for large, within 25 miles of Leighton Buzzard. Send a photo and we'll give you a written price before any work starts.</p></details>
+      <details><summary>How much does a pond clean cost?</summary><p>Full cleans start from £250 for a small pond (1–3m²), £350 for medium (3–6m²) and £600 for large (6m² and above), within 25 miles of Leighton Buzzard. Send a photo and we'll give you a written price before any work starts.</p></details>
       <details><summary>Is cleaning safe for my fish?</summary><p>Yes. Fish go into 1,500-litre aerated holding tanks of their own pond water, and only go back once the fresh water has been treated and is stable.</p></details>
       <details><summary>How often does a pond need cleaning?</summary><p>Wildlife ponds usually need a full clean every one to two years, and well-filtered koi ponds about every three. Maintenance visits keep the water balanced in between.</p></details>
       <details><summary>Do you offer maintenance plans?</summary><p>Yes. Visits run monthly from February to December at £125 to £165 a visit. Pond Care Deluxe includes a full clean and five visits a year, from £1,500.</p></details>
@@ -639,7 +653,6 @@ a{color:var(--green)}
         <li><span class="ic"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg></span><span><small>Email us</small><a href="mailto:info@aquapond.co.uk">info@aquapond.co.uk</a></span></li>
         <li><span class="ic"><svg class="icon" aria-hidden="true"><use href="#i-home"/></svg></span><span><small>Opening hours</small><b style="color:var(--deep)">Mon to Fri, 9am to 5pm</b></span></li>
       </ul>
-      <figure class="qproof qproof-card"><blockquote>Anthony was so professional, tidy and considered throughout.</blockquote><figcaption><span class="st" aria-label="5 stars">★★★★★</span>Angela Hayibor, Google review</figcaption></figure>
     </div>
     <form class="big-form" id="quote-form" novalidate>
       <div><label for="f-name">Name</label><input id="f-name" name="name" autocomplete="name" required></div>
@@ -713,7 +726,7 @@ a{color:var(--green)}
         <li><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg><a href="mailto:info@aquapond.co.uk">info@aquapond.co.uk</a></li>
         <li><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>Leighton Buzzard, Bedfordshire</li>
       </ul>
-      <a class="btn btn-ochre" href="#quote">Get a free quote</a>
+      <a class="btn btn-white" href="#quote">Get a free quote</a>
     </div>
   </div>
   <div class="foot-bottom">
@@ -733,6 +746,10 @@ a{color:var(--green)}
 
 <script>
 (function(){
+  /* Ticker pause */
+  var tk=document.querySelector('.ticker'),tb=tk&&tk.querySelector('.ticker-btn');
+  if(tb){tb.addEventListener('click',function(){var p=!tk.classList.contains('is-paused');tk.classList.toggle('is-paused',p);tb.setAttribute('aria-pressed',p);tb.setAttribute('aria-label',p?'Play scrolling reviews':'Pause scrolling reviews')})}
+
   /* Before/after scrubber: sweeps once when it scrolls into view */
   var scrub=document.getElementById('scrub'),range=document.getElementById('scrub-range'),clock=document.getElementById('clock');
   var START=8*60+31,END=13*60+9,touched=false,played=false;
