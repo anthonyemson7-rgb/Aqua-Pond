@@ -93,6 +93,4 @@ Short version (2 segments):
 
 The simplest habit: send the text the same day the job is marked complete in ServiceM8, while the clear water is fresh in their mind. A follow-up could set this up as a ServiceM8 SMS template, so it only needs the name and town filling in.
 
-## Question for Anthony
-
-Is "it's Anthony from Aqua Pond" how you normally open a text? The drafts will match your usual wording.
+Opening wording "it's Anthony from Aqua Pond" confirmed by Anthony (13 Dec) as how he starts texts.
